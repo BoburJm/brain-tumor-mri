@@ -1,0 +1,39 @@
+# data and large artefacts - never commit (assignment: no large datasets / checkpoints on GitHub)
+data/raw/
+cache/
+runs/*
+!runs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.zip
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# latex build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
+data/_download/
+
+# course assignment (teacher document) - not published
+docs/00_assignment/
+docs/original_document/

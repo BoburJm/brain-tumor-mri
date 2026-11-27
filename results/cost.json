@@ -1,0 +1,46 @@
+{
+ "environment": {
+  "python": "3.12.15",
+  "torch": "2.14.1+cu126",
+  "torchvision": "0.29.1+cu126",
+  "os": "Windows-11-10.0.26200-SP0",
+  "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "gpu": "NVIDIA GeForce RTX 2060",
+  "gpu_memory_gb": 6.0,
+  "cuda": "12.6",
+  "cudnn": 91002
+ },
+ "torch_threads_cpu": 8,
+ "models": {
+  "efficientnet_b0": {
+   "display": "EfficientNet-B0",
+   "weights": "IMAGENET1K_V1",
+   "imagenet_top1_published": 77.692,
+   "parameters": 4012672,
+   "gmacs": 0.384539872,
+   "cpu_latency_ms_b1_fp32": 24.19374999590218,
+   "gpu_latency_ms_b1_fp32": 11.54530000349041,
+   "gpu_throughput_img_s_b64_amp": 1714.379086634339
+  },
+  "resnet50": {
+   "display": "ResNet50",
+   "weights": "IMAGENET1K_V2",
+   "imagenet_top1_published": 80.858,
+   "parameters": 23516228,
+   "gmacs": 4.087144448,
+   "cpu_latency_ms_b1_fp32": 56.887600003392436,
+   "gpu_latency_ms_b1_fp32": 7.88059999467805,
+   "gpu_throughput_img_s_b64_amp": 819.4092442590081
+  },
+  "vit_b_16": {
+   "display": "ViT-B/16",
+   "weights": "IMAGENET1K_V1",
+   "imagenet_top1_published": 81.072,
+   "parameters": 85801732,
+   "gmacs": 17.563063296,
+   "cpu_latency_ms_b1_fp32": 168.65404997952282,
+   "gpu_latency_ms_b1_fp32": 12.99740000104066,
+   "gpu_throughput_img_s_b64_amp": 358.2610234057771
+  }
+ }
+}

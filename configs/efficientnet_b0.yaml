@@ -1,0 +1,3 @@
+inherit: base.yaml
+model: efficientnet_b0   # torchvision, ImageNet-1k weights IMAGENET1K_V1
+channels_last: false   # channels-last was 14x slower on this GPU (D13)

@@ -1,0 +1,25 @@
+{
+ "environment": {
+  "python": "3.12.15",
+  "torch": "2.14.1+cu126",
+  "torchvision": "0.29.1+cu126",
+  "os": "Windows-11-10.0.26200-SP0",
+  "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "gpu": "NVIDIA GeForce RTX 2060",
+  "gpu_memory_gb": 6.0,
+  "cuda": "12.6",
+  "cudnn": 91002
+ },
+ "ms_per_training_step_batch32_amp": {
+  "resnet50": {
+   "channels_first": 156.35782500127485,
+   "channels_last": 2236.4335333331837,
+   "slowdown": 14.303304189060889
+  },
+  "efficientnet_b0": {
+   "channels_first": 101.88590833422495,
+   "channels_last": 1305.02463333202,
+   "slowdown": 12.808686251792912
+  }
+ }
+}

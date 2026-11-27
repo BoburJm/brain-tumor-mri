@@ -1,0 +1,11 @@
+timestamp,run,split_csv,checkpoint_sha256_12,n_test,accuracy,macro_f1
+2026-11-25T21:26:50,efficientnet_b0_s42,data/splits/split_seed42.csv,aa8acbce8595,425,0.96,0.961
+2026-11-25T21:32:32,efficientnet_b0_s43,data/splits/split_seed42.csv,fcf31a787f8c,425,0.9506,0.9512
+2026-11-25T21:38:13,efficientnet_b0_s44,data/splits/split_seed42.csv,38be0eae3499,425,0.9624,0.9614
+2026-11-25T21:42:19,resnet50_s42,data/splits/split_seed42.csv,4a342a5fdd7b,425,0.9553,0.9571
+2026-11-25T21:45:22,resnet50_s43,data/splits/split_seed42.csv,b571b960dcb7,425,0.9388,0.9354
+2026-11-25T21:48:51,resnet50_s44,data/splits/split_seed42.csv,87455018836c,425,0.9576,0.9557
+2026-11-25T21:56:38,vit_b_16_s42,data/splits/split_seed42.csv,5e8c2d894cf2,425,0.9694,0.9692
+2026-11-25T22:05:53,vit_b_16_s43,data/splits/split_seed42.csv,47504b9b9752,425,0.9718,0.9675
+2026-11-25T22:14:32,vit_b_16_s44,data/splits/split_seed42.csv,bc6f0bdbd1b1,425,0.9741,0.9712
+2026-11-25T22:20:35,efficientnet_b0_naive_s42,data/splits/naive_split_seed42.csv,dcb2b22488bf,490,0.9633,0.9661

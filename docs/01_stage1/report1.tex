@@ -1,0 +1,517 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.9]{helvet}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figs/}}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\hypersetup{pdftitle={Brain Tumor Classification Using MRI - Stage 1 Report},pdfauthor={Bobur Jamoliddinov}}
+
+\begin{document}
+
+\begin{center}
+{\small Tashkent University of Information Technologies}\\[14pt]
+{\LARGE\bfseries Brain Tumor Classification Using MRI:\\[4pt] Dataset Preparation and Research Design}\\[10pt]
+{\large Stage 1 Report}\\[12pt]
+{\normalsize Bobur Jamoliddinov \quad|\quad Group 210-25 SIR \quad|\quad 11 November 2026}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\begin{abstract}
+\noindent This report covers the first stage of a three-stage project on four-class brain tumor classification (glioma, meningioma, pituitary tumor, no tumor) from MRI images. It reviews thirteen studies on the task, describes the assigned \emph{Brain Tumor Classification (MRI)} dataset, reports an exploratory data analysis, and fixes a reproducible experimental design for the next stages. The analysis shows that the dataset cannot be used as distributed: 440 of its 3,264 files (13.5\%) are copies of other files, 259 of the 394 images in the official Testing folder (65.7\%) also exist in the Training folder, and two files carry contradictory labels. Image resolution is also strongly tied to the class, which creates a shortcut that a model could exploit without looking at anatomy. A cleaned set of 2,824 unique images was therefore built and divided into train, validation and test subsets (1,973 / 426 / 425) with a group-aware stratified split that keeps neighbouring slices of the same scan together. On this split, ResNet50, EfficientNet-B0 and ViT-B/16 will be trained and compared under identical conditions in Stage~2.
+\end{abstract}
+
+\section{Introduction}
+
+Brain tumors are classified by the World Health Organization according to their tissue of origin and molecular profile \cite{who2021}. Three types dominate the public imaging datasets used for machine learning: gliomas, which arise from glial cells inside the brain tissue; meningiomas, which grow from the membranes covering the brain; and pituitary tumors, which develop in the pituitary gland at the skull base. The tumor type determines treatment, and magnetic resonance imaging (MRI) is the main non-invasive tool for the first assessment. Reading MRI studies is slow and depends on the experience of the radiologist, which motivates computer-aided classification as a second opinion \cite{cheng2015,litjens2017}.
+
+Deep learning is now the standard approach. Published studies on public brain MRI collections routinely report accuracies above 98\% \cite{reddy2024,rasheed2025,cakmak2025}. Recent work, however, shows that part of this performance comes from the datasets themselves: duplicated images shared between training and test sets, several slices of one patient placed on both sides of a split, and source-specific image properties that correlate with the label \cite{wallis2022,saifullah2025,vangala2026}. A result obtained without controlling these effects says little about how a model would behave on a new patient.
+
+\textbf{Problem statement.} Given a single 2D brain MRI slice, assign it to one of four classes: glioma, meningioma, pituitary tumor, or no tumor. The project uses the \emph{Brain Tumor Classification (MRI)} dataset \cite{bhuvaji2020}.
+
+\textbf{Objectives of the project.}
+\begin{enumerate}
+\item Audit the dataset and produce a documented, leakage-controlled version of it (Stage~1, this report).
+\item Train and compare three deep learning models (ResNet50, EfficientNet-B0, ViT-B/16) on identical data and under identical evaluation conditions (Stage~2).
+\item Explain model decisions with Grad-CAM and deliver a working demonstration application with a public code repository (Stage~3).
+\end{enumerate}
+
+\textbf{Research questions.}
+\begin{description}[leftmargin=3.2em,style=nextline,font=\normalfont\bfseries]
+\item[RQ1] How much redundancy, label noise and train--test overlap does the assigned dataset contain? (Answered in Sections~\ref{sec:eda} and~\ref{sec:prep}.)
+\item[RQ2] On a leakage-free split, how do a residual CNN, a compute-efficient CNN and a Vision Transformer compare in macro-F1, ROC-AUC, parameter count and inference time?
+\item[RQ3] How much does a naive image-level random split of the raw files overestimate performance compared with the leakage-free split?
+\item[RQ4] Do the trained models base their predictions on the tumor region, or on image properties unrelated to anatomy?
+\end{description}
+
+\section{Literature Review}
+
+\subsection{CNNs and transfer learning on the Figshare collection}
+
+The modern line of work starts with the dataset of Cheng et al. \cite{cheng2015}: 3,064 T1-weighted contrast-enhanced slices from 233 patients, covering meningioma (708), glioma (1,426) and pituitary tumor (930). Their own method used hand-crafted features on an enlarged tumor region and reached 91.28\% accuracy. Because the collection includes patient identifiers, it allows patient-wise evaluation, and it became the standard three-class benchmark.
+
+Later studies replaced hand-crafted features with convolutional networks pretrained on natural images. Swati et al. \cite{swati2019} fine-tuned VGG19 block by block and showed that features learned on natural images transfer to brain MRI. Deepak and Ameer \cite{deepak2019} used a pretrained GoogLeNet as a feature extractor combined with classical classifiers, and included an analysis of misclassified cases. Rehman et al. \cite{rehman2020} compared AlexNet, GoogLeNet and VGG16 under freeze and fine-tune settings; fine-tuned VGG16 was best at 98.69\%. Bad\v{z}a and Barjaktarovi\'c \cite{badza2020} went in the opposite direction and designed a small CNN from scratch. Their study is notable for evaluating both record-wise and subject-wise 10-fold cross-validation, where subject-wise validation measures generalisation to unseen patients. D\'iaz-Pernas et al. \cite{diazpernas2021} proposed a multiscale CNN that processes the slice at three spatial scales and reported 0.973 accuracy without any skull-stripping.
+
+\subsection{Four-class Kaggle collections and Vision Transformers}
+
+Adding a no-tumor class required images from other sources, and several four-class collections appeared on Kaggle. The dataset assigned to this project \cite{bhuvaji2020} has 3,264 images. A larger collection of 7,023 images \cite{nickparvar2021} merges the Figshare data, the dataset used here and a third source; its author notes that the glioma images of the present dataset appeared to be categorised incorrectly and replaced them.
+
+Most recent results come from these four-class collections. Reddy et al. \cite{reddy2024} fine-tuned four Vision Transformer variants on the 7,023-image collection and compared them with CNNs: the transformers reached 96.87--98.70\%, against 96.5\% for ResNet50, 95.1\% for EfficientNet-B0 and 94.9\% for MobileNetV2. Disci et al. \cite{disci2025} compared pretrained CNNs on the same data, with Xception best at 98.73\%. Rasheed et al. \cite{rasheed2025} used exactly the dataset of this project and reported 97.72\% for a custom CNN and 98.73\% for an optimised ResNet101; the paper describes shuffling followed by an image-level division and does not mention duplicate removal. Cakmak and Pacal \cite{cakmak2025} compared eleven ViT, DeiT and Swin models on a 5,249-image collection with a stratified 70/15/15 split. All models exceeded 98.8\%, and Swin-Small matched Swin-Large (99.37\%) with about a quarter of the parameters, so the authors conclude that larger models do not guarantee better results. They used Grad-CAM to inspect model attention.
+
+\subsection{Dataset integrity and data leakage}
+
+A third group of studies questions how much such figures mean. Wallis and Buvat \cite{wallis2022} showed that a widely used public brain tumor MRI dataset contains a bias that allows high classification accuracy even when no information about the tumor itself is available to the model. Saifullah et al. \cite{saifullah2025} proposed a step-by-step protocol for datasets without patient metadata: remove duplicates and near-duplicates with perceptual hashing before splitting, then evaluate with k-fold and nested cross-validation. Vangala et al. \cite{vangala2026} audited the public corpora behind this literature for three kinds of contamination: duplicated images, patient overlap and source-label leakage. They found that 28.8\% of the test images of their primary dataset had close duplicates in the training set, and that file-header features containing no anatomy separated tumor from no-tumor images with 0.959 balanced accuracy.
+
+\subsection{Model families used in this project}
+
+Three architectures are compared in Stage~2. ResNet50 \cite{he2016} is the standard residual CNN baseline. EfficientNet-B0 \cite{tan2019} reaches similar ImageNet accuracy with roughly a fifth of the parameters through compound scaling. ViT-B/16 \cite{dosovitskiy2021} treats the image as a sequence of $16\times16$ patches processed by self-attention and needs large-scale pretraining to work well on small datasets. Grad-CAM \cite{selvaraju2017} will be used for visual explanations.
+
+\begin{table}[H]
+\caption{Summary of the reviewed studies on brain tumor MRI classification.}
+\label{tab:lit}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.55cm}L{2.7cm}Y L{3.3cm}@{}}
+\toprule
+Study & Data (classes) & Method & Reported result / finding\\
+\midrule
+Cheng et al., 2015 \cite{cheng2015} & Figshare, 3,064 (3) & Enlarged tumor region, ring partition, bag-of-words & 91.28\% accuracy\\
+Swati et al., 2019 \cite{swati2019} & Figshare (3) & VGG19, block-wise fine-tuning & Transfer from natural images works\\
+Deepak \& Ameer, 2019 \cite{deepak2019} & Figshare (3) & GoogLeNet features + SVM / KNN & Best among related work at the time\\
+Rehman et al., 2020 \cite{rehman2020} & Figshare (3) & AlexNet, GoogLeNet, VGG16; freeze vs fine-tune & 98.69\% (VGG16)\\
+Bad\v{z}a \& Barjaktarovi\'c, 2020 \cite{badza2020} & Figshare (3) & Small custom CNN; record- and subject-wise CV & Simple CNN is competitive\\
+D\'iaz-Pernas et al., 2021 \cite{diazpernas2021} & Figshare (3) & Multiscale CNN & 0.973 accuracy\\
+Wallis \& Buvat, 2022 \cite{wallis2022} & Public MRI dataset & Bias analysis & High accuracy without tumor information\\
+Reddy et al., 2024 \cite{reddy2024} & Kaggle, 7,023 (4) & Fine-tuned ViT b16/b32/l16/l32 vs CNNs & 98.70\% (ViT-L/16); ResNet50 96.5\%\\
+Disci et al., 2025 \cite{disci2025} & Kaggle, 7,023 (4) & Pretrained CNNs & 98.73\% (Xception)\\
+Rasheed et al., 2025 \cite{rasheed2025} & \textbf{This dataset}, 3,264 (4) & Custom CNN, optimised ResNet101 & 98.73\%; duplicates not addressed\\
+Cakmak \& Pacal, 2025 \cite{cakmak2025} & Kaggle, 5,249 (4) & 11 ViT / DeiT / Swin models, Grad-CAM & 99.37\% (Swin-S = Swin-L)\\
+Saifullah et al., 2025 \cite{saifullah2025} & Kaggle (no metadata) & pHash de-duplication, nested CV, LIME & Leakage-aware protocol\\
+Vangala et al., 2026 \cite{vangala2026} & Public corpora & Contamination audit & 28.8\% of test images duplicated in train\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Research gap}
+
+Three gaps follow from the review and are confirmed by the data analysis in Section~\ref{sec:eda}.
+
+\begin{enumerate}
+\item \textbf{Evaluation on unaudited data.} The high accuracies reported on four-class Kaggle collections are mostly obtained with image-level splits and without duplicate control. For the dataset of this project, a 2025 study reports 98.73\% \cite{rasheed2025} while, as shown below, two thirds of its official test images are also present in the training folder. No published per-file audit of this specific dataset was found.
+\item \textbf{Few controlled comparisons across model families.} Studies typically propose one model and compare it with numbers taken from other papers that used different data and splits. Comparisons of a residual CNN, an efficient CNN and a transformer on one fixed, leakage-free split, with parameter counts and inference time reported, are rare.
+\item \textbf{Explainability is shown but not used as a test.} Grad-CAM maps are usually presented as illustrations. They are seldom used to check whether a model relies on source artefacts such as image resolution or borders, although such shortcuts are documented \cite{wallis2022,vangala2026}.
+\end{enumerate}
+
+This project addresses the first gap in Stage~1 and the other two in Stages~2 and~3.
+
+\section{Dataset Description}
+\label{sec:data}
+
+\begin{table}[H]
+\caption{Dataset documentation.}
+\label{tab:dataset}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}Y@{}}
+\toprule
+Name & Brain Tumor Classification (MRI) \cite{bhuvaji2020}\\
+Authors, year & S. Bhuvaji, A. Kadam, P. Bhumkar, S. Dedge, S. Kanchan, 2020\\
+Source & Kaggle dataset \texttt{sartajbhuvaji/\allowbreak brain-tumor-\allowbreak classification-mri}, DOI 10.34740/\allowbreak KAGGLE/\allowbreak DSV/\allowbreak 1183165. The copy analysed here was cloned from the first author's GitHub repository \texttt{SartajBhuvaji/\allowbreak Brain-Tumor-\allowbreak Classification-DataSet} on 11 November 2026.\\
+Licence & MIT, as stated on the dataset card published by the first author. The GitHub mirror contains no licence file.\\
+Structure & Folders \texttt{Training} and \texttt{Testing}, each with four class folders: \texttt{glioma\_tumor}, \texttt{meningioma\_tumor}, \texttt{no\_tumor} and \texttt{pituitary\_tumor}\\
+Size & 3,264 JPEG files, about 93~MB\\
+Image format & 8-bit JPEG stored with three channels; all three channels are identical in every file, so the content is greyscale\\
+Metadata & None. No patient identifiers, scanner or sequence information, acquisition plane, or annotation protocol. The originating hospitals are not documented.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Number of files per class as distributed.}
+\label{tab:raw}
+\small\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class & Training & Testing & Total & Share\\
+\midrule
+Glioma & 826 & 100 & 926 & 28.4\%\\
+Meningioma & 822 & 115 & 937 & 28.7\%\\
+Pituitary tumor & 827 & 74 & 901 & 27.6\%\\
+No tumor & 395 & 105 & 500 & 15.3\%\\
+\midrule
+Total & 2,870 & 394 & 3,264 & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exploratory Data Analysis}
+\label{sec:eda}
+
+All numbers in this section were computed with the scripts listed in Appendix~A. Every file was decoded and measured; nothing is based on a sample unless stated.
+
+\subsection{Class distribution}
+
+The three tumor classes are nearly balanced (901--937 files) and the no-tumor class is about half their size (Table~\ref{tab:raw}, Figure~\ref{fig:classes}, left). The ratio between the largest and the smallest class is 1.87. After duplicate removal (Section~\ref{sec:dups}) the no-tumor class shrinks most, from 500 to 304 images, and the ratio grows to 2.90. The imbalance is moderate, but large enough that accuracy alone would hide errors on the minority class.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_class_distribution.png}
+\caption{Class distribution as distributed (left) and after de-duplication (right).}
+\label{fig:classes}
+\end{figure}
+
+\subsection{Image dimensions}
+
+The files come in 440 different sizes. Width ranges from 174 to 1,375~px and height from 167 to 1,446~px; 71.7\% of the files are exactly $512\times512$, 78.9\% are square, and the aspect ratio ranges from 0.65 to 1.78. A side shorter than 224~px, the planned network input, occurs in 209 files (6.4\%), which therefore have to be upsampled.
+
+Resolution is not independent of the label (Figure~\ref{fig:dims}). About 91\% of glioma and 90\% of pituitary files are $512\times512$, against 72.5\% for meningioma and 1.0\% for no tumor, whose median size is $236\times251$. To quantify this, a random forest was trained on \emph{image width and height only}, with five-fold cross-validation on the de-duplicated set. Without seeing a single pixel it separates tumor from no-tumor images with 0.854 balanced accuracy and reaches 41.1\% four-class accuracy, against 31.3\% for always predicting the largest class. This is the same kind of source-label leakage reported in \cite{vangala2026}. Resizing every image to one resolution removes the explicit cue, but the upsampling blur of the small images remains, so this shortcut is checked again with Grad-CAM in Stage~3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_dimensions.png}
+\caption{Image dimensions of all 3,264 files (left) and share of each class stored at $512\times512$ (right).}
+\label{fig:dims}
+\end{figure}
+
+\subsection{Image quality and intensity}
+
+Figure~\ref{fig:quality} compares three per-image measures across classes on the de-duplicated set. Brightness differs systematically: the median grey level is 35 for glioma, 42 for meningioma, 50 for pituitary and 58 for no tumor. The share of near-black background pixels is about 50\% for glioma and meningioma and 34--37\% for the other two classes, so the head occupies a different fraction of the frame depending on the class. Sharpness, measured as the variance of the Laplacian at a common $256\times256$ scale, is lowest for meningioma and glioma; of the 142 images in the lowest 5\% of sharpness, 80 are meningioma and 38 glioma.
+
+Outright defective images are rare: 17 images are very dark (mean grey level below 20), 8 very bright (above 110) and 6 have very low contrast. They are kept, since such variation also occurs in practice. Some images contain burnt-in arrows or text annotations (an example is visible in Figure~\ref{fig:dups}). File sizes range from 4.8 to 276~KB with a median of 25.8~KB, so JPEG compression is strong in many files.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_intensity_quality.png}
+\caption{Brightness, background share and sharpness per class (de-duplicated set, 2,824 images).}
+\label{fig:quality}
+\end{figure}
+
+\subsection{Tumor categories, orientation and acquisition}
+
+Figure~\ref{fig:samples} shows random examples. Because the dataset has no metadata, acquisition plane was labelled by hand on a random sample of 48 images per class (192 in total; Table~\ref{tab:orient}, Figure~\ref{fig:orient}). All three planes are present in every class, but in different proportions: glioma is spread evenly, pituitary images are mostly sagittal (44\%), which is the natural view for the pituitary region, and no-tumor images are mostly axial (63\%). With 48 images per class these proportions are estimates with a margin of roughly $\pm$14 percentage points.
+
+\begin{table}[H]
+\caption{Acquisition plane in a random sample of 48 images per class (manual labelling).}
+\label{tab:orient}
+\small\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class & Axial & Coronal & Sagittal & $n$\\
+\midrule
+Glioma & 15 (31\%) & 17 (35\%) & 16 (33\%) & 48\\
+Meningioma & 25 (52\%) & 13 (27\%) & 10 (21\%) & 48\\
+Pituitary tumor & 15 (31\%) & 12 (25\%) & 21 (44\%) & 48\\
+No tumor & 30 (63\%) & 9 (19\%) & 9 (19\%) & 48\\
+\midrule
+All & 85 (44\%) & 51 (27\%) & 56 (29\%) & 192\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig9_orientation.png}
+\caption{Acquisition plane per class in the manually labelled sample.}
+\label{fig:orient}
+\end{figure}
+
+Two further observations come from visual inspection by a non-radiologist and should be read as such. First, most tumor-class images look like T1-weighted contrast-enhanced slices with a dark background and uniform framing, while the no-tumor class mixes T1, T2 and FLAIR contrasts, different scanners and different framing. Second, about 6 of the 48 sampled no-tumor images have the appearance of CT rather than MRI. The no-tumor class was evidently collected from different sources than the tumor classes, which is consistent with its different resolution and brightness.
+
+The tumor categories also differ in how hard they are to tell apart. Pituitary tumors sit at a fixed location at the skull base. Meningiomas are typically bright, well-delimited masses attached to the brain surface. Gliomas lie inside the brain tissue and vary most in shape and contrast. Glioma versus meningioma is therefore expected to be the hardest pair.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig4_samples.png}
+\caption{Representative samples with their original size in pixels.}
+\label{fig:samples}
+\end{figure}
+
+\subsection{Duplicates, label conflicts and train--test overlap}
+\label{sec:dups}
+
+Every pair of images was compared using a 64-bit perceptual hash (pHash) and the correlation of the two images after resizing to $64\times64$. Candidate pairs were inspected visually at several similarity levels to choose thresholds. Two relations were defined:
+
+\begin{itemize}
+\item \textbf{Duplicate}: identical pixels after decoding, or correlation $\geq 0.98$ with pHash distance $\leq 2$. These are the same picture saved again, sometimes at another size.
+\item \textbf{Same-scan neighbour}: correlation $\geq 0.90$ with pHash distance $\leq 6$. On inspection these are adjacent slices of one examination; they usually have consecutive file names.
+\end{itemize}
+
+\begin{table}[H]
+\caption{Result of the duplicate audit on the 3,264 distributed files.}
+\label{tab:dups}
+\small\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Finding & Count\\
+\midrule
+Groups of pixel-identical files & 300\\
+Duplicate clusters (including resized copies) & 289\\
+Files belonging to a duplicate cluster & 729\\
+Redundant files (copies beyond the first) & 440 (13.5\%)\\
+Duplicate clusters spanning Training and Testing & 202\\
+Testing files that also exist in Training & 259 of 394 (65.7\%)\\
+Testing files with a copy or a same-scan neighbour in Training & 265 of 394 (67.3\%)\\
+Duplicate clusters with contradictory labels & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The official Testing folder is therefore not an independent test set (Figure~\ref{fig:leak}). All 105 no-tumor test images and 109 of the 115 meningioma test images are copies of training images. A model evaluated on this folder is mostly asked to recognise images it has already been trained on.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig6_test_leakage.png}
+\caption{Share of images in the official Testing folder that also exist in the Training folder.}
+\label{fig:leak}
+\end{figure}
+
+\textbf{Label conflicts.} Two files in \texttt{Testing/glioma\_tumor} (\texttt{image(2).jpg} and \texttt{image(48).jpg}) are copies of images that appear several times under the meningioma label in both folders (Figure~\ref{fig:dups}, right). This agrees with the remark in \cite{nickparvar2021} that the glioma labels of this dataset are unreliable.
+
+\textbf{Shift between the two folders.} The Testing images that are \emph{not} copies of training images are mostly glioma (80 files). They differ visibly from the training glioma images: none of them is $512\times512$ (all 826 training glioma files are), their median width is 371~px, and their median grey level is 65 against 34. The Testing glioma images thus come from a different source than the Training glioma images, so the official split mixes two problems: memorised duplicates for three classes and a change of source for the fourth.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig5_duplicates.png}
+\caption{Examples from the audit: identical images in both folders (left, centre) and one image stored under two labels (right).}
+\label{fig:dups}
+\end{figure}
+
+\section{Data Preparation Pipeline}
+\label{sec:prep}
+
+\subsection{Cleaning}
+
+The Training and Testing folders are merged. From every duplicate cluster one file is kept. In the two clusters with contradictory labels, the majority label (meningioma) is kept and the two glioma-labelled copies are discarded. The result is a clean set of \textbf{2,824 unique images}: 883 glioma, 808 meningioma, 829 pituitary and 304 no tumor. The numbers of removed files are 43, 129, 72 and 196 respectively.
+
+\subsection{Preventing data leakage}
+
+The dataset has no patient identifiers, so a patient-wise split in the strict sense is impossible. The closest available substitute is used. Images linked by the same-scan relation are merged into \emph{scan groups}, and a group is never divided between subsets. The clean set forms 2,269 groups; 310 of them contain more than one image (865 images in total, at most 9 per group).
+
+Three further rules apply in Stage~2: the test subset is used once, for the final evaluation; model selection and early stopping use the validation subset only; and augmentation is applied only to the training subset, after the split.
+
+\textbf{Remaining risk.} Two slices of one patient that look clearly different, for example an axial and a sagittal view, cannot be linked without metadata and may fall into different subsets. The reported results will therefore be an upper bound on true patient-level performance. This limitation will be stated with every result.
+
+\subsection{Train / validation / test split}
+
+The scan groups are divided 70/15/15 with stratification by class and a fixed random seed (42). Within each class, groups are shuffled, ordered by size and assigned one by one to the subset that is furthest below its target. Table~\ref{tab:split} and Figure~\ref{fig:split} give the result. An automatic check confirmed that no pair of images in different subsets satisfies the same-scan rule. The assignment is stored in \texttt{split\_seed42.csv} and will be used unchanged for all three models.
+
+\begin{table}[H]
+\caption{Final split of the clean set (number of images).}
+\label{tab:split}
+\small\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class & Train & Validation & Test & Total\\
+\midrule
+Glioma & 617 & 133 & 133 & 883\\
+Meningioma & 565 & 122 & 121 & 808\\
+Pituitary tumor & 579 & 125 & 125 & 829\\
+No tumor & 212 & 46 & 46 & 304\\
+\midrule
+Total & 1,973 & 426 & 425 & 2,824\\
+Share & 69.9\% & 15.1\% & 15.0\% & 100\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{fig7_split.png}
+\caption{Class composition of the three subsets.}
+\label{fig:split}
+\end{figure}
+
+\subsection{Preprocessing}
+
+The same deterministic steps are applied to every image in all three subsets:
+
+\begin{enumerate}
+\item \textbf{Greyscale decoding.} The three stored channels are identical, so one channel is read.
+\item \textbf{Head crop.} The image is smoothed and thresholded, the largest bright region is taken as the head, and the image is cropped to its bounding box with a 3\% margin. If the detected region covers less than 10\% of the frame, the full frame is kept. This removes the class-dependent black borders described in Section~\ref{sec:eda}.
+\item \textbf{Square padding.} The crop is padded with zeros to a square, so that the following resize does not distort anatomy.
+\item \textbf{Resize to $224\times224$.} Area interpolation is used when shrinking and bicubic interpolation when enlarging. This is the native input size of the ImageNet-pretrained weights of all three models.
+\item \textbf{Channel replication and normalisation.} The image is copied to three channels, scaled to $[0,1]$ and normalised with the ImageNet mean and standard deviation expected by the pretrained weights.
+\end{enumerate}
+
+Cropping changed 2,526 of the 2,824 images and kept a median of 78\% of the original area. The median background share fell from 44.7\% to 37.1\%, and the difference between classes narrowed from 34--51\% to 32--40\%. For reference, the preprocessed training subset has mean 0.2005 and standard deviation 0.1871 on the $[0,1]$ scale. Skull stripping and bias-field correction are not applied: they need volumetric data and proper intensity calibration, which JPEG slices do not provide.
+
+\subsection{Data augmentation}
+
+Augmentation is applied on the fly to the training subset only (Figure~\ref{fig:prep}). The transformations are limited to changes that a different patient position or scanner setting could produce:
+
+\begin{itemize}
+\item horizontal flip with probability 0.5;
+\item rotation by up to $\pm15^{\circ}$, zoom between 0.90 and 1.10, and translation by up to 5\% of the image side;
+\item contrast scaling between 0.85 and 1.15 and a brightness shift of up to $\pm8\%$.
+\end{itemize}
+
+Vertical flips, strong crops, elastic deformation and random erasing are excluded. They produce anatomically implausible images or can remove the tumor from the image, which would make the label wrong.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig8_preprocessing.png}
+\caption{Preprocessing and augmentation on one example per class.}
+\label{fig:prep}
+\end{figure}
+
+\subsection{Class imbalance}
+
+The training subset contains 212 no-tumor images against 565--617 for each tumor class. Imbalance is handled in the loss function with inverse-frequency class weights $w_c = N/(K\,n_c)$, where $N$ is the number of training images, $K=4$ and $n_c$ the number of training images of class $c$. This gives 0.80 for glioma, 0.87 for meningioma, 0.85 for pituitary and 2.33 for no tumor. The weighted cross-entropy is
+\begin{equation}
+\mathcal{L} = -\frac{1}{\sum_{i} w_{y_i}} \sum_{i=1}^{B} w_{y_i}\,\log p_{i,y_i},
+\end{equation}
+where $p_{i,y_i}$ is the predicted probability of the true class of image $i$ in a batch of size $B$. Loss weighting is preferred over oversampling because it does not repeat the few no-tumor images within an epoch.
+
+\section{Proposed Methodology}
+\label{sec:method}
+
+\subsection{Models}
+
+\begin{table}[H]
+\caption{Models to be compared in Stage~2. Parameter counts are approximate values for the ImageNet-1k versions.}
+\label{tab:models}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.7cm}L{2.2cm}Y@{}}
+\toprule
+Model & Parameters & Role in the comparison\\
+\midrule
+ResNet50 \cite{he2016} & about 25.6~M & Residual CNN baseline, the most common reference model in the reviewed literature\\
+EfficientNet-B0 \cite{tan2019} & about 5.3~M & Compute-efficient CNN; tests whether a small model is sufficient for 2,000 training images\\
+ViT-B/16 \cite{dosovitskiy2021} & about 86~M & Transformer with global self-attention; tests whether the advantage reported in \cite{reddy2024} holds on leakage-free data\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All three models start from ImageNet-pretrained weights. The classification head is replaced by a four-output linear layer and the whole network is fine-tuned.
+
+\subsection{Training protocol}
+
+\begin{table}[H]
+\caption{Planned training configuration, identical for all models unless noted.}
+\label{tab:train}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
+\toprule
+Data & \texttt{split\_seed42.csv}; preprocessing and augmentation as in Section~\ref{sec:prep}\\
+Input & $224\times224$, three channels\\
+Loss & Class-weighted cross-entropy\\
+Optimiser & AdamW; learning rate $1\times10^{-4}$ for the CNNs and $5\times10^{-5}$ for ViT-B/16; weight decay $1\times10^{-4}$ (CNNs) and 0.05 (ViT)\\
+Schedule & Cosine decay with a warm-up of 2 epochs\\
+Batch size, epochs & 32; up to 30 epochs, early stopping on validation macro-F1 with patience 5\\
+Repetitions & Three random seeds per model; mean and standard deviation reported\\
+Hardware & One NVIDIA T4 GPU (Kaggle or Google Colab), mixed precision\\
+Logging & Training and validation loss, accuracy and macro-F1 per epoch; best checkpoint saved\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The learning rates and weight decay are starting values. If they are tuned, tuning uses the validation subset only and the same search budget for each model.
+
+\subsection{Evaluation}
+
+The models are evaluated once on the 425 test images. Following the project requirements for multiclass tasks, the following are reported: accuracy, macro-precision, macro-recall, macro-F1, the confusion matrix, and one-vs-rest ROC-AUC, together with the number of parameters and the inference time per image. Macro-F1 is the primary metric because of the class imbalance. Since the test subset is small, 95\% bootstrap confidence intervals are added. An error analysis by class and by acquisition plane follows.
+
+To answer RQ3, the best model is trained once more on a naive image-level random split of the raw 3,264 files, and its test score is compared with the leakage-free result.
+
+\subsection{Explainability and application (Stage~3)}
+
+Grad-CAM \cite{selvaraju2017} maps are computed for correct and incorrect predictions of each model. Besides illustrating decisions, they serve as a test for RQ4: attention concentrated on image borders or background instead of the lesion indicates shortcut learning. The selected model is then deployed in a Gradio application that accepts an uploaded image, applies the preprocessing of Section~\ref{sec:prep}, and shows class probabilities with the Grad-CAM overlay.
+
+\subsection{Work plan}
+
+\begin{table}[H]
+\small\centering
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}Y Y@{}}
+\toprule
+Stage & Work & Deliverables\\
+\midrule
+1 (done) & Literature review, dataset audit, EDA, cleaning, split, preprocessing definition & This report, presentation, notebook, \texttt{split\_seed42.csv}\\
+2 & Training of three models, learning curves, test evaluation, comparison, leakage experiment & Report~2, presentation, training code, checkpoints, configurations\\
+3 & Grad-CAM analysis, Gradio application, GitHub repository, scientific paper & Application, repository, final report, paper, defence\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{No patient identifiers.} Leakage is controlled at the level of images and visually similar slices, not patients (Section~\ref{sec:prep}).
+\item \textbf{Unknown provenance.} Hospitals, scanners, sequences and the annotation procedure are undocumented, and at least two labels are demonstrably inconsistent. Other label errors may exist that a duplicate audit cannot reveal.
+\item \textbf{Heterogeneous no-tumor class.} It differs from the tumor classes in source, resolution and contrast, and appears to include some CT images. A model can partly separate it by style rather than by the absence of a lesion.
+\item \textbf{2D JPEG slices.} Clinical MRI is volumetric and multi-sequence. Results on single compressed slices do not transfer directly to clinical use.
+\item \textbf{Manual steps.} Similarity thresholds were chosen by visual inspection, and acquisition plane was labelled by a non-radiologist on a sample of 192 images.
+\end{itemize}
+
+\section{Conclusion}
+
+Stage~1 produced three results. First, the literature review identified a gap between the accuracies reported on public four-class collections and the reliability of the data behind them. Second, the audit quantified this for the assigned dataset: 13.5\% of the files are redundant, 65.7\% of the official test images are also in the training folder, two labels are contradictory, and image size alone predicts tumor versus no tumor with 0.854 balanced accuracy. Third, a cleaned set of 2,824 images with a fixed, group-aware 70/15/15 split and a documented preprocessing and augmentation pipeline is ready for use. Stage~2 will train ResNet50, EfficientNet-B0 and ViT-B/16 on this split and compare them under identical conditions.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{who2021} D. N. Louis \emph{et al.}, ``The 2021 WHO classification of tumors of the central nervous system: a summary,'' \emph{Neuro-Oncology}, vol. 23, no. 8, pp. 1231--1251, 2021.
+\bibitem{cheng2015} J. Cheng, W. Huang, S. Cao, R. Yang, W. Yang, Z. Yun, Z. Wang, and Q. Feng, ``Enhanced performance of brain tumor classification via tumor region augmentation and partition,'' \emph{PLoS ONE}, vol. 10, no. 10, e0140381, 2015.
+\bibitem{litjens2017} G. Litjens \emph{et al.}, ``A survey on deep learning in medical image analysis,'' \emph{Medical Image Analysis}, vol. 42, pp. 60--88, 2017.
+\bibitem{reddy2024} C. K. K. Reddy, P. A. Reddy, H. Janapati, B. Assiri, M. Shuaib, S. Alam, and A. Sheneamer, ``A fine-tuned vision transformer based enhanced multi-class brain tumor classification using MRI scan imagery,'' \emph{Frontiers in Oncology}, vol. 14, 1400341, 2024.
+\bibitem{rasheed2025} M. Rasheed, S. Iqbal, A. Jaffar, and S. Akram, ``Advanced deep learning-based brain tumor classification using a novel customized CNN and optimized residual network,'' \emph{PLoS ONE}, vol. 20, no. 10, e0334430, 2025.
+\bibitem{cakmak2025} Y. Cakmak and I. Pacal, ``Comparative analysis of transformer architectures for brain tumor classification,'' \emph{Exploration of Medicine}, vol. 6, 1001377, 2025.
+\bibitem{wallis2022} D. Wallis and I. Buvat, ``Clever Hans effect found in a widely used brain tumour MRI dataset,'' \emph{Medical Image Analysis}, 102368, 2022.
+\bibitem{saifullah2025} M. Saifullah, D. Baldauf, and Y. Sakumura, ``Reliable brain tumor classification without metadata: a step-by-step guideline with duplicate removal,'' in \emph{Proc. IEEE 37th Int. Conf. on Tools with Artificial Intelligence (ICTAI)}, 2025, pp. 1237--1244.
+\bibitem{vangala2026} B. P. Vangala, S. Guda, L. Peddi, and N. Vangala, ``Scores that hold, benchmarks that leak: measuring dataset contamination in public brain-tumor MRI classification,'' arXiv:2610.00421, 2026.
+\bibitem{bhuvaji2020} S. Bhuvaji, A. Kadam, P. Bhumkar, S. Dedge, and S. Kanchan, ``Brain Tumor Classification (MRI),'' Kaggle, 2020. doi: 10.34740/KAGGLE/DSV/1183165.
+\bibitem{swati2019} Z. N. K. Swati \emph{et al.}, ``Brain tumor classification for MR images using transfer learning and fine-tuning,'' \emph{Computerized Medical Imaging and Graphics}, vol. 75, pp. 34--46, 2019.
+\bibitem{deepak2019} S. Deepak and P. M. Ameer, ``Brain tumor classification using deep CNN features via transfer learning,'' \emph{Computers in Biology and Medicine}, vol. 111, 103345, 2019.
+\bibitem{rehman2020} A. Rehman, S. Naz, M. I. Razzak, F. Akram, and M. Imran, ``A deep learning-based framework for automatic brain tumors classification using transfer learning,'' \emph{Circuits, Systems, and Signal Processing}, vol. 39, pp. 757--775, 2020.
+\bibitem{badza2020} M. M. Bad\v{z}a and M. \v{C}. Barjaktarovi\'c, ``Classification of brain tumors from MRI images using a convolutional neural network,'' \emph{Applied Sciences}, vol. 10, no. 6, 1999, 2020.
+\bibitem{diazpernas2021} F. J. D\'iaz-Pernas, M. Mart\'inez-Zarzuela, M. Ant\'on-Rodr\'iguez, and D. Gonz\'alez-Ortega, ``A deep learning approach for brain tumor classification and segmentation using a multiscale convolutional neural network,'' \emph{Healthcare}, vol. 9, no. 2, 153, 2021.
+\bibitem{nickparvar2021} M. Nickparvar, ``Brain Tumor MRI Dataset,'' Kaggle, 2021. Available: \texttt{kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset}.
+\bibitem{disci2025} R. Disci, F. Gurcan, and A. Soylu, ``Advanced brain tumor classification in MR images using transfer learning and pre-trained deep CNN models,'' \emph{Cancers}, vol. 17, no. 1, 121, 2025.
+\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 770--778.
+\bibitem{tan2019} M. Tan and Q. V. Le, ``EfficientNet: rethinking model scaling for convolutional neural networks,'' in \emph{Proc. Int. Conf. on Machine Learning (ICML)}, 2019, pp. 6105--6114.
+\bibitem{dosovitskiy2021} A. Dosovitskiy \emph{et al.}, ``An image is worth 16x16 words: transformers for image recognition at scale,'' in \emph{Int. Conf. on Learning Representations (ICLR)}, 2021.
+\bibitem{selvaraju2017} R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, ``Grad-CAM: visual explanations from deep networks via gradient-based localization,'' in \emph{Proc. IEEE Int. Conf. on Computer Vision (ICCV)}, 2017, pp. 618--626.
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility}
+
+The analysis is contained in the notebook \texttt{stage1\_data\_preparation.ipynb}, which runs on a CPU in a few minutes. It clones the dataset, scans every file, performs the duplicate audit, builds the split and regenerates every figure and number in this report.
+
+\begin{table}[H]
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{6.4cm}Y@{}}
+\toprule
+File & Content\\
+\midrule
+\texttt{stage1\_data\_preparation.ipynb} & Full pipeline with outputs\\
+\texttt{split\_seed42.csv} & One row per clean image: path, label, original folder, size, duplicate cluster, scan group, subset\\
+\texttt{image\_metadata\_groups.csv} & One row per distributed file with all measurements, hashes and audit flags\\
+\texttt{audit.json}, \texttt{eda\_stats.json}, \texttt{preprocessing\_stats.json} & Machine-readable versions of the numbers reported here\\
+\texttt{orientation\_sample\_labels.csv} & The 192 manually labelled acquisition planes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Software: Python 3 with NumPy, pandas, OpenCV, Pillow, ImageHash, scikit-learn and Matplotlib. The exact versions used in a run are printed by the first cell of the notebook. Random seed 42 throughout.
+
+\end{document}

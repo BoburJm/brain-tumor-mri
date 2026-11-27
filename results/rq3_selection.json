@@ -1,0 +1,9 @@
+{
+ "criterion": "mean best validation macro-F1 over seeds 42-44",
+ "mean_val_macro_f1": {
+  "efficientnet_b0": 0.9619802876768399,
+  "resnet50": 0.9545406276521441,
+  "vit_b_16": 0.957768328759629
+ },
+ "selected": "efficientnet_b0"
+}

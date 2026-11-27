@@ -1,0 +1,180 @@
+{
+  "exact_pixel_identical": {
+    "groups": 300,
+    "redundant": 394
+  },
+  "duplicate_clusters": {
+    "groups": 289,
+    "images": 729,
+    "redundant": 440,
+    "spanning_training_and_testing": 202,
+    "with_conflicting_labels": 2
+  },
+  "testing_images_with_duplicate_in_training": {
+    "count": 259,
+    "of": 394,
+    "by_class": {
+      "glioma_tumor": [
+        20,
+        100
+      ],
+      "meningioma_tumor": [
+        109,
+        115
+      ],
+      "no_tumor": [
+        105,
+        105
+      ],
+      "pituitary_tumor": [
+        25,
+        74
+      ]
+    }
+  },
+  "testing_images_with_duplicate_or_neighbour_in_training": {
+    "count": 265,
+    "of": 394,
+    "by_class": {
+      "glioma_tumor": [
+        20,
+        100
+      ],
+      "meningioma_tumor": [
+        110,
+        115
+      ],
+      "no_tumor": [
+        105,
+        105
+      ],
+      "pituitary_tumor": [
+        30,
+        74
+      ]
+    }
+  },
+  "label_conflict_files": [
+    {
+      "path": "Training/meningioma_tumor/m1(111).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1039
+    },
+    {
+      "path": "Training/meningioma_tumor/m1(123).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1051
+    },
+    {
+      "path": "Training/meningioma_tumor/m1(168).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1039
+    },
+    {
+      "path": "Training/meningioma_tumor/m1(192).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1039
+    },
+    {
+      "path": "Testing/glioma_tumor/image(2).jpg",
+      "cls": "glioma_tumor",
+      "dup_id": 1051
+    },
+    {
+      "path": "Testing/glioma_tumor/image(48).jpg",
+      "cls": "glioma_tumor",
+      "dup_id": 1039
+    },
+    {
+      "path": "Testing/meningioma_tumor/image(13).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1051
+    },
+    {
+      "path": "Testing/meningioma_tumor/image(2).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1039
+    },
+    {
+      "path": "Testing/meningioma_tumor/image(58).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1039
+    },
+    {
+      "path": "Testing/meningioma_tumor/image(82).jpg",
+      "cls": "meningioma_tumor",
+      "dup_id": 1039
+    }
+  ],
+  "clean_set": {
+    "images": 2824,
+    "removed": 440,
+    "by_class": {
+      "glioma_tumor": 883,
+      "meningioma_tumor": 808,
+      "no_tumor": 304,
+      "pituitary_tumor": 829
+    },
+    "scan_groups": 2269,
+    "images_in_multi_image_groups": 865,
+    "largest_group": 9
+  },
+  "split_counts": {
+    "glioma_tumor": {
+      "train": 617,
+      "val": 133,
+      "test": 133,
+      "all": 883
+    },
+    "meningioma_tumor": {
+      "train": 565,
+      "val": 122,
+      "test": 121,
+      "all": 808
+    },
+    "no_tumor": {
+      "train": 212,
+      "val": 46,
+      "test": 46,
+      "all": 304
+    },
+    "pituitary_tumor": {
+      "train": 579,
+      "val": 125,
+      "test": 125,
+      "all": 829
+    },
+    "Total": {
+      "train": 1973,
+      "val": 426,
+      "test": 425,
+      "all": 2824
+    }
+  },
+  "split_fractions": {
+    "train": 0.6987,
+    "val": 0.1508,
+    "test": 0.1505
+  },
+  "subset_origin": {
+    "test": {
+      "Testing": 19,
+      "Training": 406
+    },
+    "train": {
+      "Testing": 59,
+      "Training": 1914
+    },
+    "val": {
+      "Testing": 13,
+      "Training": 413
+    }
+  },
+  "train_class_weights": {
+    "glioma_tumor": 0.7994,
+    "meningioma_tumor": 0.873,
+    "no_tumor": 2.3267,
+    "pituitary_tumor": 0.8519
+  },
+  "cross_subset_pairs_violating_group_rule": 0
+}

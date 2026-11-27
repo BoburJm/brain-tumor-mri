@@ -1,0 +1,189 @@
+{
+  "raw_counts": {
+    "glioma_tumor": {
+      "training": 826,
+      "testing": 100,
+      "total": 926
+    },
+    "meningioma_tumor": {
+      "training": 822,
+      "testing": 115,
+      "total": 937
+    },
+    "pituitary_tumor": {
+      "training": 827,
+      "testing": 74,
+      "total": 901
+    },
+    "no_tumor": {
+      "training": 395,
+      "testing": 105,
+      "total": 500
+    }
+  },
+  "imbalance_ratio_raw": 1.87,
+  "imbalance_ratio_clean": 2.9,
+  "dimensions": {
+    "unique_sizes": 440,
+    "share_512": 0.7172,
+    "width": [
+      174,
+      512,
+      1375
+    ],
+    "height": [
+      167,
+      512,
+      1446
+    ],
+    "square_share": 0.7892,
+    "aspect": [
+      0.645,
+      1.781
+    ],
+    "smaller_than_224": 209,
+    "top_sizes": {
+      "512x512": 2341,
+      "236x236": 79,
+      "225x225": 43,
+      "442x442": 22,
+      "256x256": 18,
+      "630x630": 14
+    },
+    "share_512_by_class": {
+      "glioma_tumor": 0.9114,
+      "meningioma_tumor": 0.7247,
+      "pituitary_tumor": 0.9023,
+      "no_tumor": 0.01
+    },
+    "share_512_by_folder_class": {
+      "Testing/glioma_tumor": 0.18,
+      "Testing/meningioma_tumor": 0.0,
+      "Testing/no_tumor": 0.0,
+      "Testing/pituitary_tumor": 0.1892,
+      "Training/glioma_tumor": 1.0,
+      "Training/meningioma_tumor": 0.826,
+      "Training/no_tumor": 0.0127,
+      "Training/pituitary_tumor": 0.9661
+    },
+    "median_side_by_class": {
+      "glioma_tumor": [
+        512,
+        512
+      ],
+      "meningioma_tumor": [
+        512,
+        512
+      ],
+      "pituitary_tumor": [
+        512,
+        512
+      ],
+      "no_tumor": [
+        236,
+        251
+      ]
+    }
+  },
+  "metadata_only_baseline": {
+    "features": "image width and height only (no pixel content)",
+    "n": 2824,
+    "four_class_accuracy": 0.4111,
+    "four_class_balanced_accuracy": 0.4633,
+    "tumor_vs_no_tumor_balanced_accuracy": 0.8535,
+    "majority_class_accuracy": 0.3127
+  },
+  "quality_median_by_class": {
+    "glioma_tumor": {
+      "mean": 35.29,
+      "std": 40.13,
+      "dark_frac": 0.51,
+      "bbox_frac": 0.69,
+      "lap_var": 335.86
+    },
+    "meningioma_tumor": {
+      "mean": 41.74,
+      "std": 45.82,
+      "dark_frac": 0.49,
+      "bbox_frac": 0.73,
+      "lap_var": 314.9
+    },
+    "pituitary_tumor": {
+      "mean": 49.9,
+      "std": 41.44,
+      "dark_frac": 0.34,
+      "bbox_frac": 0.91,
+      "lap_var": 475.24
+    },
+    "no_tumor": {
+      "mean": 58.03,
+      "std": 53.95,
+      "dark_frac": 0.37,
+      "bbox_frac": 0.93,
+      "lap_var": 437.86
+    }
+  },
+  "quality": {
+    "lap_var_p5": 144.7,
+    "low_sharpness_by_class": {
+      "meningioma_tumor": 80,
+      "glioma_tumor": 38,
+      "no_tumor": 22,
+      "pituitary_tumor": 2
+    },
+    "very_dark_images": 17,
+    "very_bright_images": 8,
+    "low_contrast_images": 6,
+    "all_three_channel": true,
+    "all_grey_content": true,
+    "file_size_kb": [
+      4.8,
+      25.8,
+      276.0
+    ]
+  },
+  "folder_shift_median": {
+    "Testing/glioma_tumor": {
+      "n": 80,
+      "width": 371,
+      "mean": 65.1,
+      "share_512": 0.0
+    },
+    "Testing/meningioma_tumor": {
+      "n": 6,
+      "width": 396,
+      "mean": 69.8,
+      "share_512": 0.0
+    },
+    "Testing/pituitary_tumor": {
+      "n": 49,
+      "width": 512,
+      "mean": 67.2,
+      "share_512": 0.143
+    },
+    "Training/glioma_tumor": {
+      "n": 810,
+      "width": 512,
+      "mean": 34.4,
+      "share_512": 1.0
+    },
+    "Training/meningioma_tumor": {
+      "n": 709,
+      "width": 512,
+      "mean": 40.4,
+      "share_512": 0.958
+    },
+    "Training/no_tumor": {
+      "n": 282,
+      "width": 277,
+      "mean": 58.6,
+      "share_512": 0.018
+    },
+    "Training/pituitary_tumor": {
+      "n": 813,
+      "width": 512,
+      "mean": 49.8,
+      "share_512": 0.979
+    }
+  }
+}

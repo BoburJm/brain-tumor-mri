@@ -1,0 +1,15 @@
+# Python 3.12. Versions used for the Stage 2 runs.
+# PyTorch with CUDA comes from the PyTorch index (see README), e.g.
+#   uv pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+# On a CPU-only machine (e.g. for the Stage 3 app) the plain PyPI wheels of torch/torchvision work.
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+opencv-python-headless==5.1.0.95
+pyyaml==6.0.4
+tqdm==4.70.1
+pytest==9.2.0

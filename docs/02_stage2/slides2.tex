@@ -1,0 +1,192 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\graphicspath{{../../results/figures/}}
+\input{../../results/numbers.tex}
+
+% ---- minimal theme: white page, dark ink, one accent ------------------------------
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{muted}{HTML}{52514E}
+\definecolor{accent}{HTML}{2A78D6}
+\definecolor{rule}{HTML}{E6E4DF}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{frametitle}{\vspace*{0.35cm}\insertframetitle\par\vspace{-0.05cm}{\color{rule}\rule{\textwidth}{0.6pt}}}
+\setbeamertemplate{footline}{\hfill{\scriptsize\color{muted}Brain tumor MRI classification \quad Stage 2 \quad \insertframenumber/\inserttotalframenumber}\hspace*{0.5cm}\vspace*{0.25cm}}
+\setlength{\leftmargini}{1.1em}
+\newcommand{\muted}[1]{{\small\color{muted}#1}}
+
+\begin{document}
+
+% 1 ----------------------------------------------------------------------------------
+\begin{frame}[plain]
+\vspace*{1.0cm}
+{\small\color{muted}Tashkent University of Information Technologies}\\[0.9cm]
+{\LARGE\bfseries Brain Tumor Classification Using MRI}\\[0.25cm]
+{\Large Model Development and Experimental Comparison}\\[0.35cm]
+{\large\color{accent}Stage 2}\\[1.3cm]
+{\normalsize Bobur Jamoliddinov \quad|\quad Group 210-25 SIR \quad|\quad 25 November 2026}
+\end{frame}
+
+% 2 ----------------------------------------------------------------------------------
+\begin{frame}{Stage 2: goal and set-up}
+\begin{columns}[T]
+\column{0.53\textwidth}
+\textbf{Goal.} Train ResNet50, EfficientNet-B0 and ViT-B/16 under one controlled protocol and compare them on a held-out test set.
+\begin{itemize}
+\item Data: Stage~1 clean set, group-aware split (no duplicates or same-scan slices across subsets)
+\item Train / val / test: \R{n.train} / \R{n.val} / \R{n.test}; test used \textbf{once} per run
+\item RQ2: which architecture, at what cost?
+\item RQ3: how much does a naive split inflate the score?
+\end{itemize}
+\column{0.44\textwidth}
+\textbf{Hypotheses (fixed before training)}\\[3pt]
+\small
+\textbf{H2a} ViT-B/16 (ImageNet-1k only) is not better than the CNNs by more than the seed variation\\[2pt]
+\textbf{H2b} glioma $\leftrightarrow$ meningioma is the main confusion\\[2pt]
+\textbf{H2c} EfficientNet-B0 is within the CI of the best model at a fraction of the cost\\[2pt]
+\textbf{H3} a naive split gives a clearly higher score, mostly on duplicated images
+\end{columns}
+\end{frame}
+
+% 3 ----------------------------------------------------------------------------------
+\begin{frame}{Three architectures, one fine-tuning procedure}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Model & Key idea & Params (M) & GMACs & ImageNet top-1\\
+\midrule
+EfficientNet-B0 & MBConv: depthwise conv.\ + squeeze-and-excitation, compound scaling & \R{eff.params} & \R{eff.gmacs} & \R{eff.imagenet}\\
+ResNet50 & Bottleneck residual blocks, $\mathbf{y}=\sigma(\mathcal{F}(\mathbf{x})+\mathbf{x})$ & \R{res.params} & \R{res.gmacs} & \R{res.imagenet}\\
+ViT-B/16 & 196 patches of $16\times16$ px, 12 self-attention layers, $\mathrm{softmax}(QK^\top/\sqrt{d})V$ & \R{vit.params} & \R{vit.gmacs} & \R{vit.imagenet}\\
+\bottomrule
+\end{tabularx}
+\vspace{0.25cm}
+\begin{itemize}
+\item torchvision ImageNet-1k weights for all three (same pretraining data)
+\item ImageNet head $\rightarrow$ new linear layer with 4 outputs; \textbf{whole network fine-tuned}
+\item Input: Stage~1 preprocessing (head crop, square padding, $224\times224$)
+\end{itemize}
+\end{frame}
+
+% 4 ----------------------------------------------------------------------------------
+\begin{frame}{Loss: class-weighted cross-entropy}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\[
+\mathcal{L}=-\frac{1}{\sum_{i\in B}w_{y_i}}\sum_{i\in B}w_{y_i}\log p_{i,y_i},\qquad w_c=\frac{N}{K\,n_c}
+\]
+Over the training set:
+\[
+\frac{1}{N}\sum_i w_{y_i}\ell_i=\frac{1}{K}\sum_{c=1}^{K}\bar\ell_c
+\]
+\muted{= mean of the per-class losses: every class has the same total weight, exactly what macro-F1 assumes.}
+\column{0.41\textwidth}
+\begin{itemize}
+\item Cross-entropy = maximum likelihood of the softmax model; gradient $w_{y_i}(\mathbf{p}_i-\mathbf{e}_{y_i})$, never saturates on errors
+\item No tumor: 212 vs 565--617 training images $\Rightarrow$ $w$ = 2.33 vs 0.80--0.87
+\item Rejected: oversampling (repeats 212 images), focal loss (for extreme imbalance; ours is 2.9:1)
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 5 ----------------------------------------------------------------------------------
+\begin{frame}{Training methodology (identical for all models)}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Optimiser & AdamW; lr $10^{-4}$ (CNNs) / $5\times10^{-5}$ (ViT); weight decay $10^{-4}$ / 0.05\\
+Schedule & 2 warm-up epochs, cosine decay to 0 at epoch 30 (per step)\\
+Batch, epochs & 32 (fits for all models); $\le$ 30 epochs; early stopping on val macro-F1, patience 5, best weights kept\\
+Augmentation & train only: flip, $\pm15^\circ$, zoom 0.9--1.1, shift $\pm5\%$, contrast, brightness\\
+Precision, seeds & mixed precision; seeds 42, 43, 44 $\rightarrow$ mean $\pm$ sd\\
+Hardware & \R{env.gpu} 6 GB; PyTorch \R{env.torch}\\
+Evaluation & test once per run (logged); macro-P/R/F1, accuracy, confusion matrix, OvR ROC-AUC, PR-AUC, bootstrap 95\% CI, McNemar, params, GMACs, latency\\
+\bottomrule
+\end{tabularx}
+\vspace{0.2cm}
+\muted{No hyper-parameter tuning: Report~1 values used unchanged for all models (equal budget). Every deviation is logged in \texttt{docs/decisions.md}.}
+\end{frame}
+
+% 6 ----------------------------------------------------------------------------------
+\begin{frame}{Training process: learning curves}
+\centering
+\includegraphics[height=0.6\textheight]{fig_learning_curves.png}\\[0pt]
+\muted{ViT-B/16 adapts fastest (val macro-F1 \R{vit.ep1valf1} after epoch 1, CNNs \R{eff.ep1valf1} / \R{res.ep1valf1}); all models fit the training set almost perfectly. Best epochs (seeds 42/43/44): EfficientNet-B0 \R{eff.bestepochs}, ResNet50 \R{res.bestepochs}, ViT-B/16 \R{vit.bestepochs}. Time per epoch: \R{eff.epochtime} / \R{res.epochtime} / \R{vit.epochtime} s.}
+\end{frame}
+
+% 7 ----------------------------------------------------------------------------------
+\begin{frame}{Test results (425 images, mean $\pm$ sd over 3 seeds)}
+\centering
+\resizebox{\textwidth}{!}{\input{../../results/tables/test_performance.tex}}
+\vspace{0.4cm}
+\begin{itemize}
+\item ViT-B/16 best in every seed: its weakest run (\R{vit.macro_f1.min}) beats the best CNN run (\R{eff.macro_f1.max})
+\item But margins are small (\R{diff.vit.eff.f1} / \R{diff.vit.res.f1} macro-F1) and inside single-run 95\% CIs (ViT seed 42: \R{vit.s42.testf1ci}); McNemar significant in \R{mc.nsig} of \R{mc.n} paired tests
+\item Validation ranked EfficientNet-B0 first (\R{eff.valf1} vs \R{vit.valf1}): $\approx$425 images resolve about 1 point
+\end{itemize}
+\end{frame}
+
+% 8 ----------------------------------------------------------------------------------
+\begin{frame}{Confusion matrices and per-class F1}
+\centering
+\includegraphics[height=0.46\textheight]{fig_confusion.png}\\[2pt]
+\includegraphics[height=0.3\textheight]{fig_per_class_f1.png}
+\end{frame}
+
+% 9 ----------------------------------------------------------------------------------
+\begin{frame}{ROC and precision--recall curves (one-vs-rest)}
+\centering
+\includegraphics[height=0.38\textheight]{fig_roc.png}\\[2pt]
+\includegraphics[height=0.38\textheight]{fig_pr.png}
+\end{frame}
+
+% 10 ---------------------------------------------------------------------------------
+\begin{frame}{Cost versus performance}
+\centering
+\includegraphics[height=0.38\textheight]{fig_cost_vs_f1.png}\\[2pt]
+\resizebox{0.88\textwidth}{!}{\input{../../results/tables/cost.tex}}\\[3pt]
+\muted{EfficientNet-B0: \R{ratio.vit.eff.gmacs}$\times$ less compute and \R{ratio.vit.eff.cpu}$\times$ faster on the CPU than ViT-B/16. ResNet50 is dominated by EfficientNet-B0 (larger, slower on CPU, lower macro-F1); it is only fastest on the GPU at batch 1.}
+\end{frame}
+
+% 11 ---------------------------------------------------------------------------------
+\begin{frame}{Error analysis and RQ3 (naive split)}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Errors}
+\begin{itemize}\small
+\item Main confusion for every model: glioma $\leftrightarrow$ meningioma (\R{eff.glimenshare}\% / \R{res.glimenshare}\% / \R{vit.glimenshare}\% of errors) $\Rightarrow$ H2b holds
+\item \R{n.test.testing.gli} glioma images from the official \emph{Testing} folder: \R{eff.err.testing.gli} / \R{res.err.testing.gli} / \R{vit.err.testing.gli} errors; for ViT-B/16 these are \emph{all} its glioma errors
+\item Error rate, Testing vs Training folder (ViT): \R{vit.err.testing.pct}\% vs \R{vit.err.training.pct}\% $\Rightarrow$ label/source problem? Grad-CAM in Stage 3
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{RQ3: same model, naive image-level split}\\[2pt]
+\includegraphics[width=\textwidth]{fig_rq3.png}\\
+\small EfficientNet-B0 (best on validation): headline gain only \R{rq3.diff.macro_f1} macro-F1 points, yet all \R{rq3.group.n} leaked test images are correct and all \R{rq3.nerr} errors fall on independent images.
+\end{columns}
+\end{frame}
+
+% 12 ---------------------------------------------------------------------------------
+\begin{frame}{Conclusions and next stage}
+\begin{itemize}
+\item \textbf{RQ2:} ViT-B/16 is the most accurate (macro-F1 \R{vit.macro_f1}), consistently but by a small, statistically uncertain margin $\Rightarrow$ H2a not supported
+\item \textbf{Cost:} EfficientNet-B0 is within ViT's confidence intervals at 1/\R{ratio.vit.eff.gmacs} of the compute $\Rightarrow$ H2c supported; model for the CPU app
+\item \textbf{Errors} are mostly data questions (glioma/meningioma/pituitary; Testing-folder glioma images), not architecture questions
+\item \textbf{RQ3:} leakage is fully exploited but hidden in the headline score $\Rightarrow$ H3 partly supported; analyse per image, not only the total
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Stage 3:} Grad-CAM on correct and incorrect predictions (RQ4: lesion or shortcut?), Gradio application with the selected model, GitHub repository, final report and paper.
+\end{frame}
+
+\end{document}

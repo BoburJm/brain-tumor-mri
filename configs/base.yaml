@@ -1,0 +1,19 @@
+# Shared training protocol - identical for all models (Report 1, Table 6; decisions D7-D8).
+# Model files override only what Report 1 fixes per model (learning rate, weight decay)
+# and the memory layout / micro-batch (no effect on the mathematics, see D12).
+# Write floats as 1.0e-4, not 1e-4 (PyYAML would read "1e-4" as a string).
+data:
+  split_csv: data/splits/split_seed42.csv
+  cache_dir: cache
+train:
+  batch_size: 32
+  micro_batch: 32        # < batch_size -> gradient accumulation, same update (D12)
+  max_epochs: 30
+  warmup_epochs: 2       # linear warm-up, then cosine decay to 0 at epoch 30 (per step)
+  patience: 5            # early stopping on validation macro-F1, best checkpoint kept
+  amp: true              # mixed precision (float16 autocast + GradScaler)
+  eval_batch_size: 64
+optimizer:               # AdamW
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+seeds: [42, 43, 44]

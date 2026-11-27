@@ -1,0 +1,193 @@
+label,k,path,plane
+glioma_tumor,1,Training/glioma_tumor/gg (511).jpg,axial
+glioma_tumor,2,Training/glioma_tumor/gg (285).jpg,coronal
+glioma_tumor,3,Training/glioma_tumor/gg (104).jpg,sagittal
+glioma_tumor,4,Training/glioma_tumor/gg (684).jpg,coronal
+glioma_tumor,5,Training/glioma_tumor/gg (314).jpg,coronal
+glioma_tumor,6,Training/glioma_tumor/gg (793).jpg,coronal
+glioma_tumor,7,Training/glioma_tumor/gg (596).jpg,axial
+glioma_tumor,8,Training/glioma_tumor/gg (448).jpg,coronal
+glioma_tumor,9,Training/glioma_tumor/gg (734).jpg,axial
+glioma_tumor,10,Training/glioma_tumor/gg (289).jpg,coronal
+glioma_tumor,11,Training/glioma_tumor/gg (550).jpg,axial
+glioma_tumor,12,Training/glioma_tumor/gg (723).jpg,sagittal
+glioma_tumor,13,Training/glioma_tumor/gg (240).jpg,sagittal
+glioma_tumor,14,Training/glioma_tumor/gg (719).jpg,coronal
+glioma_tumor,15,Training/glioma_tumor/gg (618).jpg,axial
+glioma_tumor,16,Training/glioma_tumor/gg (499).jpg,axial
+glioma_tumor,17,Training/glioma_tumor/gg (111).jpg,sagittal
+glioma_tumor,18,Training/glioma_tumor/gg (88).jpg,sagittal
+glioma_tumor,19,Training/glioma_tumor/gg (267).jpg,sagittal
+glioma_tumor,20,Testing/glioma_tumor/image(88).jpg,axial
+glioma_tumor,21,Training/glioma_tumor/gg (31).jpg,sagittal
+glioma_tumor,22,Training/glioma_tumor/gg (760).jpg,coronal
+glioma_tumor,23,Training/glioma_tumor/gg (269).jpg,sagittal
+glioma_tumor,24,Training/glioma_tumor/gg (234).jpg,sagittal
+glioma_tumor,25,Training/glioma_tumor/gg (216).jpg,sagittal
+glioma_tumor,26,Training/glioma_tumor/gg (810).jpg,coronal
+glioma_tumor,27,Training/glioma_tumor/gg (567).jpg,axial
+glioma_tumor,28,Training/glioma_tumor/gg (730).jpg,axial
+glioma_tumor,29,Training/glioma_tumor/gg (743).jpg,axial
+glioma_tumor,30,Training/glioma_tumor/gg (268).jpg,sagittal
+glioma_tumor,31,Training/glioma_tumor/gg (732).jpg,axial
+glioma_tumor,32,Testing/glioma_tumor/image(4).jpg,axial
+glioma_tumor,33,Training/glioma_tumor/gg (421).jpg,coronal
+glioma_tumor,34,Training/glioma_tumor/gg (5).jpg,axial
+glioma_tumor,35,Training/glioma_tumor/gg (446).jpg,coronal
+glioma_tumor,36,Training/glioma_tumor/gg (769).jpg,coronal
+glioma_tumor,37,Training/glioma_tumor/gg (291).jpg,coronal
+glioma_tumor,38,Training/glioma_tumor/gg (231).jpg,sagittal
+glioma_tumor,39,Training/glioma_tumor/gg (283).jpg,coronal
+glioma_tumor,40,Training/glioma_tumor/gg (369).jpg,sagittal
+glioma_tumor,41,Training/glioma_tumor/gg (682).jpg,coronal
+glioma_tumor,42,Training/glioma_tumor/gg (14).jpg,axial
+glioma_tumor,43,Training/glioma_tumor/gg (118).jpg,sagittal
+glioma_tumor,44,Training/glioma_tumor/gg (296).jpg,coronal
+glioma_tumor,45,Training/glioma_tumor/gg (11).jpg,axial
+glioma_tumor,46,Training/glioma_tumor/gg (71).jpg,sagittal
+glioma_tumor,47,Training/glioma_tumor/gg (357).jpg,sagittal
+glioma_tumor,48,Training/glioma_tumor/gg (790).jpg,coronal
+meningioma_tumor,1,Training/meningioma_tumor/m3 (198).jpg,sagittal
+meningioma_tumor,2,Training/meningioma_tumor/m2 (46).jpg,coronal
+meningioma_tumor,3,Training/meningioma_tumor/m1(186).jpg,axial
+meningioma_tumor,4,Training/meningioma_tumor/m3 (189).jpg,sagittal
+meningioma_tumor,5,Training/meningioma_tumor/m1(101).jpg,axial
+meningioma_tumor,6,Training/meningioma_tumor/m2 (164).jpg,coronal
+meningioma_tumor,7,Training/meningioma_tumor/m1(118).jpg,axial
+meningioma_tumor,8,Training/meningioma_tumor/m2 (3).jpg,coronal
+meningioma_tumor,9,Training/meningioma_tumor/m1(63).jpg,axial
+meningioma_tumor,10,Training/meningioma_tumor/m (99).jpg,axial
+meningioma_tumor,11,Training/meningioma_tumor/m1(108).jpg,coronal
+meningioma_tumor,12,Training/meningioma_tumor/m2 (159).jpg,coronal
+meningioma_tumor,13,Training/meningioma_tumor/m (101).jpg,axial
+meningioma_tumor,14,Training/meningioma_tumor/m1(198).jpg,axial
+meningioma_tumor,15,Training/meningioma_tumor/m1(102).jpg,axial
+meningioma_tumor,16,Training/meningioma_tumor/m3 (178).jpg,sagittal
+meningioma_tumor,17,Training/meningioma_tumor/m1(36).jpg,axial
+meningioma_tumor,18,Training/meningioma_tumor/m2 (108).jpg,coronal
+meningioma_tumor,19,Training/meningioma_tumor/m1(34).jpg,axial
+meningioma_tumor,20,Training/meningioma_tumor/m1(52).jpg,axial
+meningioma_tumor,21,Training/meningioma_tumor/m2 (167).jpg,coronal
+meningioma_tumor,22,Training/meningioma_tumor/m1(65).jpg,axial
+meningioma_tumor,23,Training/meningioma_tumor/m3 (97).jpg,sagittal
+meningioma_tumor,24,Training/meningioma_tumor/m1(51).jpg,axial
+meningioma_tumor,25,Training/meningioma_tumor/m (115).jpg,axial
+meningioma_tumor,26,Training/meningioma_tumor/m3 (60).jpg,sagittal
+meningioma_tumor,27,Training/meningioma_tumor/m3 (135).jpg,axial
+meningioma_tumor,28,Training/meningioma_tumor/m (156).jpg,axial
+meningioma_tumor,29,Training/meningioma_tumor/m1(47).jpg,axial
+meningioma_tumor,30,Training/meningioma_tumor/m (121).jpg,axial
+meningioma_tumor,31,Training/meningioma_tumor/m3 (47).jpg,sagittal
+meningioma_tumor,32,Training/meningioma_tumor/m1(196).jpg,axial
+meningioma_tumor,33,Training/meningioma_tumor/m (189).jpg,axial
+meningioma_tumor,34,Training/meningioma_tumor/m1(91).jpg,axial
+meningioma_tumor,35,Training/meningioma_tumor/m2 (57).jpg,sagittal
+meningioma_tumor,36,Training/meningioma_tumor/m2 (11).jpg,coronal
+meningioma_tumor,37,Training/meningioma_tumor/m1(76).jpg,axial
+meningioma_tumor,38,Training/meningioma_tumor/m1(69).jpg,axial
+meningioma_tumor,39,Training/meningioma_tumor/m2 (158).jpg,coronal
+meningioma_tumor,40,Training/meningioma_tumor/m (153).jpg,axial
+meningioma_tumor,41,Training/meningioma_tumor/m2 (139).jpg,coronal
+meningioma_tumor,42,Training/meningioma_tumor/m1(94).jpg,sagittal
+meningioma_tumor,43,Training/meningioma_tumor/m2 (151).jpg,coronal
+meningioma_tumor,44,Training/meningioma_tumor/m1(165).jpg,coronal
+meningioma_tumor,45,Testing/meningioma_tumor/image(51).jpg,coronal
+meningioma_tumor,46,Training/meningioma_tumor/m3 (185).jpg,sagittal
+meningioma_tumor,47,Training/meningioma_tumor/m1(67).jpg,axial
+meningioma_tumor,48,Training/meningioma_tumor/m3 (172).jpg,sagittal
+pituitary_tumor,1,Training/pituitary_tumor/p (294).jpg,sagittal
+pituitary_tumor,2,Training/pituitary_tumor/p (311).jpg,sagittal
+pituitary_tumor,3,Training/pituitary_tumor/p (283).jpg,sagittal
+pituitary_tumor,4,Training/pituitary_tumor/p (285).jpg,sagittal
+pituitary_tumor,5,Training/pituitary_tumor/p (652).jpg,axial
+pituitary_tumor,6,Training/pituitary_tumor/p (233).jpg,sagittal
+pituitary_tumor,7,Training/pituitary_tumor/p (404).jpg,sagittal
+pituitary_tumor,8,Training/pituitary_tumor/p (12).jpg,axial
+pituitary_tumor,9,Training/pituitary_tumor/p (505).jpg,coronal
+pituitary_tumor,10,Training/pituitary_tumor/p (207).jpg,sagittal
+pituitary_tumor,11,Training/pituitary_tumor/p (573).jpg,sagittal
+pituitary_tumor,12,Training/pituitary_tumor/p (795).jpg,axial
+pituitary_tumor,13,Training/pituitary_tumor/p (319).jpg,sagittal
+pituitary_tumor,14,Training/pituitary_tumor/p (379).jpg,coronal
+pituitary_tumor,15,Training/pituitary_tumor/p (525).jpg,coronal
+pituitary_tumor,16,Training/pituitary_tumor/p (572).jpg,axial
+pituitary_tumor,17,Training/pituitary_tumor/p (707).jpg,axial
+pituitary_tumor,18,Training/pituitary_tumor/p (747).jpg,coronal
+pituitary_tumor,19,Training/pituitary_tumor/p (438).jpg,sagittal
+pituitary_tumor,20,Training/pituitary_tumor/p (728).jpg,axial
+pituitary_tumor,21,Training/pituitary_tumor/p (209).jpg,sagittal
+pituitary_tumor,22,Training/pituitary_tumor/p (670).jpg,axial
+pituitary_tumor,23,Training/pituitary_tumor/p (38).jpg,coronal
+pituitary_tumor,24,Training/pituitary_tumor/p (118).jpg,sagittal
+pituitary_tumor,25,Training/pituitary_tumor/p (603).jpg,axial
+pituitary_tumor,26,Training/pituitary_tumor/p (28).jpg,axial
+pituitary_tumor,27,Training/pituitary_tumor/p (273).jpg,sagittal
+pituitary_tumor,28,Training/pituitary_tumor/p (44).jpg,coronal
+pituitary_tumor,29,Training/pituitary_tumor/p (228).jpg,sagittal
+pituitary_tumor,30,Training/pituitary_tumor/p (563).jpg,axial
+pituitary_tumor,31,Training/pituitary_tumor/p (149).jpg,sagittal
+pituitary_tumor,32,Training/pituitary_tumor/p (348).jpg,coronal
+pituitary_tumor,33,Training/pituitary_tumor/p (727).jpg,axial
+pituitary_tumor,34,Training/pituitary_tumor/p (140).jpg,sagittal
+pituitary_tumor,35,Training/pituitary_tumor/p (448).jpg,sagittal
+pituitary_tumor,36,Training/pituitary_tumor/p (511).jpg,coronal
+pituitary_tumor,37,Training/pituitary_tumor/p (441).jpg,sagittal
+pituitary_tumor,38,Training/pituitary_tumor/p (479).jpg,coronal
+pituitary_tumor,39,Training/pituitary_tumor/p (666).jpg,axial
+pituitary_tumor,40,Training/pituitary_tumor/p (216).jpg,sagittal
+pituitary_tumor,41,Training/pituitary_tumor/p (611).jpg,axial
+pituitary_tumor,42,Training/pituitary_tumor/p (514).jpg,coronal
+pituitary_tumor,43,Training/pituitary_tumor/p (79).jpg,coronal
+pituitary_tumor,44,Training/pituitary_tumor/p (73).jpg,sagittal
+pituitary_tumor,45,Training/pituitary_tumor/p (561).jpg,axial
+pituitary_tumor,46,Training/pituitary_tumor/p (364).jpg,coronal
+pituitary_tumor,47,Training/pituitary_tumor/p (412).jpg,sagittal
+pituitary_tumor,48,Training/pituitary_tumor/p (618).jpg,axial
+no_tumor,1,Training/no_tumor/image(34).jpg,axial
+no_tumor,2,Training/no_tumor/image(193).jpg,axial
+no_tumor,3,Training/no_tumor/image(222).jpg,axial
+no_tumor,4,Training/no_tumor/image(276).jpg,axial
+no_tumor,5,Training/no_tumor/2.jpg,axial
+no_tumor,6,Training/no_tumor/image(288).jpg,axial
+no_tumor,7,Training/no_tumor/image (41).jpg,axial
+no_tumor,8,Training/no_tumor/image (43).jpg,axial
+no_tumor,9,Training/no_tumor/image (44).jpg,axial
+no_tumor,10,Training/no_tumor/image (57).jpg,axial
+no_tumor,11,Training/no_tumor/image(112).jpg,sagittal
+no_tumor,12,Training/no_tumor/image (63).jpg,axial
+no_tumor,13,Training/no_tumor/image(18).jpg,axial
+no_tumor,14,Training/no_tumor/image(299).jpg,coronal
+no_tumor,15,Training/no_tumor/image(94).jpg,sagittal
+no_tumor,16,Training/no_tumor/image(304).jpg,sagittal
+no_tumor,17,Training/no_tumor/image (12).jpg,axial
+no_tumor,18,Training/no_tumor/image(313).jpg,coronal
+no_tumor,19,Training/no_tumor/image(284).jpg,coronal
+no_tumor,20,Training/no_tumor/image(176).jpg,axial
+no_tumor,21,Training/no_tumor/image(88).jpg,sagittal
+no_tumor,22,Training/no_tumor/image (45).jpg,sagittal
+no_tumor,23,Training/no_tumor/8.jpg,axial
+no_tumor,24,Training/no_tumor/image(123).jpg,coronal
+no_tumor,25,Training/no_tumor/image (51).jpg,axial
+no_tumor,26,Training/no_tumor/image(39).jpg,axial
+no_tumor,27,Training/no_tumor/image(124).jpg,axial
+no_tumor,28,Training/no_tumor/image (15).jpg,axial
+no_tumor,29,Training/no_tumor/image(4).jpg,coronal
+no_tumor,30,Training/no_tumor/image(267).jpg,sagittal
+no_tumor,31,Training/no_tumor/image(133).jpg,axial
+no_tumor,32,Training/no_tumor/image(66).jpg,axial
+no_tumor,33,Training/no_tumor/image(240).jpg,axial
+no_tumor,34,Training/no_tumor/image(300).jpg,axial
+no_tumor,35,Training/no_tumor/image(269).jpg,coronal
+no_tumor,36,Training/no_tumor/5.jpg,coronal
+no_tumor,37,Training/no_tumor/image(114).jpg,sagittal
+no_tumor,38,Training/no_tumor/image(241).jpg,axial
+no_tumor,39,Training/no_tumor/image(178).jpg,coronal
+no_tumor,40,Training/no_tumor/image(291).jpg,axial
+no_tumor,41,Training/no_tumor/image(297).jpg,axial
+no_tumor,42,Training/no_tumor/image(11).jpg,axial
+no_tumor,43,Training/no_tumor/image(6).jpg,axial
+no_tumor,44,Training/no_tumor/image(166).jpg,axial
+no_tumor,45,Training/no_tumor/image (42).jpg,axial
+no_tumor,46,Training/no_tumor/image(87).jpg,sagittal
+no_tumor,47,Training/no_tumor/image(119).jpg,sagittal
+no_tumor,48,Training/no_tumor/image(327).jpg,coronal

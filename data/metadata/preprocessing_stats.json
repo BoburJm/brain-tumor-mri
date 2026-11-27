@@ -1,0 +1,30 @@
+{
+ "image_size": 224,
+ "background_share_before": 0.447,
+ "background_share_after": 0.371,
+ "images_cropped": 2526,
+ "fallback_full_frame": 298,
+ "median_crop_share": 0.784,
+ "by_class": {
+  "glioma_tumor": {
+   "before": 0.506,
+   "after": 0.401
+  },
+  "meningioma_tumor": {
+   "before": 0.487,
+   "after": 0.378
+  },
+  "no_tumor": {
+   "before": 0.365,
+   "after": 0.386
+  },
+  "pituitary_tumor": {
+   "before": 0.342,
+   "after": 0.32
+  }
+ },
+ "train_mean_std_0_1": [
+  0.2005,
+  0.1871
+ ]
+}

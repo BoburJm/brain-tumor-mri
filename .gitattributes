@@ -1,0 +1,5 @@
+# Keep text files byte-identical (LF) on every platform - the split file must never change.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,9 @@
+path,label,y,pred,conf
+Training/meningioma_tumor/m1(135).jpg,meningioma_tumor,1,2,0.9940222
+Training/glioma_tumor/gg (460).jpg,glioma_tumor,0,1,0.97383964
+Training/meningioma_tumor/m (128).jpg,meningioma_tumor,1,3,0.96613985
+Testing/glioma_tumor/image(3).jpg,glioma_tumor,0,2,0.94509166
+Testing/glioma_tumor/image(85).jpg,glioma_tumor,0,1,0.9212467
+Training/meningioma_tumor/m3 (61).jpg,meningioma_tumor,1,3,0.886977
+Testing/glioma_tumor/image(15).jpg,glioma_tumor,0,1,0.8779751
+Training/meningioma_tumor/m1(19).jpg,meningioma_tumor,1,3,0.87020576
