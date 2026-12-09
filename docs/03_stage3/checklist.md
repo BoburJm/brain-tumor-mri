@@ -30,12 +30,12 @@
 
 ## 4. Documents (5 pts)
 - [x] Final report PDF (`final_report.pdf`)
-- [x] Scientific paper PDF (`paper.pdf`, IMRaD)
+- [x] Scientific paper (`paper.docx` + `paper.pdf`, IEEE conference format as in the example, IMRaD sections)
 - [x] Every number cross-checked against results files (all via `\R{}` from `results/numbers.tex`; audit numbers re-checked against `data/metadata/`)
 - [x] Title pages without "Variant 4"
 - [ ] Supervisor name on the title pages (`meta.tex`)
 
 ## 5. Presentation and defense (5 pts)
-- [x] 15 slides PDF (`slides3.pdf`, + 2 backup slides)
+- [x] 15 slides PPTX (`slides3.pptx` + `slides3.pdf`, + 2 backup slides, new design)
 - [ ] Demo rehearsed offline (no internet needed at defense: checkpoints already downloaded)
 - [x] Answers prepared (`defense_prep.md`)

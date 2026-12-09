@@ -39,3 +39,7 @@ data/_download/
 # course assignment (teacher document) - not published
 docs/00_assignment/
 docs/original_document/
+
+# example paper from another author (format reference only) - not published
+docs/example/
+*.tmp

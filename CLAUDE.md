@@ -96,12 +96,20 @@ Additional Stage 3 rules:
 - [x] GitHub repository (public): https://github.com/BoburJm/brain-tumor-mri
 - [x] Stage 3 (9 Dec 2026): Grad-CAM (`scripts/gradcam.py`), app (`app/app.py`, tests), checkpoints in
       Release `checkpoints-v1` + `scripts/download_checkpoints.py`, README, LICENSE
-- [x] Stage 3 documents (9 Dec 2026): `docs/03_stage3/final_report.tex` (27 p.), `paper.tex` (IMRaD, 7 p.),
-      `slides3.tex` (15 + 2 backup); compile in docs/03_stage3/ with tectonic. Edit the .tex files directly
-      (the report was assembled once from report2.tex + new sections; there is no build script in the repo).
-      Shared macros (supervisor, date, repo URL) in `docs/03_stage3/meta.tex`. Defense notes: `defense_prep.md`.
-- [ ] Supervisor name in `docs/03_stage3/meta.tex` (user will provide), then recompile the three PDFs
+- [x] Stage 3 documents (9 Dec 2026):
+      - final report: `docs/03_stage3/final_report.tex` (27 p.), compile in docs/03_stage3/ with tectonic; edit the
+        .tex directly (assembled once from report2.tex + new sections).
+      - paper: Word, IEEE conference format like the user's example (`docs/example/`, not in git), IMRaD sections,
+        built by `scripts/build_paper_docx.py --pdf` from `docs/03_stage3/paper_template.docx` -> paper.docx/.pdf.
+      - presentation: PowerPoint (user wants PPTX, and a design different from Stage 2), built by
+        `scripts/build_slides_pptx.py --pdf` -> slides3.pptx/.pdf (15 + 2 backup).
+      - both scripts read numbers via `scripts/docgen.py` (numbers.tex, data/metadata, results/tables) and the
+        supervisor/date from `docs/03_stage3/meta.tex`. Defense notes: `defense_prep.md`.
+- [ ] Supervisor name in `docs/03_stage3/meta.tex` (user will provide), then recompile the report and rerun
+      both build scripts
 - [ ] Defense: rehearse the demo (`docs/03_stage3/defense_prep.md`)
+- [ ] Submission on the course platform and defense: 11 Dec 2026 (upload final_report.pdf, paper.pdf or paper.docx,
+      slides3.pptx or slides3.pdf + repository link)
 
 ## Stage 2 environment (how to run)
 - venv: `.venv` (Python 3.12, torch 2.14.1+cu126). Run code as `.venv/Scripts/python.exe -m src.train ...`.

@@ -15,3 +15,6 @@ tqdm==4.70.1
 pytest==9.2.0
 # Stage 3 application
 gradio==6.33.0
+# Stage 3 documents (scripts/build_paper_docx.py, scripts/build_slides_pptx.py)
+python-docx==1.2.0
+python-pptx==1.0.2
