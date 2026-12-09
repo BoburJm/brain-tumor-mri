@@ -135,6 +135,12 @@ def stage3(summary):
                          f"{bs['all']['mean']:.3f} $\\pm$ {bs['all']['sd']:.3f}",
                          f"{sa['corr_pred_vs_second_class_map']['mean']:.2f}",
                          f"{sa['corr_trained_vs_random_weights_map']['mean']:.2f}"])
+        for m in MODELS:                       # the hard Testing-folder images (Stage 2 error analysis)
+            d = pd.read_csv(RES / "gradcam" / f"{m}_cam_stats.csv")
+            t = d[d.origin_folder == "Testing"]
+            put(f"gc.{KEY[m]}.head.testing", f3(t.head_share.mean()))
+            put(f"gc.{KEY[m]}.border.testing", f3(t.border_share.mean()))
+            put("gc.ntesting", str(len(t)))
         ha = g["models"][MODELS[0]]["head_area_fraction"]["mean"]
         put("gc.headarea", f3(ha)); put("gc.borderarea", f3(g["border_area_fraction"]))
         put("gc.nrandom", str(g["models"][MODELS[0]]["sanity"]["n_random_images"]))

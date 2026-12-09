@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.9]{helvet}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../results/figures/}{../../results/figures/gradcam/}{../01_stage1/figures/}}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\hypersetup{pdftitle={Leakage-Controlled Comparison of CNNs and a Vision Transformer for Brain Tumor MRI Classification},pdfauthor={Bobur Jamoliddinov}}
+\input{../../results/numbers.tex}
+\input{meta.tex}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Leakage-Controlled Comparison of CNNs and a Vision Transformer for Brain Tumor MRI Classification, with a Grad-CAM Shortcut Analysis}\\[10pt]
+{\normalsize Bobur Jamoliddinov}\\[2pt]
+{\small Tashkent University of Information Technologies, Group 210-25 SIR \quad|\quad Supervisor: \supervisor \quad|\quad \docdate}
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+
+\begin{abstract}
+\noindent \textbf{Background.} Deep learning studies on public brain tumor MRI collections report accuracies of 95--99\%, but the collections contain duplicated images and their official splits are rarely audited. \textbf{Methods.} We audited the \emph{Brain Tumor Classification (MRI)} dataset (3,264 slices; glioma, meningioma, pituitary tumor, no tumor) with perceptual hashing, built a de-duplicated, group-aware split (\R{n.train}/\R{n.val}/\R{n.test} images), and trained ResNet50, EfficientNet-B0 and ViT-B/16 under one protocol with three seeds each, evaluating each run once on the held-out test subset. We repeated the best model on a naive image-level split, and measured with Grad-CAM how much of each explanation map lies inside the head and in the image border. \textbf{Results.} 65.7\% of the official test images are copies of training images. On the clean split, ViT-B/16 reached a test macro-F1 of \R{vit.macro_f1}, EfficientNet-B0 \R{eff.macro_f1} and ResNet50 \R{res.macro_f1}; the margins lie within single-run bootstrap intervals, while EfficientNet-B0 was \R{ratio.vit.eff.cpu} times faster on a CPU than ViT-B/16. The naive split changed macro-F1 by only \R{rq3.diff.macro_f1} points, yet all \R{rq3.group.n} leaked test images were classified correctly. The CNN Grad-CAM maps placed \R{gc.eff.head}--\R{gc.res.head} of their mass inside the head (uniform map: \R{gc.headarea}) and \R{gc.res.border}--\R{gc.eff.border} in the border, for correct and incorrect predictions alike; ViT-B/16 maps stayed at the chance level with both Grad-CAM and attention rollout. \textbf{Conclusions.} With leakage controlled, the three model families differ by at most \R{diff.vit.res.f1} in mean macro-F1 but by more than an order of magnitude in compute; headline scores do not reveal leakage; and the CNNs show no sign of a border or padding shortcut. Code, results and a Gradio application are public.
+
+\smallskip
+\noindent\textbf{Keywords:} brain tumor classification, MRI, data leakage, vision transformer, EfficientNet, Grad-CAM, shortcut learning
+\end{abstract}
+
+%=====================================================================================
+\section{Introduction}
+
+Automatic classification of brain tumors from MRI is a standard application of transfer learning. After early work on the three-class Figshare collection \cite{cheng2015,swati2019,rehman2020,badza2020}, four-class collections with an additional no-tumor class were published on Kaggle \cite{bhuvaji2020,nickparvar2021}, and recent studies report 96--99\% accuracy on them with CNNs and Vision Transformers (ViTs) \cite{reddy2024,disci2025,cakmak2025}. On the dataset studied here, a 2025 study reported 98.73\% with an image-level split and no duplicate removal \cite{rasheed2025}.
+
+Such numbers depend on the independence of the test images. Wallis and Buvat \cite{wallis2022} showed that a widely used brain tumor MRI dataset can be classified without tumor information, and Vangala et al.\ \cite{vangala2026} found close training duplicates for 28.8\% of the test images of a public corpus. Explanation maps such as Grad-CAM \cite{selvaraju2017} are frequently shown, but rarely used to \emph{test} whether a model relies on such artefacts; and saliency methods themselves need sanity checks \cite{adebayo2018}.
+
+We address four research questions on the \emph{Brain Tumor Classification (MRI)} dataset \cite{bhuvaji2020}: \textbf{RQ1} how much of the dataset and of its official test folder is duplicated; \textbf{RQ2} how ResNet50, EfficientNet-B0 and ViT-B/16 compare in macro-F1, errors and cost on a leakage-free split; \textbf{RQ3} how much a naive image-level split inflates the score; and \textbf{RQ4} whether the models' explanations lie on the head or on borders and padding. Hypotheses for RQ2 and RQ3 were fixed before training: \textbf{H2a} ViT-B/16 (ImageNet-1k pretraining only) does not beat the CNNs beyond seed variation; \textbf{H2b} glioma$\leftrightarrow$meningioma is the most frequent confusion; \textbf{H2c} EfficientNet-B0 lies within the confidence interval of the best model at a fraction of its cost; \textbf{H3} a naive split gives a clearly higher score, concentrated on duplicated images.
+
+\textbf{Contributions:} (i) a per-file audit and a de-duplicated, group-aware split of the dataset; (ii) a controlled three-model comparison with seeds, bootstrap intervals, paired tests and cost; (iii) a measurement of the inflation from a naive split, separated by duplicate status; (iv) a quantitative Grad-CAM shortcut test with sanity checks and a second method for the ViT; (v) open code and an application that reproduce every reported number.
+
+%=====================================================================================
+\section{Materials and Methods}
+
+\subsection{Dataset and audit}
+The dataset \cite{bhuvaji2020} has 3,264 greyscale JPEG slices in \texttt{Training} (2,870) and \texttt{Testing} (394) folders, without patient identifiers. All image pairs were compared with a 64-bit perceptual hash and the correlation of $64\times64$ thumbnails; \emph{duplicates} (identical pixels, or correlation $\ge0.98$ and hash distance $\le2$) and \emph{same-scan neighbours} (correlation $\ge0.90$, distance $\le6$; adjacent slices) were confirmed visually.
+
+\subsection{Split and preprocessing}
+The folders were merged, one file was kept per duplicate cluster, and same-scan neighbours were grouped; the 2,269 groups of the remaining 2,824 images were split 70/15/15 stratified by class with seed 42 (\R{n.train} / \R{n.val} / \R{n.test} images). Preprocessing: head crop (largest connected component above grey level 15, 3\% margin), zero-padding to a square, resizing to $224\times224$, three channels, ImageNet normalisation. Augmentation (training only): flip, rotation $\pm15^\circ$, zoom $\pm10\%$, translation $\pm5\%$, contrast and brightness jitter.
+
+\subsection{Models and training}
+torchvision ResNet50 \cite{he2016}, EfficientNet-B0 \cite{tan2019} and ViT-B/16 \cite{dosovitskiy2021}, all with ImageNet-1k weights, a new 4-way linear head and full fine-tuning. Loss: class-weighted cross-entropy with $w_c=N/(Kn_c)$, which makes the risk the average of the per-class mean losses. AdamW (learning rate $10^{-4}$, weight decay $10^{-4}$; ViT $5\cdot10^{-5}$ and 0.05), 2 warm-up epochs and cosine decay, batch 32, at most 30 epochs, early stopping on validation macro-F1 (patience 5), mixed precision, seeds 42, 43, 44. No hyper-parameters were tuned; every choice was fixed on the validation subset before testing, and each final run was evaluated once on the test subset by a script that refuses a second evaluation and logs every evaluation.
+
+\subsection{Evaluation}
+Primary metric: macro-F1 on the 425 test images; also accuracy, per-class recall and F1, macro ROC-AUC and PR-AUC. Uncertainty: 95\% percentile bootstrap intervals (2,000 resamples) per run \cite{efron1979}; exact McNemar tests between models with the same seed \cite{mcnemar1947,dietterich1998}. Cost: parameters, multiply--accumulate operations, CPU and GPU latency for one image.
+
+\subsection{Naive split (RQ3)}
+The model with the best mean validation macro-F1 (EfficientNet-B0) was retrained with the identical protocol on a naive image-level random split of all 3,264 files (duplicates included), and its test images were grouped by whether they have a copy or a same-scan image in the naive training subset.
+
+\subsection{Explainability and shortcut metric (RQ4)}
+Grad-CAM \cite{selvaraju2017} weights the activations $A^k$ of a target layer by the spatially averaged gradient of the class logit, $L^c=\mathrm{ReLU}(\sum_k \alpha_k^c A^k)$ with $\alpha_k^c=\frac{1}{hw}\sum_{ij}\partial y^c/\partial A^k_{ij}$, upsampled to $224\times224$. Target layers: \texttt{layer4[-1]} (ResNet50), \texttt{features[-1]} (EfficientNet-B0), and for ViT-B/16 the LayerNorm before the last self-attention with the 196 patch tokens reshaped to $14\times14$. Attention rollout \cite{abnar2020} served as a gradient-free second method for ViT-B/16. For each model, the checkpoint of the seed with the best validation macro-F1 explained all test images for their logged predicted class. Without tumor masks we measured where the maps put their mass: the \emph{head share} (fraction of the map inside the head mask, preprocessed pixel $>15$) and the \emph{border share} (fraction in the outer 10\% frame), compared with the area fractions a uniform map would give. Sanity checks: correlation with the map of the second most likely class, correlation with the map of a randomly initialised network \cite{adebayo2018}, and determinism.
+
+%=====================================================================================
+\section{Results}
+
+\subsection{Dataset audit (RQ1)}
+440 of the 3,264 files (13.5\%) are redundant copies; 259 of the 394 official test files (65.7\%) also exist in the training folder, including all 105 no-tumor test images; two duplicate clusters carry contradictory labels. Image width and height alone separate tumor from no-tumor images with 0.854 balanced accuracy, a source shortcut that the head crop and padding are designed to remove.
+
+\subsection{Model comparison (RQ2)}
+ViT-B/16 obtained the best test scores and led in every seed (Table~\ref{tab:perf}); its advantage over EfficientNet-B0 was \R{diff.vit.eff.f1} in mean macro-F1, smaller than the width of a single run's bootstrap interval (e.g.\ ViT-B/16 seed 42: \R{vit.s42.testf1ci}). Only \R{mc.nsig} of the \R{mc.n} McNemar tests was significant at 5\%, and on validation EfficientNet-B0 ranked first (\R{eff.valf1}). All models separate the classes almost perfectly in a threshold-free sense (macro ROC-AUC $\ge$ \R{res.macro_roc_auc_ovr.min}). Glioma$\leftrightarrow$meningioma was the most frequent confusion for every model (\R{eff.glimenshare}\% of the errors of EfficientNet-B0, \R{vit.glimenshare}\% for ViT-B/16; Figure~\ref{fig:cm}), much of it from \R{n.test.testing.gli} glioma images of the official Testing folder. Costs differ far more than accuracy (Figure~\ref{fig:cost}): ViT-B/16 needs \R{ratio.vit.eff.gmacs} times the operations of EfficientNet-B0 and \R{vit.latcpu}~ms instead of \R{eff.latcpu}~ms per image on a CPU.
+
+\begin{table}[H]
+\caption{Test performance on the 425 held-out images, mean $\pm$ sd over three seeds.}
+\label{tab:perf}
+\footnotesize\centering
+\input{../../results/tables/test_performance.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_confusion.png}
+\caption{Test confusion matrices pooled over three seeds per model (share of the true class and count).}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_cost_vs_f1.png}
+\caption{Test macro-F1 against compute per image (left) and CPU latency (right), log scale.}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Naive split (RQ3)}
+On the naive split, \R{rq3.ndup} test images (\R{rq3.dupshare}\%) have an exact or near-exact copy in training. EfficientNet-B0 reached a naive test macro-F1 of \R{rq3.naive.macro_f1} against \R{rq3.clean.macro_f1} on the clean split (Table~\ref{tab:rq3}), a change of only \R{rq3.diff.macro_f1} points. Within the naive test subset, however, every one of the \R{rq3.group.n} images with a related image in training was classified correctly, and all errors fell on images without one.
+
+\begin{table}[H]
+\caption{The same model and protocol on the clean split and on a naive image-level split.}
+\label{tab:rq3}
+\footnotesize\centering
+\input{../../results/tables/rq3.tex}
+\end{table}
+
+\subsection{Explainability (RQ4)}
+The sanity checks passed for all models: maps for the predicted and the second class were nearly uncorrelated (mean $r$ = \R{gc.eff.corr2}, \R{gc.res.corr2}, \R{gc.vit.corr2} for EfficientNet-B0, ResNet50, ViT-B/16), maps of randomly initialised networks were unrelated to the trained ones ($r$ = \R{gc.eff.corrrnd}, \R{gc.res.corrrnd}, \R{gc.vit.corrrnd}), and repeated computations were identical. Table~\ref{tab:xai} gives the shortcut metric. The CNN maps lie on the head (\R{gc.eff.head} and \R{gc.res.head} of the mass vs.\ \R{gc.headarea} for a uniform map) and rarely on the border (\R{gc.eff.border}, \R{gc.res.border} vs.\ \R{gc.borderarea}); correct and incorrect predictions do not differ (Mann--Whitney $p$ = \R{gc.eff.mwp} and \R{gc.res.mwp}). On the \R{gc.ntesting} hard Testing-folder images the head share was even higher (\R{gc.eff.head.testing}, \R{gc.res.head.testing}), and the maps of the misclassified gliomas lie on the lesion (Figure~\ref{fig:compare}). ViT-B/16 maps put \R{gc.vit.head} of their mass on the head and \R{gc.vit.border} on the border, i.e.\ at the chance level; attention rollout gave \R{gc.roll.head} and \R{gc.roll.border}, although its maps were uncorrelated with the Grad-CAM maps of the same images (mean $r$ = \R{gc.roll.corr}).
+
+\begin{table}[H]
+\caption{Share of the explanation mass inside the head and in the 10\% border frame (425 test images; mean $\pm$ sd, and means for correct / incorrect predictions) and sanity correlations.}
+\label{tab:xai}
+\scriptsize\centering
+\input{../../results/tables/gradcam.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{gradcam_compare.png}
+\caption{Grad-CAM of the three models on the same test images: one correctly classified image per class and the two most confident errors shared by all models (red: wrong prediction).}
+\label{fig:compare}
+\end{figure}
+
+%=====================================================================================
+\section{Discussion}
+
+\textbf{Principal findings.} Once duplicates are removed and the test subset is used once, three very different architectures end up within \R{diff.vit.res.f1} of each other in mean macro-F1, and the residual errors concentrate on the same data problems: glioma/meningioma/pituitary distinctions and a group of Testing-folder glioma images from a different source, possibly mislabelled \cite{nickparvar2021}. The decisive difference is cost. This supports deploying the efficient CNN, as done in our application.
+
+\textbf{Hypotheses.} H2a is not supported: ViT-B/16 led in every seed by more than the seed standard deviation, plausibly because the torchvision weights were trained with the data-efficient DeiT recipe \cite{touvron2021}; but its advantage lies within the bootstrap intervals and reached significance in only \R{mc.nsig} of \R{mc.n} paired tests. H2b is supported, with the qualification that a large share of these confusions stems from the Testing-folder gliomas. H2c is supported: EfficientNet-B0's mean macro-F1 lies inside the bootstrap interval of \R{h2c.eff.inside} of the three ViT runs. H3 is partly supported: the leakage is fully exploited at the image level, but the headline difference is small because the model is near the ceiling and the naive test subset contains more hard Testing-folder images.
+
+\textbf{Explainability.} For the CNNs the explanations argue against a border or padding shortcut, the main risk identified by the audit; the crop-and-pad preprocessing appears to have removed it. The CNN errors are not associated with off-head attention: the models look at the lesion and still confuse classes. For ViT-B/16, two independent methods spread the mass at the chance level. Since black background patches carry no class information, this more likely reflects the known tendency of ViTs to route global information through low-information background tokens \cite{darcet2024} than a shortcut; explanation maps alone cannot decide this, and an interventional test is needed.
+
+\textbf{Relation to the literature.} Our scores are a few points below the 98--99\% often reported on these collections \cite{rasheed2025,reddy2024}. Given that two thirds of the official test images of this dataset are training copies, and that leaked images were all classified correctly in our naive-split experiment, part of that gap is plausibly due to evaluation protocol rather than to model quality.
+
+\textbf{Limitations.} Without patient identifiers, group-aware splitting cannot link different-looking slices of one patient, so all results are an upper bound on patient-level performance. The validation and test subsets have about 425 images each, too few to rank models one point apart. RQ3 used one seed. No hyper-parameters were tuned. Without tumor masks the localisation of the maps was judged visually; Grad-CAM maps are coarse. Labels were used as distributed, and only one public dataset of 2D slices was studied.
+
+%=====================================================================================
+\section{Conclusion}
+
+On a leakage-free split of a public brain tumor MRI dataset, ResNet50, EfficientNet-B0 and ViT-B/16 differ by at most \R{diff.vit.res.f1} in mean macro-F1 but by more than an order of magnitude in compute; EfficientNet-B0 is the best trade-off. A naive split inflates the score through leaked images that a headline number does not reveal. Grad-CAM, used as a quantitative test with sanity checks, shows that the CNNs base their decisions on the head and not on borders or padding, while transformer explanations remain inconclusive. We recommend that studies on these collections report a duplicate audit and a quantitative explanation check alongside accuracy.
+
+\textbf{Data and code availability.} Dataset: \cite{bhuvaji2020} (Kaggle). Code, split file, results, figures and the Gradio application: \url{\repourl}; checkpoints: release \texttt{checkpoints-v1} of the same repository.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cheng2015} J. Cheng \emph{et al.}, ``Enhanced performance of brain tumor classification via tumor region augmentation and partition,'' \emph{PLoS ONE}, vol. 10, no. 10, e0140381, 2015.
+\bibitem{swati2019} Z. N. K. Swati \emph{et al.}, ``Brain tumor classification for MR images using transfer learning and fine-tuning,'' \emph{Computerized Medical Imaging and Graphics}, vol. 75, pp. 34--46, 2019.
+\bibitem{rehman2020} A. Rehman, S. Naz, M. I. Razzak, F. Akram, and M. Imran, ``A deep learning-based framework for automatic brain tumors classification using transfer learning,'' \emph{Circuits, Systems, and Signal Processing}, vol. 39, pp. 757--775, 2020.
+\bibitem{badza2020} M. M. Bad\v{z}a and M. \v{C}. Barjaktarovi\'c, ``Classification of brain tumors from MRI images using a convolutional neural network,'' \emph{Applied Sciences}, vol. 10, no. 6, 1999, 2020.
+\bibitem{bhuvaji2020} S. Bhuvaji, A. Kadam, P. Bhumkar, S. Dedge, and S. Kanchan, ``Brain Tumor Classification (MRI),'' Kaggle, 2020. doi: 10.34740/KAGGLE/DSV/1183165.
+\bibitem{nickparvar2021} M. Nickparvar, ``Brain Tumor MRI Dataset,'' Kaggle, 2021. \url{https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset}.
+\bibitem{reddy2024} C. K. K. Reddy \emph{et al.}, ``A fine-tuned vision transformer based enhanced multi-class brain tumor classification using MRI scan imagery,'' \emph{Frontiers in Oncology}, vol. 14, 1400341, 2024.
+\bibitem{disci2025} R. Disci, F. Gurcan, and A. Soylu, ``Advanced brain tumor classification in MR images using transfer learning and pre-trained deep CNN models,'' \emph{Cancers}, vol. 17, no. 1, 121, 2025.
+\bibitem{cakmak2025} Y. Cakmak and I. Pacal, ``Comparative analysis of transformer architectures for brain tumor classification,'' \emph{Exploration of Medicine}, vol. 6, 1001377, 2025.
+\bibitem{rasheed2025} M. Rasheed, S. Iqbal, A. Jaffar, and S. Akram, ``Advanced deep learning-based brain tumor classification using a novel customized CNN and optimized residual network,'' \emph{PLoS ONE}, vol. 20, no. 10, e0334430, 2025.
+\bibitem{wallis2022} D. Wallis and I. Buvat, ``Clever Hans effect found in a widely used brain tumour MRI dataset,'' \emph{Medical Image Analysis}, 102368, 2022.
+\bibitem{vangala2026} B. P. Vangala, S. Guda, L. Peddi, and N. Vangala, ``Scores that hold, benchmarks that leak: measuring dataset contamination in public brain-tumor MRI classification,'' arXiv:2610.00421, 2026.
+\bibitem{selvaraju2017} R. R. Selvaraju \emph{et al.}, ``Grad-CAM: visual explanations from deep networks via gradient-based localization,'' in \emph{Proc. IEEE ICCV}, 2017, pp. 618--626.
+\bibitem{adebayo2018} J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt, and B. Kim, ``Sanity checks for saliency maps,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2018.
+\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE CVPR}, 2016, pp. 770--778.
+\bibitem{tan2019} M. Tan and Q. V. Le, ``EfficientNet: rethinking model scaling for convolutional neural networks,'' in \emph{Proc. ICML}, 2019, pp. 6105--6114.
+\bibitem{dosovitskiy2021} A. Dosovitskiy \emph{et al.}, ``An image is worth 16x16 words: transformers for image recognition at scale,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{efron1979} B. Efron, ``Bootstrap methods: another look at the jackknife,'' \emph{The Annals of Statistics}, vol. 7, no. 1, pp. 1--26, 1979.
+\bibitem{mcnemar1947} Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol. 12, no. 2, pp. 153--157, 1947.
+\bibitem{dietterich1998} T. G. Dietterich, ``Approximate statistical tests for comparing supervised classification learning algorithms,'' \emph{Neural Computation}, vol. 10, no. 7, pp. 1895--1923, 1998.
+\bibitem{abnar2020} S. Abnar and W. Zuidema, ``Quantifying attention flow in transformers,'' in \emph{Proc. ACL}, 2020.
+\bibitem{touvron2021} H. Touvron \emph{et al.}, ``Training data-efficient image transformers \& distillation through attention,'' in \emph{Proc. ICML}, 2021, pp. 10347--10357.
+\bibitem{darcet2024} T. Darcet, M. Oquab, J. Mairal, and P. Bojanowski, ``Vision transformers need registers,'' in \emph{Proc. ICLR}, 2024.
+\end{thebibliography}
+
+\end{document}

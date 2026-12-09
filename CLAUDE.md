@@ -96,7 +96,12 @@ Additional Stage 3 rules:
 - [x] GitHub repository (public): https://github.com/BoburJm/brain-tumor-mri
 - [x] Stage 3 (9 Dec 2026): Grad-CAM (`scripts/gradcam.py`), app (`app/app.py`, tests), checkpoints in
       Release `checkpoints-v1` + `scripts/download_checkpoints.py`, README, LICENSE
-- [ ] Stage 3 documents: final report, paper (IMRaD), final presentation; defense preparation
+- [x] Stage 3 documents (9 Dec 2026): `docs/03_stage3/final_report.tex` (27 p.), `paper.tex` (IMRaD, 7 p.),
+      `slides3.tex` (15 + 2 backup); compile in docs/03_stage3/ with tectonic. Edit the .tex files directly
+      (the report was assembled once from report2.tex + new sections; there is no build script in the repo).
+      Shared macros (supervisor, date, repo URL) in `docs/03_stage3/meta.tex`. Defense notes: `defense_prep.md`.
+- [ ] Supervisor name in `docs/03_stage3/meta.tex` (user will provide), then recompile the three PDFs
+- [ ] Defense: rehearse the demo (`docs/03_stage3/defense_prep.md`)
 
 ## Stage 2 environment (how to run)
 - venv: `.venv` (Python 3.12, torch 2.14.1+cu126). Run code as `.venv/Scripts/python.exe -m src.train ...`.
