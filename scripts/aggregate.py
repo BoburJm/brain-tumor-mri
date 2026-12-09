@@ -97,6 +97,91 @@ def write_readme_results(summary):
     readme.write_text(new, encoding="utf-8")
 
 
+def readme_block(tag, lines):
+    """Replace the text between <!-- tag:start --> and <!-- tag:end --> in README.md."""
+    readme = ROOT / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    start, end = f"<!-- {tag}:start -->", f"<!-- {tag}:end -->"
+    if start in text and end in text:
+        nl = "\n"
+        text = text[:text.index(start) + len(start)] + nl + nl.join(lines) + nl + text[text.index(end):]
+        readme.write_text(text, encoding="utf-8")
+
+
+def stage3(summary):
+    """Stage 3 numbers: Grad-CAM analysis (scripts/gradcam.py) and app latency (scripts/app_latency.py)."""
+    gfile, afile = RES / "gradcam" / "summary.json", RES / "app_latency.json"
+    if gfile.exists():
+        g = json.loads(gfile.read_text())
+        summary["gradcam"] = g
+        rows = []
+        for m in MODELS:
+            r, k = g["models"][m], KEY[m]
+            hs, bs, sa = r["head_share"], r["border_share"], r["sanity"]
+            put(f"gc.{k}.run", r["run"].replace("_", r"\_")); put(f"gc.{k}.seed", str(r["seed"]))
+            put(f"gc.{k}.head", f3(hs["all"]["mean"])); put(f"gc.{k}.headsd", f3(hs["all"]["sd"]))
+            put(f"gc.{k}.head.ok", f3(hs["correct"]["mean"])); put(f"gc.{k}.head.bad", f3(hs["incorrect"]["mean"]))
+            put(f"gc.{k}.border", f3(bs["all"]["mean"])); put(f"gc.{k}.bordersd", f3(bs["all"]["sd"]))
+            put(f"gc.{k}.border.ok", f3(bs["correct"]["mean"])); put(f"gc.{k}.border.bad", f3(bs["incorrect"]["mean"]))
+            put(f"gc.{k}.nbad", str(r["n_incorrect"]))
+            put(f"gc.{k}.agree", str(r["fp32_agreement_with_logged_predictions"]))
+            put(f"gc.{k}.corr2", f"{sa['corr_pred_vs_second_class_map']['mean']:.2f}")
+            put(f"gc.{k}.corrrnd", f"{sa['corr_trained_vs_random_weights_map']['mean']:.2f}")
+            put(f"gc.{k}.det", f"{sa['determinism_max_abs_diff']:.0f}")
+            p = r["head_share_correct_vs_incorrect_mannwhitney_p"]
+            put(f"gc.{k}.mwp", None if p is None else (f"{p:.2f}" if p >= 0.01 else "$<$0.01"))
+            rows.append([DISPLAY[m], str(r["seed"]), f"{hs['all']['mean']:.3f} $\\pm$ {hs['all']['sd']:.3f}",
+                         f3(hs["correct"]["mean"]), f3(hs["incorrect"]["mean"]),
+                         f"{bs['all']['mean']:.3f} $\\pm$ {bs['all']['sd']:.3f}",
+                         f"{sa['corr_pred_vs_second_class_map']['mean']:.2f}",
+                         f"{sa['corr_trained_vs_random_weights_map']['mean']:.2f}"])
+        ha = g["models"][MODELS[0]]["head_area_fraction"]["mean"]
+        put("gc.headarea", f3(ha)); put("gc.borderarea", f3(g["border_area_fraction"]))
+        put("gc.nrandom", str(g["models"][MODELS[0]]["sanity"]["n_random_images"]))
+        ro = g.get("vit_attention_rollout")
+        if ro:
+            put("gc.roll.head", f3(ro["head_share"]["all"]["mean"]))
+            put("gc.roll.border", f3(ro["border_share"]["all"]["mean"]))
+            put("gc.roll.head.ok", f3(ro["head_share"]["correct"]["mean"]))
+            put("gc.roll.head.bad", f3(ro["head_share"]["incorrect"]["mean"]))
+            put("gc.roll.corr", f"{ro['corr_with_gradcam']['mean']:.2f}")
+            rows.append(["ViT-B/16, attention rollout", str(g["models"]["vit_b_16"]["seed"]),
+                         f"{ro['head_share']['all']['mean']:.3f} $\\pm$ {ro['head_share']['all']['sd']:.3f}",
+                         f3(ro["head_share"]["correct"]["mean"]), f3(ro["head_share"]["incorrect"]["mean"]),
+                         f"{ro['border_share']['all']['mean']:.3f} $\\pm$ {ro['border_share']['all']['sd']:.3f}",
+                         "--", "--"])
+        rows.append(["Uniform map (chance level)", "--", f3(ha), "--", "--", f3(g["border_area_fraction"]), "--", "--"])
+        tex_table(RES / "tables/gradcam.tex", ["Model", "Seed", "Head share", "Correct", "Incorrect", "Border share",
+                                                "$r$ (2nd class)", "$r$ (random)"], rows, "lccccccc")
+        md = ["| Model (seed) | Inside head: all / correct / incorrect | Border frame |", "|---|---|---|"]
+        for m in MODELS:
+            r = g["models"][m]
+            md.append(f"| {DISPLAY[m]} (s{r['seed']}), Grad-CAM | {r['head_share']['all']['mean']:.3f} / "
+                      f"{r['head_share']['correct']['mean']:.3f} / {r['head_share']['incorrect']['mean']:.3f} | "
+                      f"{r['border_share']['all']['mean']:.3f} |")
+        if ro:
+            md.append(f"| ViT-B/16 (s{g['models']['vit_b_16']['seed']}), attention rollout | "
+                      f"{ro['head_share']['all']['mean']:.3f} / {ro['head_share']['correct']['mean']:.3f} / "
+                      f"{ro['head_share']['incorrect']['mean']:.3f} | {ro['border_share']['all']['mean']:.3f} |")
+        md.append(f"| Uniform map (chance level) | {ha:.3f} | {g['border_area_fraction']:.3f} |")
+        readme_block("gradcam", md)
+    if afile.exists():
+        a = json.loads(afile.read_text())
+        summary["app_latency"] = a
+        for m in MODELS:
+            r, k = a["models"][m], KEY[m]
+            put(f"app.{k}.load", f"{r['load_s']:.2f}"); put(f"app.{k}.ms", f"{r['latency_ms_median']:.0f}")
+            put(f"app.{k}.p90", f"{r['latency_ms_p90']:.0f}")
+        put("app.n", str(a["n_timed"])); put("app.threads", str(a["torch_threads"]))
+        md = ["| Model | Checkpoint (best validation seed) | Load time | CPU time per image (incl. Grad-CAM) |",
+              "|---|---|---|---|"]
+        md += [f"| {DISPLAY[m]} | `{a['models'][m]['run']}` | {a['models'][m]['load_s']:.2f} s | "
+               f"{a['models'][m]['latency_ms_median']:.0f} ms |" for m in MODELS]
+        md += ["", f"Median of {a['n_timed']} validation images after {a['n_warmup']} warm-up runs, "
+               f"`scripts/app_latency.py` -> `results/app_latency.json` (CPU: {a['cpu']}, {a['torch_threads']} threads)."]
+        readme_block("app", md)
+
+
 def main():
     (RES / "tables").mkdir(parents=True, exist_ok=True)
     runs = {m: {s: load_run(f"{m}_s{s}") for s in SEEDS} for m in MODELS}
@@ -407,6 +492,7 @@ def main():
         put("testlog.n", str(len(lg))); put("testlog.unique", str(lg.run.nunique()))
         summary["test_evaluation_log_rows"] = len(lg)
 
+    stage3(summary)
     write_readme_results(summary)
     (RES / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
     tex = ["% generated by scripts/aggregate.py - do not edit",

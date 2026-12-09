@@ -1,0 +1,426 @@
+path,label,origin_folder,pred,p_pred,correct,head_share,border_share,head_area,corr_second_class
+Training/glioma_tumor/gg (101).jpg,glioma_tumor,Training,0,0.99154,True,0.96938,0.01844,0.64314,-0.10051
+Training/glioma_tumor/gg (104).jpg,glioma_tumor,Training,0,0.99969,True,0.97638,0.01227,0.66783,-0.06162
+Training/glioma_tumor/gg (107).jpg,glioma_tumor,Training,0,0.99977,True,0.98123,0.01592,0.69340,-0.14885
+Training/glioma_tumor/gg (112).jpg,glioma_tumor,Training,0,0.99983,True,0.99139,0.02710,0.78876,-0.11407
+Training/glioma_tumor/gg (117).jpg,glioma_tumor,Training,0,0.99976,True,0.95125,0.01337,0.61007,-0.19313
+Training/glioma_tumor/gg (120).jpg,glioma_tumor,Training,0,0.99785,True,0.96275,0.00833,0.61079,-0.18441
+Training/glioma_tumor/gg (128).jpg,glioma_tumor,Training,0,0.99976,True,0.89781,0.03210,0.61478,-0.24282
+Training/glioma_tumor/gg (132).jpg,glioma_tumor,Training,0,0.98322,True,0.98169,0.01503,0.67313,0.25664
+Training/glioma_tumor/gg (173).jpg,glioma_tumor,Training,0,0.99883,True,0.97512,0.00682,0.60158,-0.27775
+Training/glioma_tumor/gg (174).jpg,glioma_tumor,Training,0,0.97040,True,0.97604,0.00749,0.64192,0.39551
+Training/glioma_tumor/gg (194).jpg,glioma_tumor,Training,0,0.99998,True,0.96564,0.02085,0.64328,-0.20544
+Training/glioma_tumor/gg (209).jpg,glioma_tumor,Training,0,0.99990,True,0.98347,0.02352,0.67734,-0.18683
+Training/glioma_tumor/gg (223).jpg,glioma_tumor,Training,0,0.99855,True,0.91558,0.01273,0.66643,-0.04288
+Training/glioma_tumor/gg (225).jpg,glioma_tumor,Training,0,0.99999,True,0.97608,0.00795,0.65796,-0.32088
+Training/glioma_tumor/gg (235).jpg,glioma_tumor,Training,0,0.99973,True,0.99164,0.01195,0.74289,-0.12442
+Training/glioma_tumor/gg (236).jpg,glioma_tumor,Training,0,0.99991,True,0.99055,0.01215,0.73288,-0.11152
+Training/glioma_tumor/gg (237).jpg,glioma_tumor,Training,0,0.99964,True,0.94936,0.00891,0.59796,-0.21725
+Training/glioma_tumor/gg (244).jpg,glioma_tumor,Training,0,0.99658,True,0.96093,0.00883,0.57781,-0.25839
+Training/glioma_tumor/gg (255).jpg,glioma_tumor,Training,0,0.99771,True,0.98018,0.01932,0.64573,-0.17524
+Training/glioma_tumor/gg (258).jpg,glioma_tumor,Training,0,0.99725,True,0.96114,0.01084,0.58323,-0.21188
+Training/glioma_tumor/gg (265).jpg,glioma_tumor,Training,0,0.99946,True,0.98096,0.00296,0.50638,-0.04793
+Training/glioma_tumor/gg (27).jpg,glioma_tumor,Training,0,0.99905,True,0.98769,0.01159,0.69661,-0.32948
+Training/glioma_tumor/gg (273).jpg,glioma_tumor,Training,0,0.99910,True,0.96180,0.01018,0.59863,-0.12368
+Training/glioma_tumor/gg (275).jpg,glioma_tumor,Training,0,0.99615,True,0.98274,0.00857,0.63267,-0.00728
+Training/glioma_tumor/gg (276).jpg,glioma_tumor,Training,0,0.99853,True,0.98551,0.00917,0.63672,0.00108
+Training/glioma_tumor/gg (277).jpg,glioma_tumor,Training,0,0.98246,True,0.98477,0.01283,0.64007,0.73969
+Training/glioma_tumor/gg (278).jpg,glioma_tumor,Training,0,0.99880,True,0.97438,0.01136,0.63596,-0.34934
+Training/glioma_tumor/gg (279).jpg,glioma_tumor,Training,0,0.99950,True,0.96664,0.00996,0.62087,-0.35251
+Training/glioma_tumor/gg (29).jpg,glioma_tumor,Training,0,0.99377,True,0.98639,0.01379,0.71154,0.16763
+Training/glioma_tumor/gg (291).jpg,glioma_tumor,Training,0,0.99965,True,0.96930,0.00656,0.51016,-0.03749
+Training/glioma_tumor/gg (297).jpg,glioma_tumor,Training,0,0.99991,True,0.98327,0.00697,0.60718,-0.04430
+Training/glioma_tumor/gg (299).jpg,glioma_tumor,Training,0,0.99982,True,0.97064,0.00694,0.60599,-0.11882
+Training/glioma_tumor/gg (307).jpg,glioma_tumor,Training,0,0.99986,True,0.93733,0.00430,0.50983,-0.34174
+Training/glioma_tumor/gg (308).jpg,glioma_tumor,Training,0,0.99997,True,0.94484,0.00876,0.51230,-0.03529
+Training/glioma_tumor/gg (319).jpg,glioma_tumor,Training,0,0.99851,True,0.96260,0.00979,0.60812,-0.27068
+Training/glioma_tumor/gg (333).jpg,glioma_tumor,Training,0,0.99947,True,0.96609,0.00744,0.57440,-0.22454
+Training/glioma_tumor/gg (347).jpg,glioma_tumor,Training,0,0.99929,True,0.95056,0.00626,0.57420,-0.10334
+Training/glioma_tumor/gg (348).jpg,glioma_tumor,Training,0,0.99995,True,0.92967,0.00791,0.59230,-0.10389
+Training/glioma_tumor/gg (349).jpg,glioma_tumor,Training,0,0.99985,True,0.93955,0.00693,0.59469,-0.22038
+Training/glioma_tumor/gg (361).jpg,glioma_tumor,Training,0,0.99878,True,0.98778,0.01381,0.67486,-0.01826
+Training/glioma_tumor/gg (375).jpg,glioma_tumor,Training,0,0.99907,True,0.92573,0.00805,0.55265,-0.24192
+Training/glioma_tumor/gg (378).jpg,glioma_tumor,Training,0,0.99720,True,0.95584,0.00643,0.57537,-0.10590
+Training/glioma_tumor/gg (391).jpg,glioma_tumor,Training,0,0.99983,True,0.95740,0.00665,0.58624,-0.02160
+Training/glioma_tumor/gg (392).jpg,glioma_tumor,Training,0,0.99980,True,0.95588,0.00446,0.54446,-0.23765
+Training/glioma_tumor/gg (394).jpg,glioma_tumor,Training,0,0.99990,True,0.95961,0.00685,0.56748,-0.08553
+Training/glioma_tumor/gg (402).jpg,glioma_tumor,Training,0,0.99984,True,0.97402,0.00965,0.57378,-0.22584
+Training/glioma_tumor/gg (403).jpg,glioma_tumor,Training,0,0.99938,True,0.98406,0.00812,0.57717,-0.06265
+Training/glioma_tumor/gg (428).jpg,glioma_tumor,Training,0,0.99950,True,0.96643,0.00695,0.59277,-0.08737
+Training/glioma_tumor/gg (43).jpg,glioma_tumor,Training,0,0.98155,True,0.97938,0.01510,0.67259,0.11077
+Training/glioma_tumor/gg (435).jpg,glioma_tumor,Training,0,0.80726,True,0.98624,0.01432,0.69436,0.35904
+Training/glioma_tumor/gg (44).jpg,glioma_tumor,Training,0,0.99981,True,0.96356,0.01301,0.63485,-0.20356
+Training/glioma_tumor/gg (453).jpg,glioma_tumor,Training,0,0.98578,True,0.99151,0.01154,0.64722,0.15452
+Training/glioma_tumor/gg (454).jpg,glioma_tumor,Training,0,0.99945,True,0.97227,0.01232,0.69723,-0.06475
+Training/glioma_tumor/gg (460).jpg,glioma_tumor,Training,0,0.98369,True,0.98825,0.01787,0.70781,-0.20520
+Training/glioma_tumor/gg (467).jpg,glioma_tumor,Training,0,0.99983,True,0.87895,0.02025,0.60874,-0.09631
+Training/glioma_tumor/gg (472).jpg,glioma_tumor,Training,0,0.99980,True,0.97960,0.02466,0.67026,-0.22707
+Training/glioma_tumor/gg (481).jpg,glioma_tumor,Training,0,0.99997,True,0.98000,0.01523,0.62245,-0.18942
+Training/glioma_tumor/gg (488).jpg,glioma_tumor,Training,0,0.99567,True,0.99117,0.00643,0.57500,0.78203
+Training/glioma_tumor/gg (491).jpg,glioma_tumor,Training,0,0.99975,True,0.98873,0.00940,0.62221,-0.15619
+Training/glioma_tumor/gg (492).jpg,glioma_tumor,Training,0,0.99864,True,0.98704,0.00996,0.62496,-0.26455
+Training/glioma_tumor/gg (493).jpg,glioma_tumor,Training,0,0.99520,True,0.98560,0.01217,0.63078,0.57060
+Training/glioma_tumor/gg (494).jpg,glioma_tumor,Training,0,0.99943,True,0.98461,0.01906,0.64389,0.10192
+Training/glioma_tumor/gg (495).jpg,glioma_tumor,Training,0,0.99953,True,0.98510,0.02106,0.65053,-0.23387
+Training/glioma_tumor/gg (509).jpg,glioma_tumor,Training,3,0.56312,False,0.97963,0.01006,0.57900,0.88072
+Training/glioma_tumor/gg (517).jpg,glioma_tumor,Training,0,0.99979,True,0.91793,0.02859,0.59598,-0.21235
+Training/glioma_tumor/gg (520).jpg,glioma_tumor,Training,0,0.99997,True,0.97881,0.01007,0.56575,-0.19438
+Training/glioma_tumor/gg (527).jpg,glioma_tumor,Training,0,1.00000,True,0.97801,0.01572,0.61266,-0.24869
+Training/glioma_tumor/gg (531).jpg,glioma_tumor,Training,0,0.99596,True,0.91956,0.02186,0.56810,-0.02907
+Training/glioma_tumor/gg (54).jpg,glioma_tumor,Training,0,0.99994,True,0.97732,0.01398,0.69426,-0.18484
+Training/glioma_tumor/gg (544).jpg,glioma_tumor,Training,1,0.94495,False,0.94244,0.01574,0.56210,0.38617
+Training/glioma_tumor/gg (545).jpg,glioma_tumor,Training,0,0.99734,True,0.86292,0.01957,0.54532,-0.16816
+Training/glioma_tumor/gg (558).jpg,glioma_tumor,Training,0,0.99916,True,0.93201,0.02546,0.60254,-0.23450
+Training/glioma_tumor/gg (559).jpg,glioma_tumor,Training,0,0.99997,True,0.93356,0.02385,0.59622,-0.29607
+Training/glioma_tumor/gg (560).jpg,glioma_tumor,Training,0,1.00000,True,0.97584,0.00832,0.61326,-0.33897
+Training/glioma_tumor/gg (563).jpg,glioma_tumor,Training,0,0.99984,True,0.95613,0.01938,0.55102,0.22571
+Training/glioma_tumor/gg (564).jpg,glioma_tumor,Training,0,0.99906,True,0.97013,0.01817,0.60258,0.32553
+Training/glioma_tumor/gg (577).jpg,glioma_tumor,Training,0,0.97949,True,0.97136,0.01616,0.60874,0.13100
+Training/glioma_tumor/gg (578).jpg,glioma_tumor,Training,0,0.99943,True,0.95388,0.01225,0.60045,-0.10187
+Training/glioma_tumor/gg (582).jpg,glioma_tumor,Training,0,0.99999,True,0.86325,0.01175,0.51535,-0.33153
+Training/glioma_tumor/gg (597).jpg,glioma_tumor,Training,0,0.99998,True,0.96232,0.01252,0.56003,-0.34576
+Training/glioma_tumor/gg (601).jpg,glioma_tumor,Training,0,0.99986,True,0.98086,0.01240,0.59955,-0.26469
+Training/glioma_tumor/gg (604).jpg,glioma_tumor,Training,0,0.99996,True,0.94638,0.02595,0.58243,-0.38197
+Training/glioma_tumor/gg (616).jpg,glioma_tumor,Training,0,0.99986,True,0.96899,0.01069,0.58588,-0.22866
+Training/glioma_tumor/gg (617).jpg,glioma_tumor,Training,0,0.99898,True,0.97431,0.01112,0.59829,-0.28994
+Training/glioma_tumor/gg (619).jpg,glioma_tumor,Training,0,0.99972,True,0.96716,0.01520,0.60379,0.33883
+Training/glioma_tumor/gg (622).jpg,glioma_tumor,Training,0,0.99997,True,0.96973,0.01494,0.57342,-0.39297
+Training/glioma_tumor/gg (623).jpg,glioma_tumor,Training,0,0.99950,True,0.97672,0.01218,0.58428,0.05435
+Training/glioma_tumor/gg (626).jpg,glioma_tumor,Training,0,0.99939,True,0.90881,0.01092,0.52974,-0.06750
+Training/glioma_tumor/gg (627).jpg,glioma_tumor,Training,0,0.99923,True,0.94065,0.01006,0.54648,-0.02275
+Training/glioma_tumor/gg (628).jpg,glioma_tumor,Training,0,0.99924,True,0.95745,0.00856,0.54414,-0.20633
+Training/glioma_tumor/gg (629).jpg,glioma_tumor,Training,0,0.97274,True,0.96079,0.02074,0.60523,0.05918
+Training/glioma_tumor/gg (634).jpg,glioma_tumor,Training,0,1.00000,True,0.98728,0.00900,0.59082,-0.34121
+Training/glioma_tumor/gg (635).jpg,glioma_tumor,Training,0,0.99999,True,0.98833,0.01398,0.59142,-0.30841
+Training/glioma_tumor/gg (648).jpg,glioma_tumor,Training,3,0.60007,False,0.91348,0.00632,0.57446,-0.01439
+Training/glioma_tumor/gg (680).jpg,glioma_tumor,Training,0,0.99988,True,0.97256,0.00545,0.54915,-0.06049
+Training/glioma_tumor/gg (683).jpg,glioma_tumor,Training,0,0.99967,True,0.98673,0.00347,0.53508,-0.08695
+Training/glioma_tumor/gg (684).jpg,glioma_tumor,Training,0,0.99972,True,0.97780,0.00351,0.53318,-0.18927
+Training/glioma_tumor/gg (688).jpg,glioma_tumor,Training,0,0.99163,True,0.97222,0.01392,0.53286,0.06099
+Training/glioma_tumor/gg (69).jpg,glioma_tumor,Training,0,0.99991,True,0.98657,0.00804,0.63608,-0.11137
+Training/glioma_tumor/gg (695).jpg,glioma_tumor,Training,0,0.99986,True,0.97491,0.01059,0.66181,-0.26833
+Training/glioma_tumor/gg (700).jpg,glioma_tumor,Training,0,0.89957,True,0.95469,0.01024,0.57316,0.89134
+Training/glioma_tumor/gg (701).jpg,glioma_tumor,Training,0,0.99901,True,0.97843,0.00739,0.58363,-0.25167
+Training/glioma_tumor/gg (721).jpg,glioma_tumor,Training,0,0.96484,True,0.94184,0.01008,0.65183,0.03060
+Training/glioma_tumor/gg (728).jpg,glioma_tumor,Training,0,0.99926,True,0.94945,0.00855,0.52587,-0.09696
+Training/glioma_tumor/gg (733).jpg,glioma_tumor,Training,0,0.99295,True,0.87250,0.01087,0.54363,0.57685
+Training/glioma_tumor/gg (754).jpg,glioma_tumor,Training,0,0.99968,True,0.97449,0.01129,0.56904,-0.15572
+Training/glioma_tumor/gg (755).jpg,glioma_tumor,Training,0,0.99461,True,0.97248,0.00991,0.58508,-0.10766
+Training/glioma_tumor/gg (757).jpg,glioma_tumor,Training,0,0.99828,True,0.93494,0.01160,0.56250,-0.03061
+Training/glioma_tumor/gg (758).jpg,glioma_tumor,Training,0,0.99944,True,0.94093,0.00952,0.56940,-0.03173
+Training/glioma_tumor/gg (766).jpg,glioma_tumor,Training,0,0.99996,True,0.96612,0.00647,0.58141,-0.08735
+Training/glioma_tumor/gg (767).jpg,glioma_tumor,Training,0,0.99999,True,0.96747,0.00669,0.57528,-0.21815
+Training/glioma_tumor/gg (768).jpg,glioma_tumor,Training,0,0.99988,True,0.95795,0.00833,0.57627,-0.04565
+Training/glioma_tumor/gg (769).jpg,glioma_tumor,Training,0,0.99991,True,0.96729,0.00738,0.58008,-0.10694
+Training/glioma_tumor/gg (80).jpg,glioma_tumor,Training,0,0.99818,True,0.97648,0.01634,0.65256,-0.12165
+Training/glioma_tumor/gg (81).jpg,glioma_tumor,Training,0,0.99951,True,0.97833,0.01291,0.65258,-0.12342
+Training/glioma_tumor/gg (820).jpg,glioma_tumor,Training,0,0.99959,True,0.97695,0.01079,0.57207,-0.27769
+Training/glioma_tumor/gg (821).jpg,glioma_tumor,Training,0,0.99995,True,0.98030,0.01026,0.57972,-0.36494
+Training/glioma_tumor/gg (87).jpg,glioma_tumor,Training,0,0.99959,True,0.98122,0.01409,0.70392,-0.04497
+Training/glioma_tumor/gg (96).jpg,glioma_tumor,Training,3,0.84847,False,0.97245,0.01116,0.68648,0.25606
+Training/meningioma_tumor/m (118).jpg,meningioma_tumor,Training,1,0.99810,True,0.99263,0.00553,0.61573,0.38224
+Training/meningioma_tumor/m (119).jpg,meningioma_tumor,Training,1,0.97279,True,0.98883,0.00799,0.61757,0.72368
+Training/meningioma_tumor/m (125).jpg,meningioma_tumor,Training,1,0.99956,True,0.97806,0.00954,0.57731,0.38581
+Training/meningioma_tumor/m (126).jpg,meningioma_tumor,Training,1,0.99783,True,0.99323,0.00757,0.57330,0.28212
+Training/meningioma_tumor/m (128).jpg,meningioma_tumor,Training,1,0.97701,True,0.92127,0.04498,0.62151,0.59875
+Training/meningioma_tumor/m (132).jpg,meningioma_tumor,Training,3,0.73592,False,0.90151,0.00583,0.56553,0.01799
+Training/meningioma_tumor/m (138).jpg,meningioma_tumor,Training,1,0.78608,True,0.96515,0.02515,0.59070,0.88645
+Training/meningioma_tumor/m (145).jpg,meningioma_tumor,Training,1,0.99849,True,0.98823,0.01556,0.67122,0.12304
+Training/meningioma_tumor/m (155).jpg,meningioma_tumor,Training,1,0.99973,True,0.97321,0.02230,0.60342,0.10314
+Training/meningioma_tumor/m (156).jpg,meningioma_tumor,Training,1,0.99948,True,0.98063,0.02284,0.59542,0.07886
+Training/meningioma_tumor/m (163).jpg,meningioma_tumor,Training,1,0.99996,True,0.99340,0.00651,0.61727,-0.05381
+Training/meningioma_tumor/m (172).jpg,meningioma_tumor,Training,1,0.99940,True,0.96911,0.01672,0.59642,-0.09151
+Training/meningioma_tumor/m (173).jpg,meningioma_tumor,Training,1,0.99986,True,0.97147,0.01715,0.60228,-0.10782
+Training/meningioma_tumor/m (174).jpg,meningioma_tumor,Training,1,0.99996,True,0.98060,0.01330,0.60712,-0.15704
+Training/meningioma_tumor/m (188).jpg,meningioma_tumor,Training,1,0.99992,True,0.95526,0.03153,0.59995,-0.04230
+Training/meningioma_tumor/m (190).jpg,meningioma_tumor,Training,1,0.99044,True,0.96953,0.05667,0.59540,-0.11022
+Training/meningioma_tumor/m (191).jpg,meningioma_tumor,Training,1,0.99976,True,0.97248,0.05089,0.59540,-0.09765
+Training/meningioma_tumor/m (192).jpg,meningioma_tumor,Training,1,0.99851,True,0.96447,0.06452,0.58831,-0.12257
+Training/meningioma_tumor/m (2).jpg,meningioma_tumor,Training,1,0.99971,True,0.98032,0.01978,0.65812,-0.08175
+Training/meningioma_tumor/m (200).jpg,meningioma_tumor,Training,1,0.99743,True,0.91028,0.00996,0.56093,-0.08031
+Training/meningioma_tumor/m (201).jpg,meningioma_tumor,Training,1,0.99901,True,0.98112,0.01774,0.63411,-0.06345
+Training/meningioma_tumor/m (25).jpg,meningioma_tumor,Training,1,0.99912,True,0.97196,0.01136,0.57241,-0.17616
+Training/meningioma_tumor/m (35).jpg,meningioma_tumor,Training,1,0.99838,True,0.94867,0.01194,0.54110,-0.14172
+Training/meningioma_tumor/m (44).jpg,meningioma_tumor,Training,1,0.99750,True,0.98885,0.00652,0.62821,0.32112
+Training/meningioma_tumor/m (56).jpg,meningioma_tumor,Training,1,0.99999,True,0.96437,0.01077,0.61350,-0.08411
+Training/meningioma_tumor/m (70).jpg,meningioma_tumor,Training,1,0.99981,True,0.94741,0.01573,0.60350,-0.11617
+Training/meningioma_tumor/m (80).jpg,meningioma_tumor,Training,1,0.82113,True,0.95412,0.01493,0.55515,0.74673
+Training/meningioma_tumor/m (83).jpg,meningioma_tumor,Training,1,0.99964,True,0.97148,0.01214,0.57793,0.06607
+Training/meningioma_tumor/m1(104).jpg,meningioma_tumor,Training,1,0.97238,True,0.99822,0.01053,0.75112,0.26352
+Training/meningioma_tumor/m1(106).jpg,meningioma_tumor,Training,1,0.99994,True,0.95255,0.02133,0.65487,-0.03797
+Training/meningioma_tumor/m1(11).jpg,meningioma_tumor,Training,1,1.00000,True,0.92812,0.12373,0.73521,-0.12755
+Training/meningioma_tumor/m1(114).jpg,meningioma_tumor,Training,1,0.99984,True,0.87938,0.03488,0.58966,-0.23877
+Training/meningioma_tumor/m1(117).jpg,meningioma_tumor,Training,1,0.99767,True,0.95273,0.00363,0.89611,0.90907
+Training/meningioma_tumor/m1(126).jpg,meningioma_tumor,Training,0,0.94446,False,0.99679,0.01719,0.90725,0.92620
+Training/meningioma_tumor/m1(127).jpg,meningioma_tumor,Training,1,0.99998,True,0.99573,0.00931,0.71915,-0.09665
+Training/meningioma_tumor/m1(131).jpg,meningioma_tumor,Training,1,0.99939,True,0.98241,0.00699,0.53835,-0.06315
+Training/meningioma_tumor/m1(135).jpg,meningioma_tumor,Training,2,0.89899,False,0.89435,0.05339,0.55242,-0.08548
+Training/meningioma_tumor/m1(144).jpg,meningioma_tumor,Training,1,0.99815,True,0.98102,0.01544,0.70707,0.03677
+Training/meningioma_tumor/m1(148).jpg,meningioma_tumor,Training,1,0.99948,True,0.99034,0.01036,0.72706,-0.14129
+Training/meningioma_tumor/m1(154).jpg,meningioma_tumor,Training,1,0.99542,True,0.97172,0.04520,0.72630,-0.06305
+Training/meningioma_tumor/m1(173).jpg,meningioma_tumor,Training,1,1.00000,True,0.99889,0.00582,0.83406,-0.21996
+Training/meningioma_tumor/m1(177).jpg,meningioma_tumor,Training,1,0.99998,True,0.96659,0.01094,0.60270,-0.20107
+Training/meningioma_tumor/m1(181).jpg,meningioma_tumor,Training,1,0.73550,True,1.00000,0.00767,0.94643,0.00907
+Training/meningioma_tumor/m1(188).jpg,meningioma_tumor,Training,1,0.99706,True,0.99502,0.01600,0.97411,-0.18403
+Training/meningioma_tumor/m1(19).jpg,meningioma_tumor,Training,3,0.99903,False,0.92717,0.00581,0.55893,0.44435
+Training/meningioma_tumor/m1(199).jpg,meningioma_tumor,Training,1,0.99518,True,0.97826,0.00898,0.57591,0.38246
+Training/meningioma_tumor/m1(42).jpg,meningioma_tumor,Training,1,1.00000,True,0.93781,0.00467,0.56734,-0.14108
+Training/meningioma_tumor/m1(5).jpg,meningioma_tumor,Training,1,1.00000,True,0.98041,0.00773,0.56320,-0.12445
+Training/meningioma_tumor/m1(74).jpg,meningioma_tumor,Training,1,0.99382,True,0.95158,0.09663,0.55138,-0.18252
+Training/meningioma_tumor/m1(75).jpg,meningioma_tumor,Training,1,0.99993,True,0.96667,0.06819,0.56469,-0.13353
+Training/meningioma_tumor/m1(80).jpg,meningioma_tumor,Training,0,0.99224,False,0.97651,0.00689,0.54624,0.58793
+Training/meningioma_tumor/m1(81).jpg,meningioma_tumor,Training,1,0.99758,True,0.96327,0.00289,0.55664,0.15995
+Training/meningioma_tumor/m1(82).jpg,meningioma_tumor,Training,1,0.99899,True,0.97090,0.00646,0.57504,-0.11838
+Training/meningioma_tumor/m1(84).jpg,meningioma_tumor,Training,1,0.99979,True,0.97989,0.01640,0.60134,-0.12004
+Training/meningioma_tumor/m1(87).jpg,meningioma_tumor,Training,1,0.96188,True,0.93567,0.07570,0.64011,0.33763
+Training/meningioma_tumor/m1(93).jpg,meningioma_tumor,Training,1,0.99980,True,0.96254,0.01543,0.59200,0.12689
+Training/meningioma_tumor/m2 (104).jpg,meningioma_tumor,Training,1,0.99856,True,0.97240,0.01042,0.61324,-0.00835
+Training/meningioma_tumor/m2 (105).jpg,meningioma_tumor,Training,1,0.99986,True,0.93558,0.00385,0.58125,0.13861
+Training/meningioma_tumor/m2 (121).jpg,meningioma_tumor,Training,1,0.99962,True,0.96472,0.00915,0.56493,-0.09873
+Training/meningioma_tumor/m2 (122).jpg,meningioma_tumor,Training,1,0.99963,True,0.97599,0.00817,0.57225,-0.08336
+Training/meningioma_tumor/m2 (123).jpg,meningioma_tumor,Training,1,0.99862,True,0.98329,0.01021,0.57047,-0.13564
+Training/meningioma_tumor/m2 (136).jpg,meningioma_tumor,Training,1,0.99981,True,0.90429,0.04475,0.59239,-0.14478
+Training/meningioma_tumor/m2 (137).jpg,meningioma_tumor,Training,1,0.99979,True,0.90440,0.04326,0.59152,-0.06396
+Training/meningioma_tumor/m2 (147).jpg,meningioma_tumor,Training,1,0.99929,True,0.94012,0.01054,0.51006,0.01936
+Training/meningioma_tumor/m2 (150).jpg,meningioma_tumor,Training,1,0.98567,True,0.95200,0.01122,0.54488,0.15922
+Training/meningioma_tumor/m2 (158).jpg,meningioma_tumor,Training,1,0.99963,True,0.95886,0.01388,0.61555,-0.08786
+Training/meningioma_tumor/m2 (17).jpg,meningioma_tumor,Training,1,0.99959,True,0.99316,0.00780,0.54695,0.02109
+Training/meningioma_tumor/m2 (173).jpg,meningioma_tumor,Training,1,0.99925,True,0.99205,0.00785,0.60491,-0.04990
+Training/meningioma_tumor/m2 (18).jpg,meningioma_tumor,Training,1,0.99859,True,0.98979,0.01014,0.53996,0.18518
+Training/meningioma_tumor/m2 (22).jpg,meningioma_tumor,Training,3,0.83719,False,0.94235,0.01172,0.55503,0.74229
+Training/meningioma_tumor/m2 (23).jpg,meningioma_tumor,Training,1,0.99812,True,0.95881,0.00452,0.55453,0.95030
+Training/meningioma_tumor/m2 (24).jpg,meningioma_tumor,Training,1,0.98681,True,0.96183,0.00670,0.55602,0.93995
+Training/meningioma_tumor/m2 (25).jpg,meningioma_tumor,Training,1,0.99854,True,0.98097,0.00580,0.56037,0.65091
+Training/meningioma_tumor/m2 (32).jpg,meningioma_tumor,Training,1,0.99945,True,0.97660,0.01320,0.58034,-0.10026
+Training/meningioma_tumor/m2 (42).jpg,meningioma_tumor,Training,1,0.99739,True,0.96873,0.01600,0.49506,0.11277
+Training/meningioma_tumor/m2 (49).jpg,meningioma_tumor,Training,1,0.99921,True,0.92744,0.00809,0.57344,0.20364
+Training/meningioma_tumor/m2 (6).jpg,meningioma_tumor,Training,1,0.99984,True,0.97216,0.01923,0.69284,-0.17649
+Training/meningioma_tumor/m2 (7).jpg,meningioma_tumor,Training,1,0.99969,True,0.95231,0.01517,0.53518,-0.09932
+Training/meningioma_tumor/m2 (76).jpg,meningioma_tumor,Training,1,0.99985,True,0.97441,0.00976,0.57244,-0.21092
+Training/meningioma_tumor/m2 (9).jpg,meningioma_tumor,Training,1,0.99934,True,0.95497,0.01344,0.58502,-0.15527
+Training/meningioma_tumor/m2 (93).jpg,meningioma_tumor,Training,1,0.99906,True,0.91459,0.03354,0.62227,-0.13198
+Training/meningioma_tumor/m2 (98).jpg,meningioma_tumor,Training,1,0.99978,True,0.97908,0.00460,0.58476,-0.05773
+Training/meningioma_tumor/m2 (99).jpg,meningioma_tumor,Training,1,0.99969,True,0.97352,0.00338,0.54713,0.78997
+Training/meningioma_tumor/m3 (10).jpg,meningioma_tumor,Training,1,0.99964,True,0.88052,0.01248,0.53272,-0.00252
+Training/meningioma_tumor/m3 (11).jpg,meningioma_tumor,Training,1,0.99925,True,0.96219,0.00802,0.56653,-0.12564
+Training/meningioma_tumor/m3 (119).jpg,meningioma_tumor,Training,1,0.99981,True,0.96372,0.01524,0.63883,-0.09716
+Training/meningioma_tumor/m3 (120).jpg,meningioma_tumor,Training,1,0.99960,True,0.96767,0.01088,0.61474,-0.12586
+Training/meningioma_tumor/m3 (122).jpg,meningioma_tumor,Training,1,0.99929,True,0.99073,0.01281,0.73669,-0.29913
+Training/meningioma_tumor/m3 (124).jpg,meningioma_tumor,Training,1,0.99988,True,0.99163,0.01956,0.77517,-0.33425
+Training/meningioma_tumor/m3 (135).jpg,meningioma_tumor,Training,0,0.89652,False,0.97959,0.01356,0.60471,0.22177
+Training/meningioma_tumor/m3 (137).jpg,meningioma_tumor,Training,1,0.99778,True,0.99974,0.01860,0.98661,0.10052
+Training/meningioma_tumor/m3 (146).jpg,meningioma_tumor,Training,1,0.91195,True,0.98145,0.01166,0.57205,0.64910
+Training/meningioma_tumor/m3 (153).jpg,meningioma_tumor,Training,1,0.97051,True,0.96787,0.02649,0.67080,0.56615
+Training/meningioma_tumor/m3 (159).jpg,meningioma_tumor,Training,1,0.99999,True,0.96761,0.01355,0.72471,-0.21700
+Training/meningioma_tumor/m3 (169).jpg,meningioma_tumor,Training,1,0.70140,True,0.88875,0.09968,0.66707,0.06721
+Training/meningioma_tumor/m3 (182).jpg,meningioma_tumor,Training,1,0.99984,True,0.98561,0.02181,0.74400,-0.26757
+Training/meningioma_tumor/m3 (187).jpg,meningioma_tumor,Training,0,0.79495,False,0.97464,0.02337,0.68547,0.96008
+Training/meningioma_tumor/m3 (190).jpg,meningioma_tumor,Training,1,0.99999,True,0.95977,0.01367,0.65274,0.08820
+Training/meningioma_tumor/m3 (198).jpg,meningioma_tumor,Training,1,0.97390,True,0.98822,0.00979,0.71714,0.08742
+Training/meningioma_tumor/m3 (199).jpg,meningioma_tumor,Training,1,0.99384,True,0.98878,0.01444,0.70059,0.11746
+Training/meningioma_tumor/m3 (202).jpg,meningioma_tumor,Training,1,0.99922,True,0.95352,0.06490,0.68102,-0.14701
+Training/meningioma_tumor/m3 (204).jpg,meningioma_tumor,Training,1,0.99897,True,0.95254,0.01194,0.64427,-0.12528
+Training/meningioma_tumor/m3 (209).jpg,meningioma_tumor,Training,1,0.99978,True,0.99266,0.00896,0.69577,-0.13072
+Training/meningioma_tumor/m3 (218).jpg,meningioma_tumor,Training,1,0.99933,True,0.97870,0.02131,0.68070,-0.01016
+Training/meningioma_tumor/m3 (224).jpg,meningioma_tumor,Training,1,0.68496,True,0.99146,0.00688,0.72969,0.89958
+Training/meningioma_tumor/m3 (231).jpg,meningioma_tumor,Training,1,0.99951,True,0.97657,0.02580,0.63042,0.06330
+Training/meningioma_tumor/m3 (242).jpg,meningioma_tumor,Training,1,0.99977,True,0.98536,0.01010,0.73354,0.06252
+Training/meningioma_tumor/m3 (244).jpg,meningioma_tumor,Training,1,0.99857,True,0.98582,0.01340,0.69049,-0.07359
+Training/meningioma_tumor/m3 (26).jpg,meningioma_tumor,Training,1,0.99998,True,0.93168,0.07203,0.71911,-0.25900
+Training/meningioma_tumor/m3 (28).jpg,meningioma_tumor,Training,1,0.99967,True,0.98469,0.01831,0.67985,-0.05931
+Training/meningioma_tumor/m3 (29).jpg,meningioma_tumor,Training,1,0.99772,True,0.98115,0.01500,0.68644,0.30217
+Training/meningioma_tumor/m3 (30).jpg,meningioma_tumor,Training,1,0.99871,True,0.98621,0.01244,0.68329,-0.12028
+Training/meningioma_tumor/m3 (52).jpg,meningioma_tumor,Training,1,0.99977,True,0.98639,0.01326,0.66486,-0.07147
+Training/meningioma_tumor/m3 (60).jpg,meningioma_tumor,Training,1,0.91652,True,0.97148,0.02876,0.64280,0.23849
+Training/meningioma_tumor/m3 (61).jpg,meningioma_tumor,Training,1,0.94481,True,0.96470,0.03440,0.64461,0.01960
+Training/meningioma_tumor/m3 (74).jpg,meningioma_tumor,Training,1,0.99313,True,0.98287,0.01999,0.68371,-0.07602
+Training/meningioma_tumor/m3 (87).jpg,meningioma_tumor,Training,1,0.99915,True,0.97351,0.01236,0.68650,0.00769
+Training/meningioma_tumor/m3 (9).jpg,meningioma_tumor,Training,1,0.99949,True,0.93342,0.00885,0.56798,-0.11150
+Training/meningioma_tumor/m3 (98).jpg,meningioma_tumor,Training,1,0.99987,True,0.94849,0.03499,0.66889,-0.19101
+Training/no_tumor/1.jpg,no_tumor,Training,2,0.98466,True,0.92898,0.03016,0.74540,0.08090
+Training/no_tumor/image (12).jpg,no_tumor,Training,2,0.99836,True,0.93380,0.04228,0.56979,-0.23306
+Training/no_tumor/image (13).jpg,no_tumor,Training,2,0.99954,True,0.91370,0.04336,0.57300,0.38556
+Training/no_tumor/image (22).jpg,no_tumor,Training,2,0.99063,True,0.98739,0.04468,0.84329,0.03183
+Training/no_tumor/image (27).jpg,no_tumor,Training,2,0.99716,True,0.90110,0.05044,0.57091,0.68191
+Training/no_tumor/image (32).jpg,no_tumor,Training,2,0.99790,True,0.90619,0.13528,0.70552,-0.21891
+Training/no_tumor/image (34).jpg,no_tumor,Training,2,0.99962,True,0.90391,0.03668,0.53227,-0.39646
+Training/no_tumor/image (42).jpg,no_tumor,Training,2,0.95364,True,0.91812,0.06226,0.60597,0.45676
+Training/no_tumor/image (51).jpg,no_tumor,Training,2,0.99993,True,0.97109,0.02195,0.80955,-0.36409
+Training/no_tumor/image (56).jpg,no_tumor,Training,2,0.99861,True,0.94833,0.04387,0.62472,-0.27342
+Training/no_tumor/image (61).jpg,no_tumor,Training,2,0.99961,True,0.97509,0.03933,0.78294,-0.16832
+Training/no_tumor/image (8).jpg,no_tumor,Training,1,0.99033,False,0.98045,0.00864,0.60228,-0.03028
+Training/no_tumor/image(10).jpg,no_tumor,Training,2,0.99916,True,0.88973,0.05333,0.53286,-0.31345
+Training/no_tumor/image(100).jpg,no_tumor,Training,2,0.99995,True,0.99690,0.07050,0.98760,-0.37586
+Training/no_tumor/image(139).jpg,no_tumor,Training,2,0.99999,True,0.95884,0.02702,0.65081,-0.39445
+Training/no_tumor/image(146).jpg,no_tumor,Training,2,0.99999,True,0.91311,0.03026,0.62038,-0.31580
+Training/no_tumor/image(15).jpg,no_tumor,Training,2,0.99999,True,0.90377,0.02919,0.60162,-0.36772
+Training/no_tumor/image(166).jpg,no_tumor,Training,2,0.99767,True,0.85794,0.04068,0.58006,0.30890
+Training/no_tumor/image(17).jpg,no_tumor,Training,2,0.99992,True,0.91256,0.02954,0.56848,-0.43133
+Training/no_tumor/image(174).jpg,no_tumor,Training,2,0.99943,True,0.75834,0.05907,0.49161,-0.34290
+Training/no_tumor/image(177).jpg,no_tumor,Training,2,0.99913,True,0.94697,0.03864,0.61729,-0.21517
+Training/no_tumor/image(180).jpg,no_tumor,Training,2,0.99998,True,0.92551,0.02453,0.55102,-0.46419
+Training/no_tumor/image(189).jpg,no_tumor,Training,2,0.99957,True,0.91104,0.04470,0.55837,-0.26537
+Training/no_tumor/image(193).jpg,no_tumor,Training,2,0.99863,True,0.97116,0.01702,0.60953,0.51379
+Training/no_tumor/image(2).jpg,no_tumor,Training,2,0.99961,True,0.87862,0.02427,0.52635,-0.36909
+Training/no_tumor/image(220).jpg,no_tumor,Training,2,0.99997,True,0.99545,0.03690,0.96429,-0.28894
+Training/no_tumor/image(229).jpg,no_tumor,Training,2,0.99977,True,0.96377,0.03259,0.61507,-0.46553
+Training/no_tumor/image(23).jpg,no_tumor,Training,2,0.99992,True,0.91461,0.03126,0.56860,-0.44543
+Training/no_tumor/image(232).jpg,no_tumor,Training,2,0.99961,True,0.90636,0.06599,0.59742,-0.33723
+Training/no_tumor/image(233).jpg,no_tumor,Training,2,0.98633,True,0.90746,0.08781,0.65448,0.03941
+Training/no_tumor/image(234).jpg,no_tumor,Training,2,0.99976,True,0.88742,0.03754,0.49215,-0.34820
+Training/no_tumor/image(236).jpg,no_tumor,Training,2,0.99971,True,0.98595,0.04137,0.82147,-0.40482
+Training/no_tumor/image(245).jpg,no_tumor,Training,2,0.99971,True,0.92809,0.04475,0.57809,-0.46001
+Training/no_tumor/image(248).jpg,no_tumor,Training,2,0.99714,True,1.00000,0.07949,1.00000,-0.33965
+Training/no_tumor/image(255).jpg,no_tumor,Training,2,0.99995,True,0.97696,0.02769,0.67476,-0.40801
+Training/no_tumor/image(268).jpg,no_tumor,Training,2,0.99992,True,0.67556,0.04105,0.52812,-0.47663
+Training/no_tumor/image(276).jpg,no_tumor,Training,2,0.99982,True,0.93090,0.05281,0.65308,-0.55605
+Training/no_tumor/image(277).jpg,no_tumor,Training,2,0.99797,True,0.96211,0.02573,0.67708,0.01190
+Training/no_tumor/image(293).jpg,no_tumor,Training,2,0.99996,True,0.98312,0.01950,0.75446,-0.32210
+Training/no_tumor/image(295).jpg,no_tumor,Training,2,0.99999,True,0.98153,0.02183,0.73661,-0.36824
+Training/no_tumor/image(307).jpg,no_tumor,Training,2,0.99997,True,0.99257,0.02440,0.90153,-0.40793
+Training/no_tumor/image(321).jpg,no_tumor,Training,2,0.99633,True,0.98861,0.04601,0.86607,-0.51739
+Training/no_tumor/image(45).jpg,no_tumor,Training,2,0.99988,True,0.91095,0.03540,0.55812,-0.49469
+Training/no_tumor/image(49).jpg,no_tumor,Training,2,0.99987,True,0.87871,0.02627,0.52706,-0.37111
+Training/no_tumor/image(83).jpg,no_tumor,Training,2,0.99996,True,0.99675,0.06035,0.98964,-0.19210
+Training/no_tumor/image(87).jpg,no_tumor,Training,2,0.99989,True,0.94474,0.06026,0.76738,-0.15975
+Training/pituitary_tumor/p (103).jpg,pituitary_tumor,Training,3,0.99992,True,0.90468,0.01035,0.65699,-0.22704
+Training/pituitary_tumor/p (104).jpg,pituitary_tumor,Training,3,0.99993,True,0.91245,0.00662,0.65499,-0.28112
+Training/pituitary_tumor/p (105).jpg,pituitary_tumor,Training,3,0.99992,True,0.91647,0.01021,0.65344,-0.31038
+Training/pituitary_tumor/p (106).jpg,pituitary_tumor,Training,3,0.99998,True,0.92726,0.00917,0.65547,-0.33310
+Training/pituitary_tumor/p (126).jpg,pituitary_tumor,Training,3,0.99997,True,0.89538,0.01193,0.81675,-0.35974
+Training/pituitary_tumor/p (129).jpg,pituitary_tumor,Training,3,0.99984,True,0.99871,0.01439,0.97290,-0.14405
+Training/pituitary_tumor/p (130).jpg,pituitary_tumor,Training,3,0.97197,True,0.94506,0.00658,0.66924,0.80010
+Training/pituitary_tumor/p (159).jpg,pituitary_tumor,Training,3,0.99998,True,0.95120,0.00983,0.69320,-0.14004
+Training/pituitary_tumor/p (160).jpg,pituitary_tumor,Training,3,0.99993,True,0.92145,0.01032,0.68776,-0.24827
+Training/pituitary_tumor/p (172).jpg,pituitary_tumor,Training,3,0.99998,True,0.94135,0.01574,0.71229,-0.17467
+Training/pituitary_tumor/p (173).jpg,pituitary_tumor,Training,3,0.99985,True,0.92255,0.00764,0.70679,-0.09467
+Training/pituitary_tumor/p (174).jpg,pituitary_tumor,Training,3,0.99979,True,0.92665,0.01257,0.71843,-0.17330
+Training/pituitary_tumor/p (175).jpg,pituitary_tumor,Training,3,0.99969,True,0.93486,0.01406,0.72632,-0.25085
+Training/pituitary_tumor/p (176).jpg,pituitary_tumor,Training,3,0.99993,True,0.95026,0.01380,0.72873,-0.09167
+Training/pituitary_tumor/p (181).jpg,pituitary_tumor,Training,3,1.00000,True,0.97028,0.02008,0.84255,-0.13575
+Training/pituitary_tumor/p (182).jpg,pituitary_tumor,Training,3,0.99998,True,0.96899,0.02506,0.84114,-0.20244
+Training/pituitary_tumor/p (183).jpg,pituitary_tumor,Training,3,0.99991,True,0.98051,0.02910,0.84070,-0.20124
+Training/pituitary_tumor/p (194).jpg,pituitary_tumor,Training,3,1.00000,True,0.97197,0.02557,0.77212,-0.22886
+Training/pituitary_tumor/p (2).jpg,pituitary_tumor,Training,3,0.99996,True,0.94212,0.01419,0.57753,-0.12734
+Training/pituitary_tumor/p (21).jpg,pituitary_tumor,Training,3,1.00000,True,0.99358,0.00544,0.60864,-0.26460
+Training/pituitary_tumor/p (214).jpg,pituitary_tumor,Training,3,0.99964,True,0.94052,0.01812,0.80915,-0.22929
+Training/pituitary_tumor/p (215).jpg,pituitary_tumor,Training,3,0.99983,True,0.97517,0.01149,0.75994,-0.13709
+Training/pituitary_tumor/p (22).jpg,pituitary_tumor,Training,3,1.00000,True,0.99395,0.00464,0.60132,-0.22902
+Training/pituitary_tumor/p (253).jpg,pituitary_tumor,Training,3,0.99998,True,0.97220,0.01751,0.82338,-0.18872
+Training/pituitary_tumor/p (255).jpg,pituitary_tumor,Training,3,1.00000,True,0.98334,0.01804,0.81196,-0.22301
+Training/pituitary_tumor/p (256).jpg,pituitary_tumor,Training,3,1.00000,True,0.97902,0.01670,0.80889,-0.16846
+Training/pituitary_tumor/p (262).jpg,pituitary_tumor,Training,3,0.99993,True,0.98220,0.01426,0.75207,-0.22778
+Training/pituitary_tumor/p (263).jpg,pituitary_tumor,Training,3,0.99996,True,0.98683,0.01190,0.76562,-0.15004
+Training/pituitary_tumor/p (266).jpg,pituitary_tumor,Training,3,0.99997,True,0.96154,0.01075,0.69328,-0.12975
+Training/pituitary_tumor/p (267).jpg,pituitary_tumor,Training,3,0.99988,True,0.93943,0.01493,0.70434,-0.18053
+Training/pituitary_tumor/p (268).jpg,pituitary_tumor,Training,3,0.99996,True,0.92270,0.00940,0.71279,-0.21859
+Training/pituitary_tumor/p (269).jpg,pituitary_tumor,Training,3,0.99983,True,0.96601,0.01036,0.71056,-0.14630
+Training/pituitary_tumor/p (283).jpg,pituitary_tumor,Training,3,0.99996,True,0.95630,0.01179,0.70404,-0.20674
+Training/pituitary_tumor/p (310).jpg,pituitary_tumor,Training,3,1.00000,True,0.92869,0.01702,0.79923,-0.21132
+Training/pituitary_tumor/p (311).jpg,pituitary_tumor,Training,3,0.99982,True,0.90751,0.01760,0.79221,0.07304
+Training/pituitary_tumor/p (312).jpg,pituitary_tumor,Training,3,1.00000,True,0.94274,0.01542,0.78245,-0.19345
+Training/pituitary_tumor/p (317).jpg,pituitary_tumor,Training,3,0.99999,True,0.98729,0.01123,0.76124,-0.19853
+Training/pituitary_tumor/p (321).jpg,pituitary_tumor,Training,3,0.99999,True,0.94444,0.01564,0.72505,-0.04010
+Training/pituitary_tumor/p (326).jpg,pituitary_tumor,Training,3,0.99999,True,0.97961,0.01034,0.72939,-0.22281
+Training/pituitary_tumor/p (332).jpg,pituitary_tumor,Training,3,0.99998,True,0.97277,0.00328,0.61139,-0.26781
+Training/pituitary_tumor/p (337).jpg,pituitary_tumor,Training,3,0.99997,True,0.97890,0.00482,0.64214,-0.22726
+Training/pituitary_tumor/p (341).jpg,pituitary_tumor,Training,3,0.99990,True,0.97422,0.01198,0.69561,-0.28326
+Training/pituitary_tumor/p (345).jpg,pituitary_tumor,Training,3,0.99836,True,0.98839,0.00924,0.69878,-0.25866
+Training/pituitary_tumor/p (353).jpg,pituitary_tumor,Training,3,0.99997,True,0.92881,0.00517,0.62783,-0.29256
+Training/pituitary_tumor/p (354).jpg,pituitary_tumor,Training,3,0.99992,True,0.92004,0.00677,0.62484,-0.26538
+Training/pituitary_tumor/p (355).jpg,pituitary_tumor,Training,3,0.99999,True,0.92512,0.00541,0.63361,-0.29509
+Training/pituitary_tumor/p (356).jpg,pituitary_tumor,Training,3,1.00000,True,0.93781,0.00833,0.64043,-0.29395
+Training/pituitary_tumor/p (366).jpg,pituitary_tumor,Training,3,0.99999,True,0.98947,0.00787,0.70490,-0.26284
+Training/pituitary_tumor/p (37).jpg,pituitary_tumor,Training,3,0.99997,True,0.92746,0.01250,0.69087,-0.07466
+Training/pituitary_tumor/p (390).jpg,pituitary_tumor,Training,3,0.99999,True,0.97572,0.01318,0.68005,-0.01172
+Training/pituitary_tumor/p (396).jpg,pituitary_tumor,Training,3,1.00000,True,0.97903,0.00469,0.64945,-0.29561
+Training/pituitary_tumor/p (399).jpg,pituitary_tumor,Training,3,0.99997,True,0.96645,0.01193,0.74193,-0.31975
+Training/pituitary_tumor/p (400).jpg,pituitary_tumor,Training,3,0.99999,True,0.98196,0.00958,0.73547,-0.12031
+Training/pituitary_tumor/p (41).jpg,pituitary_tumor,Training,3,1.00000,True,0.98479,0.00833,0.66733,-0.31026
+Training/pituitary_tumor/p (429).jpg,pituitary_tumor,Training,3,1.00000,True,0.97391,0.01449,0.74651,-0.25337
+Training/pituitary_tumor/p (430).jpg,pituitary_tumor,Training,3,1.00000,True,0.96588,0.00801,0.74647,-0.18623
+Training/pituitary_tumor/p (485).jpg,pituitary_tumor,Training,3,0.99998,True,0.95028,0.00241,0.60680,-0.26432
+Training/pituitary_tumor/p (486).jpg,pituitary_tumor,Training,3,0.99998,True,0.98448,0.00235,0.61655,-0.22239
+Training/pituitary_tumor/p (487).jpg,pituitary_tumor,Training,3,0.99999,True,0.99299,0.00284,0.61928,-0.12892
+Training/pituitary_tumor/p (488).jpg,pituitary_tumor,Training,3,0.99997,True,0.91505,0.00762,0.70229,-0.31816
+Training/pituitary_tumor/p (509).jpg,pituitary_tumor,Training,3,0.99997,True,0.94515,0.00618,0.65902,-0.15963
+Training/pituitary_tumor/p (544).jpg,pituitary_tumor,Training,3,0.99884,True,0.90345,0.00469,0.49007,-0.13299
+Training/pituitary_tumor/p (548).jpg,pituitary_tumor,Training,3,0.99994,True,0.92339,0.00989,0.56525,-0.25126
+Training/pituitary_tumor/p (549).jpg,pituitary_tumor,Training,3,0.99976,True,0.94667,0.00942,0.58717,-0.28462
+Training/pituitary_tumor/p (550).jpg,pituitary_tumor,Training,3,0.99986,True,0.94936,0.00832,0.59558,-0.29847
+Training/pituitary_tumor/p (551).jpg,pituitary_tumor,Training,3,0.99998,True,0.96962,0.00810,0.61589,-0.27216
+Training/pituitary_tumor/p (554).jpg,pituitary_tumor,Training,3,0.99995,True,0.97226,0.00613,0.59451,0.00376
+Training/pituitary_tumor/p (555).jpg,pituitary_tumor,Training,3,0.99996,True,0.98470,0.00958,0.60369,-0.24277
+Training/pituitary_tumor/p (56).jpg,pituitary_tumor,Training,3,1.00000,True,0.95879,0.00435,0.63756,-0.24914
+Training/pituitary_tumor/p (572).jpg,pituitary_tumor,Training,3,0.99999,True,0.97278,0.01038,0.70328,-0.15582
+Training/pituitary_tumor/p (58).jpg,pituitary_tumor,Training,3,0.99999,True,0.98946,0.00690,0.66219,-0.20865
+Training/pituitary_tumor/p (585).jpg,pituitary_tumor,Training,3,0.99971,True,0.93016,0.00638,0.66528,0.06349
+Training/pituitary_tumor/p (586).jpg,pituitary_tumor,Training,3,0.99948,True,0.94060,0.00741,0.66651,0.02892
+Training/pituitary_tumor/p (587).jpg,pituitary_tumor,Training,3,0.99995,True,0.93271,0.00842,0.65159,-0.21784
+Training/pituitary_tumor/p (591).jpg,pituitary_tumor,Training,3,0.99998,True,0.94104,0.01141,0.73878,-0.11267
+Training/pituitary_tumor/p (605).jpg,pituitary_tumor,Training,3,0.99997,True,0.96876,0.00727,0.58450,-0.24163
+Training/pituitary_tumor/p (608).jpg,pituitary_tumor,Training,3,0.98847,True,0.88779,0.01049,0.56222,0.62708
+Training/pituitary_tumor/p (609).jpg,pituitary_tumor,Training,3,0.99848,True,0.90327,0.00501,0.57567,0.37169
+Training/pituitary_tumor/p (610).jpg,pituitary_tumor,Training,3,0.99821,True,0.90508,0.00764,0.57520,0.18259
+Training/pituitary_tumor/p (611).jpg,pituitary_tumor,Training,3,0.98971,True,0.94179,0.00770,0.58811,0.50273
+Training/pituitary_tumor/p (612).jpg,pituitary_tumor,Training,3,0.99937,True,0.98484,0.00426,0.61876,-0.18624
+Training/pituitary_tumor/p (613).jpg,pituitary_tumor,Training,3,0.82366,True,0.99326,0.00566,0.62574,0.58544
+Training/pituitary_tumor/p (614).jpg,pituitary_tumor,Training,3,0.99998,True,0.96390,0.00682,0.64025,0.13144
+Training/pituitary_tumor/p (615).jpg,pituitary_tumor,Training,3,0.99999,True,0.96295,0.00748,0.66450,-0.21363
+Training/pituitary_tumor/p (616).jpg,pituitary_tumor,Training,3,0.99998,True,0.96017,0.00996,0.66331,-0.06629
+Training/pituitary_tumor/p (617).jpg,pituitary_tumor,Training,3,0.99977,True,0.96719,0.00685,0.57805,-0.07997
+Training/pituitary_tumor/p (618).jpg,pituitary_tumor,Training,3,0.99975,True,0.96532,0.01072,0.57996,-0.05693
+Training/pituitary_tumor/p (624).jpg,pituitary_tumor,Training,3,0.99998,True,0.97199,0.00476,0.55313,-0.19011
+Training/pituitary_tumor/p (628).jpg,pituitary_tumor,Training,3,0.99984,True,0.98945,0.00327,0.54123,0.07401
+Training/pituitary_tumor/p (632).jpg,pituitary_tumor,Training,3,0.99996,True,0.98516,0.00495,0.56894,-0.00629
+Training/pituitary_tumor/p (649).jpg,pituitary_tumor,Training,3,0.99992,True,0.99152,0.00523,0.57231,0.07457
+Training/pituitary_tumor/p (657).jpg,pituitary_tumor,Training,3,0.99882,True,0.95259,0.01443,0.59373,0.01813
+Training/pituitary_tumor/p (671).jpg,pituitary_tumor,Training,3,0.99997,True,0.97470,0.00961,0.57575,-0.14963
+Training/pituitary_tumor/p (672).jpg,pituitary_tumor,Training,3,0.99998,True,0.97958,0.00650,0.58004,-0.18649
+Training/pituitary_tumor/p (673).jpg,pituitary_tumor,Training,3,0.99969,True,0.98265,0.00636,0.58687,-0.18960
+Training/pituitary_tumor/p (682).jpg,pituitary_tumor,Training,3,0.99998,True,0.97132,0.00762,0.58237,-0.15633
+Training/pituitary_tumor/p (683).jpg,pituitary_tumor,Training,3,0.99996,True,0.97893,0.00560,0.58683,-0.29957
+Training/pituitary_tumor/p (699).jpg,pituitary_tumor,Training,3,1.00000,True,0.94514,0.01376,0.58877,-0.21469
+Training/pituitary_tumor/p (702).jpg,pituitary_tumor,Training,3,0.99996,True,0.95735,0.00815,0.60094,-0.18367
+Training/pituitary_tumor/p (703).jpg,pituitary_tumor,Training,3,0.99997,True,0.96054,0.00946,0.61376,-0.18300
+Training/pituitary_tumor/p (704).jpg,pituitary_tumor,Training,3,0.99980,True,0.97076,0.00996,0.63255,-0.26560
+Training/pituitary_tumor/p (705).jpg,pituitary_tumor,Training,3,0.99997,True,0.97125,0.00968,0.63311,-0.19873
+Training/pituitary_tumor/p (706).jpg,pituitary_tumor,Training,3,0.99993,True,0.97803,0.00940,0.63797,0.02131
+Training/pituitary_tumor/p (707).jpg,pituitary_tumor,Training,3,0.99940,True,0.98681,0.00881,0.64774,0.38791
+Training/pituitary_tumor/p (708).jpg,pituitary_tumor,Training,3,0.89700,True,0.98161,0.01511,0.65310,0.81517
+Training/pituitary_tumor/p (733).jpg,pituitary_tumor,Training,3,0.99953,True,0.90558,0.00954,0.52338,0.54661
+Training/pituitary_tumor/p (740).jpg,pituitary_tumor,Training,3,0.99998,True,0.98740,0.00489,0.55949,-0.02575
+Training/pituitary_tumor/p (745).jpg,pituitary_tumor,Training,3,0.99999,True,0.99295,0.01091,0.74942,-0.22606
+Training/pituitary_tumor/p (760).jpg,pituitary_tumor,Training,3,0.99998,True,0.90551,0.00817,0.65454,-0.26463
+Training/pituitary_tumor/p (775).jpg,pituitary_tumor,Training,3,0.99995,True,0.97923,0.01241,0.70657,-0.22796
+Training/pituitary_tumor/p (798).jpg,pituitary_tumor,Training,3,1.00000,True,0.96501,0.00899,0.56244,-0.26067
+Training/pituitary_tumor/p (813).jpg,pituitary_tumor,Training,3,0.99995,True,0.96687,0.00538,0.66809,-0.02618
+Training/pituitary_tumor/p (82).jpg,pituitary_tumor,Training,3,0.99981,True,0.93183,0.01112,0.59447,-0.18343
+Training/pituitary_tumor/p (827).jpg,pituitary_tumor,Training,3,0.99999,True,0.96260,0.01094,0.60601,-0.23928
+Training/pituitary_tumor/p (83).jpg,pituitary_tumor,Training,3,0.99812,True,0.93810,0.01556,0.60545,0.18995
+Training/pituitary_tumor/p (84).jpg,pituitary_tumor,Training,3,0.99997,True,0.92443,0.00999,0.61822,-0.26026
+Training/pituitary_tumor/p (85).jpg,pituitary_tumor,Training,3,0.99997,True,0.92252,0.01046,0.62097,-0.32668
+Training/pituitary_tumor/p (86).jpg,pituitary_tumor,Training,3,0.99998,True,0.92980,0.01152,0.64615,-0.30242
+Training/pituitary_tumor/p (87).jpg,pituitary_tumor,Training,3,0.99998,True,0.92907,0.01182,0.64555,-0.30045
+Training/pituitary_tumor/p (88).jpg,pituitary_tumor,Training,3,0.99999,True,0.94728,0.01124,0.65260,-0.30180
+Training/pituitary_tumor/p (89).jpg,pituitary_tumor,Training,3,0.99999,True,0.97388,0.00913,0.66151,-0.11135
+Training/pituitary_tumor/p (9).jpg,pituitary_tumor,Training,3,0.99998,True,0.96446,0.00473,0.57669,-0.25398
+Testing/glioma_tumor/image(15).jpg,glioma_tumor,Testing,2,0.99912,False,0.95198,0.02546,0.67367,-0.34603
+Testing/glioma_tumor/image(20).jpg,glioma_tumor,Testing,1,0.98997,False,0.98466,0.02073,0.67321,0.91887
+Testing/glioma_tumor/image(21).jpg,glioma_tumor,Testing,0,0.99911,True,0.99067,0.00681,0.63126,-0.16998
+Testing/glioma_tumor/image(23).jpg,glioma_tumor,Testing,1,0.93242,False,0.97173,0.00794,0.64579,0.66537
+Testing/glioma_tumor/image(25).jpg,glioma_tumor,Testing,0,0.97889,True,0.99459,0.02329,0.80680,0.84330
+Testing/glioma_tumor/image(28).jpg,glioma_tumor,Testing,0,0.98756,True,0.99198,0.02161,0.88839,0.60117
+Testing/glioma_tumor/image(3).jpg,glioma_tumor,Testing,0,0.74126,True,0.90408,0.01402,0.53390,0.75857
+Testing/glioma_tumor/image(44).jpg,glioma_tumor,Testing,1,0.99901,False,0.95900,0.00359,0.52507,-0.01517
+Testing/glioma_tumor/image(52).jpg,glioma_tumor,Testing,1,0.89852,False,0.97091,0.01881,0.62574,0.49005
+Testing/glioma_tumor/image(58).jpg,glioma_tumor,Testing,0,0.99582,True,0.99262,0.00587,0.66362,0.86774
+Testing/glioma_tumor/image(8).jpg,glioma_tumor,Testing,0,0.92433,True,0.99507,0.01330,0.82890,0.07237
+Testing/glioma_tumor/image(85).jpg,glioma_tumor,Testing,1,0.79377,False,0.98181,0.01139,0.60439,0.64381
+Testing/glioma_tumor/image(91).jpg,glioma_tumor,Testing,0,0.99405,True,0.95726,0.01402,0.61117,0.49074
+Testing/glioma_tumor/image(93).jpg,glioma_tumor,Testing,0,0.99393,True,0.98604,0.01218,0.72826,-0.19631
+Testing/meningioma_tumor/image(123).jpg,meningioma_tumor,Testing,1,0.99963,True,0.91376,0.00871,0.66360,0.08700
+Testing/meningioma_tumor/image(51).jpg,meningioma_tumor,Testing,1,0.98870,True,0.99556,0.00352,0.60196,0.51386
+Testing/pituitary_tumor/image(27).jpg,pituitary_tumor,Testing,3,0.99998,True,0.99874,0.01614,0.95851,-0.19771
+Testing/pituitary_tumor/image(38).jpg,pituitary_tumor,Testing,3,0.99999,True,0.97613,0.01817,0.95185,-0.21524
+Testing/pituitary_tumor/image(56).jpg,pituitary_tumor,Testing,3,0.99991,True,0.99693,0.01516,0.92761,-0.27093

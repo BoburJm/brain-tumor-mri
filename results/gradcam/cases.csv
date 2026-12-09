@@ -1,0 +1,59 @@
+figure,model,path,kind
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/glioma_tumor/gg (758).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/meningioma_tumor/m1(135).jpg,incorrect
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/glioma_tumor/gg (604).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Testing/glioma_tumor/image(44).jpg,incorrect
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/meningioma_tumor/m1(148).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Testing/glioma_tumor/image(15).jpg,incorrect
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/meningioma_tumor/m1(117).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Testing/glioma_tumor/image(28).jpg,incorrect
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/no_tumor/image (12).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Testing/glioma_tumor/image(85).jpg,incorrect
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/no_tumor/image (27).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/meningioma_tumor/m (128).jpg,incorrect
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/pituitary_tumor/p (704).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/glioma_tumor/gg (460).jpg,incorrect
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/pituitary_tumor/p (612).jpg,correct
+gradcam_efficientnet_b0.png,efficientnet_b0,Training/meningioma_tumor/m1(19).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/glioma_tumor/gg (494).jpg,correct
+gradcam_resnet50.png,resnet50,Testing/glioma_tumor/image(15).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/glioma_tumor/gg (577).jpg,correct
+gradcam_resnet50.png,resnet50,Training/meningioma_tumor/m1(19).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/meningioma_tumor/m3 (122).jpg,correct
+gradcam_resnet50.png,resnet50,Testing/glioma_tumor/image(44).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/meningioma_tumor/m2 (7).jpg,correct
+gradcam_resnet50.png,resnet50,Training/meningioma_tumor/m1(80).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/no_tumor/image(49).jpg,correct
+gradcam_resnet50.png,resnet50,Training/no_tumor/image (8).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/no_tumor/image(220).jpg,correct
+gradcam_resnet50.png,resnet50,Testing/glioma_tumor/image(20).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/pituitary_tumor/p (615).jpg,correct
+gradcam_resnet50.png,resnet50,Training/glioma_tumor/gg (544).jpg,incorrect
+gradcam_resnet50.png,resnet50,Training/pituitary_tumor/p (705).jpg,correct
+gradcam_resnet50.png,resnet50,Training/meningioma_tumor/m1(126).jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/glioma_tumor/gg (44).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Training/meningioma_tumor/m1(135).jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/glioma_tumor/gg (767).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Testing/glioma_tumor/image(44).jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/meningioma_tumor/m (126).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Testing/glioma_tumor/image(15).jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/meningioma_tumor/m3 (159).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Training/no_tumor/1.jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/no_tumor/image (56).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Training/meningioma_tumor/m1(181).jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/no_tumor/image(293).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Testing/glioma_tumor/image(52).jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/pituitary_tumor/p (745).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Training/no_tumor/image (22).jpg,incorrect
+gradcam_vit_b_16.png,vit_b_16,Training/pituitary_tumor/p (105).jpg,correct
+gradcam_vit_b_16.png,vit_b_16,Training/meningioma_tumor/m1(19).jpg,incorrect
+gradcam_compare.png,all,Training/glioma_tumor/gg (194).jpg,correct (all models)
+gradcam_compare.png,all,Training/meningioma_tumor/m1(148).jpg,correct (all models)
+gradcam_compare.png,all,Training/no_tumor/image(2).jpg,correct (all models)
+gradcam_compare.png,all,Training/pituitary_tumor/p (400).jpg,correct (all models)
+gradcam_compare.png,all,Testing/glioma_tumor/image(44).jpg,wrong for 3 model(s)
+gradcam_compare.png,all,Testing/glioma_tumor/image(15).jpg,wrong for 3 model(s)
+defense_cases.png,efficientnet_b0,Training/meningioma_tumor/m (119).jpg,case 1 correct
+defense_cases.png,efficientnet_b0,Training/pituitary_tumor/p (215).jpg,case 2 correct
+defense_cases.png,efficientnet_b0,Training/meningioma_tumor/m1(135).jpg,case 3 incorrect
+defense_cases.png,efficientnet_b0,Testing/glioma_tumor/image(44).jpg,case 4 incorrect

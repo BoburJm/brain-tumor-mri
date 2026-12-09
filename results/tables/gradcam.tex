@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Model & Seed & Head share & Correct & Incorrect & Border share & $r$ (2nd class) & $r$ (random)\\
+\midrule
+EfficientNet-B0 & 43 & 0.951 $\pm$ 0.047 & 0.951 & 0.953 & 0.041 $\pm$ 0.043 & -0.01 & -0.08\\
+ResNet50 & 42 & 0.959 $\pm$ 0.034 & 0.959 & 0.958 & 0.017 $\pm$ 0.017 & -0.05 & 0.14\\
+ViT-B/16 & 44 & 0.640 $\pm$ 0.169 & 0.638 & 0.738 & 0.362 $\pm$ 0.123 & -0.22 & -0.08\\
+ViT-B/16, attention rollout & 44 & 0.603 $\pm$ 0.097 & 0.602 & 0.662 & 0.392 $\pm$ 0.021 & -- & --\\
+Uniform map (chance level) & -- & 0.642 & -- & -- & 0.354 & -- & --\\
+\bottomrule
+\end{tabular}

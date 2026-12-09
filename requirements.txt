@@ -13,3 +13,5 @@ opencv-python-headless==5.1.0.95
 pyyaml==6.0.4
 tqdm==4.70.1
 pytest==9.2.0
+# Stage 3 application
+gradio==6.33.0

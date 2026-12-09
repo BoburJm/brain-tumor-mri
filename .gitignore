@@ -6,6 +6,8 @@ runs/*
 *.pt
 *.pth
 *.ckpt
+checkpoints/
+*.part
 *.npy
 *.zip
 

@@ -105,3 +105,38 @@ naive-train.
 **D18. Data source for this machine: Kaggle copy of the dataset** (the GitHub mirror of D1 was
 too slow to download on this connection). Identity with the Stage 1 files is checked by the MD5
 of all 3,264 files against `data/metadata/image_metadata_groups.csv` in `scripts/build_cache.py`.
+
+## Stage 3 (9 Dec 2026)
+
+**D19. Checkpoint per model and deployment model.** Each model is represented in Stage 3 (Grad-CAM,
+application) by the seed with the best *validation* macro-F1 (`results/summary.json`):
+EfficientNet-B0 s43 (0.967), ResNet50 s42 (0.964), ViT-B/16 s44 (0.962). Test results are not used
+for this choice. Default model of the application: **EfficientNet-B0** - highest mean validation
+macro-F1 of the three models (0.962, `results/rq3_selection.json`), test macro-F1 inside the bootstrap
+CI of the best model (H2c), 4.0 M parameters (16 MB checkpoint) and the lowest CPU latency
+(24 ms per image in Stage 2, `results/cost.json`; 45 ms with preprocessing and Grad-CAM in the app,
+`results/app_latency.json`). Rejected as default: ViT-B/16 (best test macro-F1 by about one point,
+but 7x slower on the CPU and a 327 MB checkpoint).
+
+**D20. Explainability.** Own Grad-CAM implementation (`src/gradcam.py`, forward hook +
+`torch.autograd.grad`, about 40 lines) instead of the `grad-cam` package, to keep the dependency list
+short and the method explainable line by line. Target layers: ResNet50 `layer4[-1]`, EfficientNet-B0
+`features[-1]` (both 7x7), ViT-B/16 `encoder.layers[-1].ln_1` (14x14 patch tokens, class token dropped).
+The explained class is the class predicted at the logged test evaluation (fp32 re-computation agrees
+for 424/425, 425/425, 425/425 images). Shortcut metric as in `docs/03_stage3/gradcam_spec.md`:
+share of the CAM inside the head mask (pixel > 15) and in the 10 % border frame, compared with the
+share a uniform map would give. Because Grad-CAM on ViT is less established and the ViT maps put much
+mass on the background, attention rollout (Abnar & Zuidema, 2020) was added as a gradient-free
+cross-check for ViT. Test images are only explained, never used to choose anything.
+
+**D21. Checkpoint storage: GitHub Release instead of Google Drive.** Stage 2 planned Google Drive.
+A Release of the public repository (`checkpoints-v1`) gives direct, stable download URLs without a
+confirmation page for large files and without extra packages; it is free and keeps code and weights
+in one place. Only the three checkpoints used by the application are published (about 433 MB);
+all ten remain available from the author.
+
+**D22. Application input.** The app takes a *file* (`gr.File`) rather than an image widget and
+decodes it itself with `cv2.IMREAD_GRAYSCALE` - the same call as the training pipeline - so that an
+uploaded dataset file gives pixel-identical input (test `test_same_preprocessing_as_training`) and
+invalid files produce a clear message instead of a widget error. Example images are taken from the
+user's local copy of the dataset, because the dataset is not redistributed with the code.

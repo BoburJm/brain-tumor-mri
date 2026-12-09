@@ -11,14 +11,36 @@ dataset (Bhuvaji et al., 2020; 3,264 JPEG files). Dataset info: `data/README.md`
   (report PDF + LaTeX source, figures, analysis scripts, outputs) and `notebooks/stage1_data_preparation.ipynb`.
 - **Stage 2 — done** (report and slides submitted 25 Nov 2026, code shown 27 Nov). Three models
   trained and compared on the Stage 1 split; Report 2, Presentation 2, code, configs, results in the
-  repository; checkpoints on Google Drive. Task: `docs/02_stage2/task.md`; rubric: `docs/02_stage2/checklist.md`.
-- **Stage 3 — later:** Grad-CAM, Gradio app, GitHub repository, final report, scientific paper,
-  defense. `docs/03_stage3/plan.md`.
+  repository; checkpoints (3 used by the app) in the GitHub Release `checkpoints-v1` (D21). Task: `docs/02_stage2/task.md`; rubric: `docs/02_stage2/checklist.md`.
+- **Stage 3 — current:** see the section "Stage 3 — current" below.
 - Official assignment: `docs/00_assignment/assignment_TUIT_CV_projects.pdf` (Stage 2 = pages 3–5;
   local only, not published on GitHub).
 
 The user talks to you in **Russian**. Code, comments, docs, reports and slides are in **English**.
 Work step by step with the user: propose, then implement; the user wants to understand and own the code.
+
+## Stage 3 — current
+Task: `docs/03_stage3/task.md`; checklist: `docs/03_stage3/checklist.md`.
+Specs: `gradcam_spec.md`, `app_spec.md`, `github_checklist.md`; documents: `report_outline.md`,
+`paper_outline.md`, `presentation_outline.md`; defense: `defense_prep.md`.
+
+Order of work:
+1. Check what Stage 2 produced (checkpoints, results, tables). Missing → finish Stage 2 first.
+2. Grad-CAM module + script + sanity checks + inside-head-share metric + figures.
+3. Choose the deployment model (macro-F1 vs CPU latency) and record it in docs/decisions.md.
+4. Gradio app reusing the project's preprocessing and model code; error handling; tests.
+5. Checkpoints to external storage + download script; README; fresh-venv install test.
+6. Final report, scientific paper, 15-slide presentation — numbers only from results files.
+7. Defense material: 2 correct + 2 incorrect cases, demo rehearsal.
+
+Additional Stage 3 rules:
+- The app must import the training preprocessing, never re-implement it.
+- No checkpoints, dataset images or secrets in git (also not in history).
+- Report 2 already reports measured results and assesses H2a–H3 (no hypothetical ranges); the
+  final report and paper reuse them (measured results only) and add RQ4 (Grad-CAM).
+- Supervisor: name not given yet → one macro `\supervisor{TODO}` on the title pages; fill it in
+  when the user provides it.
+- Paper format: IMRaD (user's choice), same LaTeX style as the reports.
 
 ## Facts from Stage 1 (do not contradict)
 - 440 of 3,264 files (13.5 %) are redundant copies; 259 of 394 official *Testing* images (65.7 %)
@@ -71,7 +93,10 @@ Work step by step with the user: propose, then implement; the user wants to unde
       tables/figures/numbers generated (`scripts/aggregate.py`, `scripts/make_figures.py`)
 - [x] Report 2 and Presentation 2 written in LaTeX (`docs/02_stage2/report2.tex`, `slides2.tex`)
 - [x] PDFs compiled: `C:\Users\bobur\tools\tectonic\tectonic.exe -X compile report2.tex` (run in docs/02_stage2/)
-- [ ] Upload checkpoints + README link · git init / GitHub (Friday)
+- [x] GitHub repository (public): https://github.com/BoburJm/brain-tumor-mri
+- [x] Stage 3 (9 Dec 2026): Grad-CAM (`scripts/gradcam.py`), app (`app/app.py`, tests), checkpoints in
+      Release `checkpoints-v1` + `scripts/download_checkpoints.py`, README, LICENSE
+- [ ] Stage 3 documents: final report, paper (IMRaD), final presentation; defense preparation
 
 ## Stage 2 environment (how to run)
 - venv: `.venv` (Python 3.12, torch 2.14.1+cu126). Run code as `.venv/Scripts/python.exe -m src.train ...`.
