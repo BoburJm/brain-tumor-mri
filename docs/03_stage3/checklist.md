@@ -25,7 +25,7 @@
 
 ## 3. GitHub (`github_checklist.md`)
 - [x] All required items present (notebooks/ optional, not used)
-- [ ] Fresh clone → install → download checkpoints → run app works on a second machine / clean venv
+- [x] Fresh clone → install → download checkpoints → run app works in a clean venv (9 Dec 2026: clone of 83d6ebb, `uv pip install -r requirements.txt` → torch 2.14.1+cpu, 3 checkpoints checksum OK, all 3 models predict, app answers HTTP 200)
 - [x] No dataset, no checkpoints, no secrets in history (`git log --stat` check)
 
 ## 4. Documents (5 pts)
