@@ -18,3 +18,4 @@ gradio==6.33.0
 # Stage 3 documents (scripts/build_paper_docx.py, scripts/build_slides_pptx.py)
 python-docx==1.2.0
 python-pptx==1.0.2
+qrcode==8.2

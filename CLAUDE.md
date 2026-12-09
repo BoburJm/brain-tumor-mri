@@ -38,8 +38,8 @@ Additional Stage 3 rules:
 - No checkpoints, dataset images or secrets in git (also not in history).
 - Report 2 already reports measured results and assesses H2a–H3 (no hypothetical ranges); the
   final report and paper reuse them (measured results only) and add RQ4 (Grad-CAM).
-- Supervisor: name not given yet → one macro `\supervisor{TODO}` on the title pages; fill it in
-  when the user provides it.
+- Supervisor: dropped (user, 9 Dec 2026: not needed, the paper will not go to a journal). `\supervisor{}` in
+  `docs/03_stage3/meta.tex` stays empty, so no document shows it. Paper shows the author email boburjmb@gmail.com.
 - Paper format: IMRaD (user's choice), same LaTeX style as the reports.
 
 ## Facts from Stage 1 (do not contradict)
@@ -102,11 +102,10 @@ Additional Stage 3 rules:
       - paper: Word, IEEE conference format like the user's example (`docs/example/`, not in git), IMRaD sections,
         built by `scripts/build_paper_docx.py --pdf` from `docs/03_stage3/paper_template.docx` -> paper.docx/.pdf.
       - presentation: PowerPoint (user wants PPTX, and a design different from Stage 2), built by
-        `scripts/build_slides_pptx.py --pdf` -> slides3.pptx/.pdf (15 + 2 backup).
+        `scripts/build_slides_pptx.py --pdf` -> slides3.pptx/.pdf (15 + 2 backup). Style wanted by the user: bright,
+        hand-made look (notebook paper, sticky notes, polaroids, handwritten notes, emoji); speaker notes on each slide.
       - both scripts read numbers via `scripts/docgen.py` (numbers.tex, data/metadata, results/tables) and the
-        supervisor/date from `docs/03_stage3/meta.tex`. Defense notes: `defense_prep.md`.
-- [ ] Supervisor name in `docs/03_stage3/meta.tex` (user will provide), then recompile the report and rerun
-      both build scripts
+        date from `docs/03_stage3/meta.tex`. Defense notes: `defense_prep.md`.
 - [ ] Defense: rehearse the demo (`docs/03_stage3/defense_prep.md`)
 - [ ] Submission on the course platform and defense: 11 Dec 2026 (upload final_report.pdf, paper.pdf or paper.docx,
       slides3.pptx or slides3.pdf + repository link)

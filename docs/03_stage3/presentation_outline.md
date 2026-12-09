@@ -1,9 +1,10 @@
 # Final presentation — 15 slides (structure recommended by the assignment)
-Same visual style as Presentations 1 and 2 (Space Grotesk + Inter, class colours). PDF or PPTX.
+Built as PPTX by `scripts/build_slides_pptx.py` in a new, bright hand-made style (different from Presentations 1
+and 2); class colours kept for the four class labels.
 
 | # | Slide | Content / source |
 |---|---|---|
-| 1 | Title | Title, Bobur Jamoliddinov, Group 210-25 SIR, **supervisor**, date. No "Variant 4" |
+| 1 | Title | Title, Bobur Jamoliddinov, Group 210-25 SIR, date (no supervisor). No "Variant 4" |
 | 2 | Research problem and objectives | Task, why leakage matters, RQ1–RQ4 |
 | 3 | Related work and gap | From Report 1: high accuracies, leaky protocols |
 | 4 | Dataset and EDA | 3,264 → 2,824, class counts, 65.7 % test overlap |

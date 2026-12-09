@@ -19,6 +19,7 @@ GC = FIG / "gradcam"
 TITLE = ("Leakage-Controlled Comparison of CNNs and a Vision Transformer for Brain Tumor MRI Classification, "
          "with a Grad-CAM Shortcut Analysis")
 AUTHOR = "Bobur Jamoliddinov"
+EMAIL = "boburjmb@gmail.com"
 GROUP = "Group 210-25 SIR"
 UNIVERSITY = "Tashkent University of Information Technologies"
 CLASS_COLOURS = {"glioma": "2a78d6", "meningioma": "eb6834", "pituitary": "1baf7a", "no tumor": "eda100"}

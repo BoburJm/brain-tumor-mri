@@ -26,7 +26,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor, Twips
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from docgen import (AUTHOR, DOC3, FIG, GC, GROUP, TITLE, UNIVERSITY, A, R, export_pdf, latex_table,  # noqa: E402
+from docgen import (AUTHOR, DOC3, EMAIL, FIG, GC, GROUP, TITLE, UNIVERSITY, A, R, export_pdf, latex_table,  # noqa: E402
                     missing, supervisor)
 
 TEMPLATE = DOC3 / "paper_template.docx"
@@ -446,25 +446,27 @@ class Paper:
         t = self.d.add_paragraph(style="paper title")
         t.add_run(TITLE).italic = True
         self.end_section(t, 1, top=FIRST_TOP, first=True)
-        sup = supervisor()
-        cols = [(AUTHOR, [GROUP, UNIVERSITY, "Tashkent, Uzbekistan"]),
-                (sup, ["Scientific supervisor", UNIVERSITY, "Tashkent, Uzbekistan"])]
+        sup = supervisor()  # optional second author block (docs/03_stage3/meta.tex)
+        cols = [(AUTHOR, [GROUP, UNIVERSITY, "Tashkent, Uzbekistan"], EMAIL)]
+        if sup:
+            cols.append((sup, ["Scientific supervisor", UNIVERSITY, "Tashkent, Uzbekistan"], None))
         last = None
-        for i, (name, lines) in enumerate(cols):
+        for i, (name, lines, email) in enumerate(cols):
             p = self.d.add_paragraph(style="Author")
             p.paragraph_format.space_before = Pt(6 if i == 0 else 0)
             p.paragraph_format.space_after = Pt(0)
             if i > 0:  # start the next author at the top of the next column
                 p.add_run().add_break(WD_BREAK.COLUMN)
-            r = p.add_run(name or "TODO: supervisor name")
-            r.font.size = Pt(9)
-            if name is None:
-                r.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+            p.add_run(name).font.size = Pt(9)
             for line in lines:
                 last = self.d.add_paragraph(style="Affiliation")
                 last.add_run(line).font.size = Pt(9)
+            if email:
+                last = self.d.add_paragraph(style="Author")
+                last.paragraph_format.space_before = last.paragraph_format.space_after = Pt(0)
+                last.add_run("email: " + email).font.size = Pt(9)
         last.paragraph_format.space_after = Pt(12)
-        self.end_section(last, 2, top=FIRST_TOP)
+        self.end_section(last, len(cols), top=FIRST_TOP)
 
     def abstract(self):
         p = self.d.add_paragraph(style="Abstract")
