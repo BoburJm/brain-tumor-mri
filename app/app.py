@@ -8,8 +8,7 @@
 
 On Windows, double-click run_app.bat in the repository root.
 All logic is in app/predictor.py (preprocessing, models and Grad-CAM are imported from src/);
-this file only builds the interface. Its look (notebook paper, sticky notes, polaroids) uses local fonts only,
-so it also works offline.
+this file only builds the interface. The page uses local fonts only, so it also works offline.
 """
 import argparse
 import html
@@ -29,132 +28,123 @@ from src.models import DISPLAY  # noqa: E402
 
 REPO = "https://github.com/BoburJm/brain-tumor-mri"
 CLASS_COLOURS = {"Glioma": "#2a78d6", "Meningioma": "#eb6834", "Pituitary": "#1baf7a", "No tumor": "#eda100"}
-CHOICES = [(DISPLAY[m] + (" (default)" if m == DEFAULT_MODEL else ""), m)
-           for m in RUNS]
+CHOICES = [(DISPLAY[m] + (" (default)" if m == DEFAULT_MODEL else ""), m) for m in RUNS]
 
-# ---- look ---------------------------------------------------------------------------------------------
+# ---- look: a results report — cool grey page, white panels with hairline borders, one dark-blue accent ----
 CSS = """
 :root {
-  --paper: #fffbf0; --grid: #e4edf7; --margin: #f7c4c4; --ink: #1f2937; --ink2: #4b5563;
-  --pen: #1d4ed8; --red: #e11d48; --tape: rgba(241, 227, 196, .88);
-  --hand: "Segoe Print", "Ink Free", "Bradley Hand", "Comic Sans MS", cursive;
-  --title: "Segoe UI Black", "Arial Black", "Segoe UI", system-ui, sans-serif;
+  --page: #f3f5f7; --panel: #ffffff; --ink: #1b2430; --ink2: #5b6573; --rule: #d9dee5; --accent: #1f4e79;
+  --accent-dark: #173d60; --notice: #fff8eb; --notice-rule: #b7791f; --error: #b42318;
+  --head: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Segoe UI", sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
-body, gradio-app, .gradio-container {
-  background-color: var(--paper) !important;
-}
-.gradio-container {
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--grid) 1px, transparent 1px) !important;
-  background-size: 28px 28px !important;
-  max-width: 1240px !important; margin: 0 auto !important; position: relative;
-}
-.gradio-container::before {               /* red margin line of a notebook page */
-  content: ""; position: absolute; top: 0; bottom: 0; left: 26px; width: 2px; background: var(--margin);
-  pointer-events: none;
-}
-.hand { font-family: var(--hand) !important; }
+body, gradio-app, .gradio-container { background: var(--page) !important; }
+.gradio-container { max-width: 1180px !important; margin: 0 auto !important; font-family: var(--body);
+  color: var(--ink); border-top: 4px solid var(--accent); }
+footer { display: none !important; }
 
 /* header */
-.hero { position: relative; padding: 18px 8px 4px 46px; }
-.hero .kicker { display: inline-block; background: #ec4899; color: #fff; font-weight: 600; font-size: 13px;
-  padding: 4px 14px; border-radius: 999px; transform: rotate(-1.5deg); }
-.hero h1 { font-family: var(--title); font-size: 40px; line-height: 1.05; color: var(--ink); margin: 14px 0 6px; }
-.hero .hl { background: linear-gradient(transparent 52%, rgba(255, 228, 92, .85) 52%, rgba(255, 228, 92, .85) 92%,
-  transparent 92%); padding: 0 6px; }
-.hero .sub { font-family: var(--hand); color: var(--pen); font-size: 18px; margin: 6px 0 12px; transform: rotate(-.6deg); }
-.chips span { display: inline-block; color: #fff; font-weight: 600; font-size: 13px; padding: 4px 13px;
-  border-radius: 999px; margin: 0 6px 6px 0; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
-.chips span:nth-child(odd) { transform: rotate(-2deg); } .chips span:nth-child(even) { transform: rotate(2deg); }
-.star { position: absolute; font-size: 22px; pointer-events: none; }
+.masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  padding: 22px 4px 18px; border-bottom: 1px solid var(--rule); margin-bottom: 6px; }
+.masthead h1 { font-family: var(--head); font-weight: 600; font-size: 30px; letter-spacing: -.2px; margin: 0;
+  color: var(--ink); }
+.masthead p { margin: 6px 0 0; color: var(--ink2); font-size: 15px; max-width: 62ch; line-height: 1.5; }
+.masthead .who { text-align: right; font-size: 13px; line-height: 1.55; color: var(--ink2); white-space: nowrap; }
+.masthead .who b { color: var(--ink); font-weight: 600; }
 
-/* sticky notes */
-.sticky { font-family: var(--hand); color: var(--ink); padding: 14px 18px; box-shadow: 2px 5px 10px rgba(0,0,0,.18);
-  position: relative; line-height: 1.45; font-size: 15px; }
-.sticky b { font-family: "Segoe UI Semibold", "Segoe UI", sans-serif; }
-.sticky.yellow { background: #ffe066; transform: rotate(1.2deg); }
-.sticky.pink { background: #ffc2d1; transform: rotate(-1deg); }
-.sticky.blue { background: #bde0fe; transform: rotate(.8deg); }
-.sticky.green { background: #c7f9cc; transform: rotate(-.8deg); }
-.sticky::before { content: ""; position: absolute; top: -11px; left: 50%; width: 92px; height: 24px;
-  background: var(--tape); transform: translateX(-50%) rotate(-3deg); }
+/* panels */
+.gradio-container .sheet { background: var(--panel) !important; border: 1px solid var(--rule) !important;
+  border-radius: 6px !important; padding: 20px 20px 16px !important; }
+.panel-title { font-family: var(--head); font-weight: 600; font-size: 17px; color: var(--ink); margin: 0 0 2px; }
+.step { font-size: 14px; color: var(--ink); font-weight: 600; margin: 10px 0 -4px; }
+.step span { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center;
+  border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; margin-right: 8px;
+  font-family: var(--head); }
+.gradio-container [data-testid="block-label"] { font-size: 12.5px !important; color: var(--ink2) !important;
+  background: #fff !important; border: 1px solid var(--rule) !important; border-radius: 3px !important; }
 
-/* cards (white sheets taped to the page) */
-.paper-card { background: #fff !important; border: 1px solid #e5e7eb !important; border-radius: 3px !important;
-  box-shadow: 0 6px 16px rgba(0,0,0,.12) !important; padding: 18px 16px 14px !important; position: relative;
-  overflow: visible !important; }
-.paper-card::before { content: ""; position: absolute; top: -12px; left: 50%; width: 120px; height: 26px; z-index: 5;
-  background: var(--tape); transform: translateX(-50%) rotate(-4deg); }
-.paper-card.tilt-r { transform: rotate(.35deg); } .paper-card.tilt-l { transform: rotate(-.35deg); }
-.step { font-family: var(--hand); color: var(--pen); font-size: 17px; margin: 2px 0 -2px; }
-.step .n { display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%;
-  color: #fff; font-family: var(--title); font-size: 14px; margin-right: 6px; }
+/* primary action */
+.gradio-container button.analyze { background: var(--accent) !important; color: #fff !important; border: none !important;
+  border-radius: 4px !important; font-family: var(--head) !important; font-weight: 600 !important;
+  font-size: 17px !important; min-height: 46px; letter-spacing: .2px; }
+.gradio-container button.analyze:hover { background: var(--accent-dark) !important; }
+.gradio-container button.analyze:focus-visible { outline: 3px solid #9cc3e6 !important; outline-offset: 2px; }
 
-/* the big button */
-.gradio-container button.big-btn {
-  font-family: var(--title) !important; font-size: 21px !important; letter-spacing: .5px;
-  background: #ec4899 !important; color: #fff !important; border: 2.5px solid var(--ink) !important;
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
-  box-shadow: 3px 4px 0 var(--ink) !important; transition: transform .12s, box-shadow .12s; min-height: 54px;
-}
-.gradio-container button.big-btn:hover { transform: translate(-1px, -2px) rotate(-1deg);
-  box-shadow: 5px 7px 0 var(--ink) !important; background: #db2777 !important; }
-.gradio-container button.big-btn:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--ink) !important; }
+/* finding */
+.finding { border-left: 5px solid var(--c, var(--rule)); padding: 4px 0 4px 16px; margin: 2px 0 8px; }
+.finding .label { font-size: 13px; color: var(--ink2); }
+.finding .row { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.finding .cls { font-family: var(--head); font-weight: 600; font-size: 36px; line-height: 1.15; color: var(--ink); }
+.finding .prob { font-family: var(--head); font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.finding .prob small { font-family: var(--body); font-size: 13px; color: var(--ink2); margin-left: 4px; }
+.finding.empty { --c: var(--rule); }
+.finding.empty .cls { font-family: var(--body); font-weight: 400; font-size: 16px; color: var(--ink2); }
+.finding.error { --c: var(--error); }
+.finding.error .cls { font-family: var(--body); font-weight: 600; font-size: 15px; color: var(--error); }
+.warn { background: var(--notice); border-left: 3px solid var(--notice-rule); padding: 6px 10px; font-size: 13px;
+  margin-top: 8px; color: var(--ink); }
 
-/* polaroids around the images */
-.polaroid { background: #fff !important; padding: 10px 10px 4px !important; border: 1px solid #e5e7eb !important;
-  box-shadow: 0 6px 14px rgba(0,0,0,.16) !important; border-radius: 2px !important; }
-.polaroid.rot-l { transform: rotate(-1.2deg); } .polaroid.rot-r { transform: rotate(1.2deg); }
-.polaroid [data-testid="block-label"], .paper-card [data-testid="block-label"] {
-  font-family: var(--hand) !important; font-size: 13px !important; color: var(--ink) !important;
-  background: rgba(255, 228, 92, .9) !important; border: none !important; }
+/* probabilities */
+.probs { margin: 6px 0 4px; }
+.probs .caption { font-size: 13px; color: var(--ink2); margin-bottom: 4px; }
+.prow { display: grid; grid-template-columns: 112px 1fr 58px; align-items: center; gap: 12px; padding: 5px 0;
+  border-bottom: 1px solid #eef1f4; }
+.prow:last-child { border-bottom: none; }
+.prow .name { font-size: 14px; color: var(--ink); }
+.prow .name i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--c);
+  margin-right: 8px; vertical-align: 1px; }
+.prow .track { height: 10px; background: #eef1f4; border-radius: 2px; overflow: hidden; }
+.prow .bar { height: 100%; background: var(--c); min-width: 2px; }
+.prow .val { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.prow.top .name, .prow.top .val { font-weight: 600; }
 
-/* result */
-.result { border: 3px solid var(--c, var(--ink)); border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
-  padding: 14px 20px; background: #fff; box-shadow: 4px 5px 0 var(--c, var(--ink)); transform: rotate(-.6deg); }
-.result .kick { font-family: var(--hand); color: var(--ink2); font-size: 16px; }
-.result .cls { font-family: var(--title); font-size: 40px; line-height: 1.1; color: var(--c, var(--ink)); }
-.result .conf { font-family: var(--hand); font-size: 20px; color: var(--ink); }
-.result .meta { font-size: 13px; color: var(--ink2); margin-top: 6px; }
-.result.empty { --c: #9ca3af; border-style: dashed; box-shadow: none; transform: rotate(.4deg); }
-.result.empty .cls { font-size: 22px; color: var(--ink2); font-family: var(--hand); }
-.result.error { --c: var(--red); }
-.result.error .cls { font-size: 20px; font-family: "Segoe UI Semibold", "Segoe UI", sans-serif; color: var(--red); }
-.warn { font-family: var(--hand); color: #b45309; font-size: 14px; margin-top: 8px; }
-
-/* probability bars */
-.probs { padding: 6px 2px 2px; }
-.probs .title { font-family: var(--hand); color: var(--pen); font-size: 16px; margin-bottom: 6px; }
-.prow { display: grid; grid-template-columns: 120px 1fr 62px; align-items: center; gap: 10px; margin: 7px 0; }
-.prow .name { font-weight: 600; color: var(--ink); font-size: 14px; }
-.prow .name i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px;
-  background: var(--c); vertical-align: middle; }
-.prow .track { background: #eceef2; border-radius: 6px; height: 18px; overflow: hidden; }
-.prow .bar { background: var(--c); height: 100%; border-radius: 6px; min-width: 2px; }
-.prow .val { font-weight: 600; color: var(--ink); font-size: 14px; text-align: right; }
-.prow.top .name { box-shadow: inset 0 -8px 0 rgba(255, 228, 92, .85); }
-.prow.top .val::after { content: " ←"; font-family: var(--hand); color: var(--red); }
-
-/* heat map legend */
-.legend { height: 12px; border-radius: 6px; margin: 8px 0 2px;
+/* images */
+.frame { border: 1px solid var(--rule) !important; border-radius: 4px !important; background: #fff !important; }
+.legend { margin: 2px 2px 0; font-size: 12.5px; color: var(--ink2); }
+.legend .ramp { height: 8px; border-radius: 2px; margin: 4px 0 3px;
   background: linear-gradient(90deg, #00007f, #0000ff, #00ffff, #ffff00, #ff0000, #7f0000); }
-.legend-labels { display: flex; justify-content: space-between; font-size: 13px; }
+.legend .ends { display: flex; justify-content: space-between; }
 
-.footer { text-align: center; font-family: var(--hand); color: var(--ink2); font-size: 14px; padding: 16px 0 6px; }
-.footer a { color: var(--pen); }
-.ex-title { font-family: var(--hand); color: var(--pen); font-size: 17px; padding-left: 6px; }
-footer { display: none !important; }
-#examples { background: transparent !important; }
-#examples table, #examples td, #examples th, #examples tr { background: transparent !important; border-color: #e5d9b6 !important; }
-#examples td, #examples button { font-family: var(--hand) !important; font-size: 15px !important; color: var(--ink) !important; }
-#examples tr:hover td { background: rgba(255, 228, 92, .55) !important; cursor: pointer; }
-.models-card { margin-top: 8px; }
-.models-card table { font-size: 13px !important; }
-.models-card td:first-child { white-space: nowrap; }
-.emo { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif !important; font-style: normal; }
+/* details */
+.gradio-container table.details { width: 100%; border-collapse: collapse !important; font-size: 13.5px;
+  margin-top: 10px; border: none !important; }
+.gradio-container table.details th, .gradio-container table.details td { border: none !important;
+  border-top: 1px solid #e6eaef !important; background: transparent !important; padding: 7px 12px 7px 0 !important;
+  text-align: left; vertical-align: top; }
+.gradio-container table.details tr, .gradio-container table.details tbody, .gradio-container .models-panel tr,
+.gradio-container .models-panel thead, .gradio-container .models-panel tbody { border: none !important;
+  background: transparent !important; }
+.gradio-container .sheet .form { background: transparent !important; border: none !important;
+  box-shadow: none !important; }
+.gradio-container table.details th { font-weight: 400 !important; color: var(--ink2) !important; width: 40%; }
+.gradio-container table.details td { color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+
+/* lower part */
+.section-title { font-family: var(--head); font-weight: 600; font-size: 16px; color: var(--ink); margin: 14px 0 0 2px; }
+.section-note { font-size: 13px; color: var(--ink2); margin: 2px 0 0 2px; }
+#examples button { font-size: 13px !important; border: 1px solid var(--rule) !important; background: #fff !important;
+  border-radius: 3px !important; color: var(--ink) !important; }
+#examples button:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+.notice { background: var(--notice); border: 1px solid #f0dcb4; border-left: 4px solid var(--notice-rule);
+  border-radius: 4px; padding: 12px 16px; font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+.notice b { font-weight: 600; }
+.gradio-container .models-panel table { font-size: 13.5px !important; border-collapse: collapse !important;
+  border: none !important; }
+.gradio-container .models-panel th, .gradio-container .models-panel td { border: none !important;
+  border-bottom: 1px solid #e6eaef !important; background: transparent !important; padding: 7px 14px 7px 0 !important; }
+.gradio-container .models-panel th { color: var(--ink2) !important; font-weight: 600 !important;
+  border-bottom: 1px solid var(--rule) !important; }
+.gradio-container .models-panel td:first-child { white-space: nowrap; }
+.colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12.5px;
+  color: var(--ink2); border-top: 1px solid var(--rule); margin-top: 18px; padding: 12px 4px 4px; }
+.colophon a { color: var(--accent); }
+@media (max-width: 760px) {
+  .masthead { flex-direction: column; align-items: flex-start; }
+  .masthead .who { text-align: left; white-space: normal; }
+}
 """
 
-# Gradio follows the system dark mode; this page is drawn as paper, so it always uses the light theme.
+# Gradio follows the system dark mode; this page is designed for the light theme only.
 FORCE_LIGHT = """
 () => {
   const url = new URL(window.location);
@@ -165,100 +155,82 @@ FORCE_LIGHT = """
 }
 """
 
-THEME = gr.themes.Base(primary_hue="pink", neutral_hue="gray",
+THEME = gr.themes.Base(primary_hue="blue", neutral_hue="slate",
                        font=[gr.themes.Font("Segoe UI"), "system-ui", "sans-serif"]).set(
-    body_background_fill="#fffbf0", block_border_width="0px", block_shadow="none",
-    block_background_fill="transparent", block_label_background_fill="#ffe45c",
-    background_fill_secondary="#fffdf7", input_background_fill="#ffffff", input_border_color="#d6cfbd",
-    input_border_width="1.5px")
+    body_background_fill="#f3f5f7", block_border_width="0px", block_shadow="none",
+    block_background_fill="transparent", block_label_background_fill="#ffffff",
+    background_fill_secondary="#f7f9fb", input_background_fill="#ffffff", input_border_color="#cbd2da",
+    input_border_width="1px")
 
 
-# ---- small HTML pieces ------------------------------------------------------------------------------------
-def header_html():
-    chips = "".join(f'<span style="background:{c}">{n}</span>' for n, c in CLASS_COLOURS.items())
-    return f"""
-<div class="hero">
-  <span class="kicker">TUIT · course project · Stage 3 🎓</span>
-  <h1>Brain tumor <span style="white-space:nowrap"><span class="hl">MRI classifier</span> 🧠</span></h1>
-  <div class="sub">upload one brain MRI slice → the network guesses the tumor type and shows where it looked 👀</div>
-  <div class="chips">{chips}</div>
-  <span class="star" style="right:40px;top:18px;color:#f59e0b;transform:rotate(12deg)">★</span>
-  <span class="star" style="right:120px;top:70px;color:#ec4899;font-size:16px">★</span>
-  <span class="star" style="right:70px;top:118px;color:#10b981;font-size:18px;transform:rotate(-10deg)">★</span>
-</div>"""
-
-
-def how_to_html():
+# ---- HTML pieces ------------------------------------------------------------------------------------------
+def masthead_html():
     return """
-<div class="sticky yellow">
-  <b>How to use it ✏️</b><br>
-  1. upload an MRI slice (or pick an example at the bottom)<br>
-  2. choose a model<br>
-  3. press the pink button 👇 … that's it!
+<div class="masthead">
+  <div>
+    <h1>Brain tumor MRI classifier</h1>
+    <p>Classifies one 2-D brain MRI slice as glioma, meningioma, pituitary tumor or no tumor, and shows which
+       image regions the decision is based on (Grad-CAM).</p>
+  </div>
+  <div class="who"><b>Bobur Jamoliddinov</b>, Group 210-25 SIR<br>
+    Tashkent University of Information Technologies<br>Course project, Stage 3, 2026</div>
 </div>"""
 
 
-def disclaimer_html():
-    return """
-<div class="sticky pink">
-  <b>⚠️ Research demo — not a medical device, not for diagnosis.</b><br>
-  The models know only four classes (glioma, meningioma, pituitary tumor, no tumor) and return one of them
-  for <i>any</i> image, even if it is not a brain MRI.
-</div>"""
+def step_html(n, text):
+    return f'<div class="step"><span>{n}</span>{text}</div>'
 
 
-def heatmap_note_html():
-    return """
-<div class="sticky blue">
-  <b>How to read the heat map 🔥</b><br>
-  red = the regions that pushed the predicted class up the most, blue = regions the model ignored.
-  <div class="legend"></div>
-  <div class="legend-labels"><span>ignored</span><span>important</span></div>
-</div>"""
-
-
-def step_html(n, text, colour):
-    return f'<div class="step"><span class="n" style="background:{colour}">{n}</span>{text}</div>'
-
-
-def result_html(r):
-    c = CLASS_COLOURS.get(r["predicted"], "#1f2937")
-    warns = "".join(f'<div class="warn">⚠️ {html.escape(str(w))}</div>' for w in r["warnings"])
-    return f"""
-<div class="result" style="--c:{c}">
-  <div class="kick">the model thinks it's…</div>
-  <div class="cls">{html.escape(r['predicted'])}</div>
-  <div class="conf">{r['confidence']:.1%} sure</div>
-  <div class="meta">{DISPLAY[r['model']]} (<code>{r['run']}</code>) on {r['device']} · {r['latency_ms']:.0f} ms
-    (preprocessing + prediction + Grad-CAM) · heat map: {r['head_share']:.0%} inside the head,
-    {r['border_share']:.0%} in the 10% border frame</div>
-  {warns}
-</div>"""
+def finding_html(r):
+    c = CLASS_COLOURS.get(r["predicted"], "#5b6573")
+    warns = "".join(f'<div class="warn">{html.escape(str(w))}</div>' for w in r["warnings"])
+    return (f'<div class="finding" style="--c:{c}"><div class="label">Most likely class</div>'
+            f'<div class="row"><span class="cls">{html.escape(r["predicted"])}</span>'
+            f'<span class="prob">{r["confidence"]:.1%}<small>probability</small></span></div></div>{warns}')
 
 
 def message_html(text, kind="empty"):
-    kick = "oops…" if kind == "error" else "waiting for an image…"
-    return (f'<div class="result {kind}"><div class="kick">{kick}</div>'
-            f'<div class="cls">{html.escape(text)}</div></div>')
+    label = "Could not analyze the image" if kind == "error" else "No result yet"
+    return (f'<div class="finding {kind}"><div class="label">{label}</div>'
+            f'<div class="row"><span class="cls">{html.escape(text)}</span></div></div>')
 
 
 def probs_html(probabilities=None):
     if not probabilities:
-        return '<div class="probs"><div class="title">class probabilities will appear here 📊</div></div>'
+        return ""
     top = max(probabilities, key=probabilities.get)
     rows = []
     for name, p in sorted(probabilities.items(), key=lambda kv: -kv[1]):
-        c = CLASS_COLOURS.get(name, "#6b7280")
-        rows.append(f'<div class="prow{" top" if name == top else ""}" style="--c:{c}">'
+        rows.append(f'<div class="prow{" top" if name == top else ""}" style="--c:{CLASS_COLOURS.get(name, "#5b6573")}">'
                     f'<div class="name"><i></i>{html.escape(name)}</div>'
                     f'<div class="track"><div class="bar" style="width:{100 * p:.1f}%"></div></div>'
                     f'<div class="val">{p:.1%}</div></div>')
-    return '<div class="probs"><div class="title">class probabilities 📊</div>' + "".join(rows) + "</div>"
+    return '<div class="probs"><div class="caption">Probability per class</div>' + "".join(rows) + "</div>"
+
+
+def details_html(r=None):
+    if r is None:
+        return ""
+    rows = [("Model", f"{DISPLAY[r['model']]}, checkpoint {r['run']}"),
+            ("Device", r["device"].upper()),
+            ("Processing time", f"{r['latency_ms']:.0f} ms (preprocessing, prediction and Grad-CAM)"),
+            ("Heat map inside the head", f"{r['head_share']:.0%}"),
+            ("Heat map in the 10% border frame", f"{r['border_share']:.0%}")]
+    return '<table class="details">' + "".join(f"<tr><th>{k}</th><td>{html.escape(v)}</td></tr>" for k, v in rows) \
+        + "</table>"
+
+
+LEGEND = ('<div class="legend">Grad-CAM colour scale: regions that raised the score of the predicted class'
+          '<div class="ramp"></div><div class="ends"><span>low relevance</span><span>high relevance</span></div></div>')
+
+NOTICE = ('<div class="notice"><b>Research demo, not a medical device.</b> Do not use it for diagnosis. '
+          'The models know only four classes (glioma, meningioma, pituitary tumor, no tumor) and return one of '
+          'them for any image, including images that are not brain MRI.</div>')
 
 
 def card_markdown():
     rows = model_card()
-    lines = ["| Model | Test macro-F1 (mean ± sd, 3 seeds) | Params | CPU, batch 1 |",
+    lines = ["| Model | Test macro-F1 (mean ± sd, 3 seeds) | Parameters | CPU time per image |",
              "|---|---|---|---|"]
     for r in rows:
         lines.append(f"| {r['model']} | {r['test_macro_f1_mean']:.3f} ± {r['test_macro_f1_sd']:.3f} "
@@ -266,14 +238,14 @@ def card_markdown():
     by = {r["model"]: r for r in rows}
     eff, vit = by.get("EfficientNet-B0"), by.get("ViT-B/16")
     if eff and vit:
-        lines.append(f"\n**Why EfficientNet-B0 is the default:** its test macro-F1 ({eff['test_macro_f1_mean']:.3f}) "
-                     f"is close to the best one (ViT-B/16, {vit['test_macro_f1_mean']:.3f}; the gap is inside the "
-                     f"95% confidence intervals), but it is {vit['cpu_ms'] / eff['cpu_ms']:.0f}× faster on a CPU and "
-                     f"has {vit['params_m'] / eff['params_m']:.0f}× fewer parameters. Its Grad-CAM maps also lie on "
-                     f"the head, while the ViT maps are not interpretable (final report, Section 9).")
+        lines.append(f"\n**Why EfficientNet-B0 is the default.** Its test macro-F1 ({eff['test_macro_f1_mean']:.3f}) "
+                     f"is close to the best one (ViT-B/16, {vit['test_macro_f1_mean']:.3f}); the gap lies inside the "
+                     f"95% confidence intervals. It is {vit['cpu_ms'] / eff['cpu_ms']:.0f} times faster on a CPU and "
+                     f"has {vit['params_m'] / eff['params_m']:.0f} times fewer parameters, and its Grad-CAM maps lie "
+                     f"on the head, while the ViT maps are not interpretable (final report, Section 9).")
     lines.append("\nTrained on 1,973 de-duplicated images of the *Brain Tumor Classification (MRI)* dataset "
-                 "(Bhuvaji et al., 2020) with a leakage-free split; numbers from `results/summary.json` and "
-                 "`results/cost.json` (CPU latency: model forward pass only, measured in Stage 2).")
+                 "(Bhuvaji et al., 2020) with a leakage-free split. Numbers from `results/summary.json` and "
+                 "`results/cost.json`; CPU time is the model forward pass only, measured in Stage 2.")
     return "\n".join(lines)
 
 
@@ -291,7 +263,8 @@ def example_files():
 
 # ---- interface --------------------------------------------------------------------------------------------
 def build(predictor):
-    empty = (None, None, None, probs_html())
+    empty = (None, None, None, "", "")
+    waiting = "Upload an MRI slice or choose one of the example images below."
 
     def run(file, name):
         path = file if isinstance(file, (str, type(None))) else getattr(file, "name", None)
@@ -301,57 +274,57 @@ def build(predictor):
             return (*empty, message_html(str(e), "error"))
         except Exception as e:                                       # never crash the interface
             return (*empty, message_html(f"Unexpected error: {type(e).__name__}: {e}", "error"))
-        return r["input"], r["preprocessed"], r["overlay"], probs_html(r["probabilities"]), result_html(r)
+        return (r["input"], r["preprocessed"], r["overlay"], probs_html(r["probabilities"]), details_html(r),
+                finding_html(r))
 
-    def on_model_change(f, m):
-        return run(f, m) if f else (*empty, message_html("👈 upload an image or pick an example below"))
+    def on_new_input(f, m):
+        return run(f, m) if f else (*empty, message_html(waiting))
 
     with gr.Blocks(title="Brain tumor MRI classifier") as demo:
+        gr.HTML(masthead_html())
         with gr.Row(equal_height=False):
-            with gr.Column(scale=3, min_width=420):
-                gr.HTML(header_html())
-            with gr.Column(scale=2, min_width=300):
-                gr.HTML(how_to_html())
-        with gr.Row(equal_height=False):
-            with gr.Column(scale=1, min_width=330, elem_classes=["paper-card", "tilt-l"]):
-                gr.HTML(step_html(1, "choose an MRI slice", "#2a78d6"))
-                inp = gr.File(label="MRI slice (JPEG, PNG, BMP or TIFF)", type="filepath")
-                gr.HTML(step_html(2, "pick a model", "#8b5cf6"))
+            with gr.Column(scale=1, min_width=320, elem_classes=["sheet"]):
+                gr.HTML('<div class="panel-title">Input</div>')
+                gr.HTML(step_html(1, "Choose an MRI slice"))
+                inp = gr.File(label="JPEG, PNG, BMP or TIFF", type="filepath")
+                gr.HTML(step_html(2, "Choose a model"))
                 model = gr.Dropdown(choices=CHOICES, value=DEFAULT_MODEL, label="Model", show_label=False)
-                gr.HTML(step_html(3, "and press it!", "#ec4899"))
-                btn = gr.Button("🔍 Predict!", elem_classes=["big-btn"])
-                original = gr.Image(label="your image (greyscale)", type="numpy", interactive=False, height=230,
-                                    elem_classes=["polaroid", "rot-l"])
-            with gr.Column(scale=2, min_width=420, elem_classes=["paper-card", "tilt-r"]):
-                status = gr.HTML(message_html("👈 upload an image or pick an example below"))
-                probs = gr.HTML(probs_html())
+                btn = gr.Button("Analyze image", elem_classes=["analyze"])
+                original = gr.Image(label="Uploaded image (greyscale)", type="numpy", interactive=False, height=230,
+                                    elem_classes=["frame"])
+            with gr.Column(scale=2, min_width=440, elem_classes=["sheet"]):
+                gr.HTML('<div class="panel-title">Result</div>')
+                status = gr.HTML(message_html(waiting))
+                probs = gr.HTML("")
                 with gr.Row():
-                    pre = gr.Image(label="what the network sees (224²)", type="numpy",
-                                   interactive=False, elem_classes=["polaroid", "rot-l"])
-                    cam = gr.Image(label="where it looked (Grad-CAM)", type="numpy", interactive=False,
-                                   elem_classes=["polaroid", "rot-r"])
-                gr.HTML(heatmap_note_html())
-        outputs = [original, pre, cam, probs, status]
+                    pre = gr.Image(label="Network input (224 × 224)", type="numpy", interactive=False,
+                                   elem_classes=["frame"])
+                    cam = gr.Image(label="Grad-CAM heat map", type="numpy", interactive=False, elem_classes=["frame"])
+                gr.HTML(LEGEND)
+                details = gr.HTML("")
+        outputs = [original, pre, cam, probs, details, status]
         ex = example_files()
         if ex:
-            gr.HTML('<div class="ex-title">no MRI at hand? click one of these test images 👇 '
-                    '(from your local copy of the dataset, data/raw)</div>')
-            gr.Examples(examples=[[p] for p in ex], inputs=[inp], cache_examples=False,
-                        label="test images (click a file name)", elem_id="examples")
+            gr.HTML('<div class="section-title">Example images</div>'
+                    '<div class="section-note">Test images from your local copy of the dataset (data/raw). '
+                    'Choosing one runs the analysis with the selected model.</div>')
+            gr.Examples(examples=[[p] for p in ex], inputs=[inp], cache_examples=False, label=None,
+                        elem_id="examples")
         else:
-            gr.HTML('<div class="ex-title">no local dataset found in data/raw/ — examples are off, '
-                    'upload your own image 🙂</div>')
+            gr.HTML('<div class="section-note">No local dataset in data/raw, so there are no example images. '
+                    'Upload your own MRI slice.</div>')
         with gr.Row(equal_height=False):
-            with gr.Column(scale=3, elem_classes=["paper-card", "models-card"]):
-                with gr.Accordion("📚 About the models (and why EfficientNet-B0 is the default)", open=False):
+            with gr.Column(scale=3, elem_classes=["sheet", "models-panel"]):
+                with gr.Accordion("About the models", open=False):
                     gr.Markdown(card_markdown())
             with gr.Column(scale=2):
-                gr.HTML(disclaimer_html())
-        gr.HTML(f'<div class="footer">made by Bobur Jamoliddinov · Group 210-25 SIR · TUIT 2026 · '
-                f'with many late nights <span class="emo">🌙</span> and Grad-CAM · code: <a href="{REPO}" target="_blank">{REPO[8:]}</a></div>')
+                gr.HTML(NOTICE)
+        gr.HTML(f'<div class="colophon"><span>Bobur Jamoliddinov, Group 210-25 SIR, Tashkent University of '
+                f'Information Technologies, 2026</span><span>Source code and checkpoints: '
+                f'<a href="{REPO}" target="_blank">{REPO[8:]}</a></span></div>')
         btn.click(run, [inp, model], outputs)
-        inp.change(on_model_change, [inp, model], outputs)       # new upload or example -> predict right away
-        model.change(on_model_change, [inp, model], outputs)
+        inp.change(on_new_input, [inp, model], outputs)          # new upload or example -> analyze right away
+        model.change(on_new_input, [inp, model], outputs)
     return demo
 
 
@@ -374,7 +347,7 @@ def main():
     except CheckpointError as e:
         print(f"[app] WARNING: {e}")
     demo = build(predictor)
-    print(f"[app] ready after {time.perf_counter() - t0:.1f} s -> open http://{args.host}:{args.port} "
+    print(f"[app] ready after {time.perf_counter() - t0:.1f} s, open http://{args.host}:{args.port} "
           f"(stop with Ctrl+C)")
     demo.launch(server_name=args.host, server_port=args.port, share=args.share, inbrowser=args.open,
                 theme=THEME, css=CSS, js=FORCE_LIGHT)
