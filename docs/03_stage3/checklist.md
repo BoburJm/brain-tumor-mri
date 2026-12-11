@@ -36,6 +36,6 @@
 - [x] Supervisor not shown (not needed); author email in the paper
 
 ## 5. Presentation and defense (5 pts)
-- [x] 15 slides PPTX (`slides3.pptx` + `slides3.pdf`, + 2 backup slides, bright hand-made design, speaker notes)
+- [x] 15 slides PPTX (`slides3.pptx` + `slides3.pdf`, + 2 backup slides, business style matching the app, speaker notes)
 - [ ] Demo rehearsed offline (no internet needed at defense: checkpoints already downloaded)
 - [x] Answers prepared (`defense_prep.md`)

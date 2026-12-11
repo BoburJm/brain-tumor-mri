@@ -102,8 +102,10 @@ Additional Stage 3 rules:
       - paper: Word, IEEE conference format like the user's example (`docs/example/`, not in git), IMRaD sections,
         built by `scripts/build_paper_docx.py --pdf` from `docs/03_stage3/paper_template.docx` -> paper.docx/.pdf.
       - presentation: PowerPoint (user wants PPTX, and a design different from Stage 2), built by
-        `scripts/build_slides_pptx.py --pdf` -> slides3.pptx/.pdf (15 + 2 backup). Style wanted by the user: bright,
-        hand-made look (notebook paper, sticky notes, polaroids, handwritten notes, emoji); speaker notes on each slide.
+        `scripts/build_slides_pptx.py --pdf` -> slides3.pptx/.pdf (15 + 2 backup). Style: sober and businesslike,
+        same look as the app (user, 11 Dec 2026: the bright notebook/sticky-note deck looked "childish"): white slides,
+        thin dark-blue top rule, Bahnschrift titles, Segoe UI text, figures with a source line, charts drawn from the
+        numbers, no emoji/handwriting; speaker notes on each slide.
         The Gradio app (`app/app.py`) must look sober and businesslike (user, 11 Dec 2026: the playful
         notebook look was "too childish"): report-style panels, one dark-blue accent, local fonts only;
         `run_app.bat` starts it on Windows and opens the browser.

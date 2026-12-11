@@ -1,6 +1,8 @@
 # Final presentation — 15 slides (structure recommended by the assignment)
-Built as PPTX by `scripts/build_slides_pptx.py` in a new, bright hand-made style (different from Presentations 1
-and 2); class colours kept for the four class labels.
+Built as PPTX by `scripts/build_slides_pptx.py` in a sober business style that matches the application
+(white slides, thin dark-blue top rule, Bahnschrift titles, figures with their source; different from Presentations 1
+and 2). The deployed model (EfficientNet-B0) is drawn in the accent colour, the other models in grey; class colours
+are kept for the four class labels.
 
 | # | Slide | Content / source |
 |---|---|---|
