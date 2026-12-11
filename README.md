@@ -25,8 +25,10 @@ python scripts/download_checkpoints.py    # 3 checkpoints (~433 MB) -> checkpoin
 python app/app.py                         # open http://127.0.0.1:7860
 ```
 Upload a brain MRI slice (JPEG/PNG/BMP/TIFF), choose a model and press **Predict**. If the
-dataset is unpacked in `data/raw/` (see *Data*), example test images are offered below the input.
-Options: `--cpu` (ignore the GPU), `--ckpt-dir DIR`, `--port 7860`, `--share` (temporary public link).
+dataset is unpacked in `data/raw/` (see *Data*), example test images are offered below the input; a new
+image (upload or example) is predicted right away with the selected model.
+Options: `--open` (open the browser), `--cpu` (ignore the GPU), `--ckpt-dir DIR`, `--port 7860`, `--share`
+(temporary public link). On Windows you can also double-click `run_app.bat` (uses `.venv`, opens the browser).
 
 **What the app shows:** the predicted class with its probability, a bar list of all four class
 probabilities, the preprocessed 224 x 224 input (head crop + square padding, exactly as in training),

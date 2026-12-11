@@ -104,6 +104,8 @@ Additional Stage 3 rules:
       - presentation: PowerPoint (user wants PPTX, and a design different from Stage 2), built by
         `scripts/build_slides_pptx.py --pdf` -> slides3.pptx/.pdf (15 + 2 backup). Style wanted by the user: bright,
         hand-made look (notebook paper, sticky notes, polaroids, handwritten notes, emoji); speaker notes on each slide.
+        The Gradio app (`app/app.py`) uses the same hand-made look (CSS, local fonts only, works offline);
+        `run_app.bat` starts it on Windows and opens the browser.
       - both scripts read numbers via `scripts/docgen.py` (numbers.tex, data/metadata, results/tables) and the
         date from `docs/03_stage3/meta.tex`. Defense notes: `defense_prep.md`.
 - [ ] Defense: rehearse the demo (`docs/03_stage3/defense_prep.md`)
